@@ -82,7 +82,7 @@ p{margin:0}
 /* panel hangs flush under the bar, full width; the bar turns white while it is open */
 .header .header-in{position:static}
 .header::before{z-index:-1}
-.header .mega{top:100%;left:0;right:0;border-radius:0 0 26px 26px;border-top:1px solid var(--line);padding:26px max(clamp(18px,4vw,40px),calc((100vw - 1440px)/2 + 40px)) 30px;box-shadow:0 40px 70px -30px rgba(10,31,77,.45);transform:none;transition:opacity .2s,visibility .2s}
+.header .mega{top:100%;left:0;right:0;border-radius:0;border-top:1px solid var(--line);padding:26px max(clamp(18px,4vw,40px),calc((100vw - 1440px)/2 + 40px)) 30px;box-shadow:0 40px 70px -30px rgba(10,31,77,.45);transform:none;transition:opacity .2s,visibility .2s}
 .header:has(.nav > li:hover > .mega,.nav > li:focus-within > .mega){background:#fff;color:var(--ink);backdrop-filter:none;box-shadow:none;transition-duration:.15s}
 .header:has(.nav > li:hover > .mega,.nav > li:focus-within > .mega)::before{opacity:0}
 .header:has(.nav > li:hover > .mega,.nav > li:focus-within > .mega) .nav > li:hover > a,
@@ -129,7 +129,7 @@ p{margin:0}
 :lang(ko){word-break:keep-all}
 html:lang(ko) h1 em,html:lang(ko) h2 em{font-style:normal;font-weight:inherit}
 .header .wrap{max-width:1440px}
-.header .nav > li > a{padding-inline:8px}
+.header .nav > li > a{padding-inline:6px}
 :lang(ko) .hero h1{letter-spacing:-.01em;line-height:1.1;max-width:9em}
 .header .btn{padding:11px 20px;font-size:15px}
 .burger{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid currentColor;background:none;cursor:pointer;align-items:center;justify-content:center}
@@ -414,6 +414,53 @@ body{font-synthesis:none}
 .steps li::before{font-weight:500}
 .mobile summary,.mobile > a.m-link{font-weight:500;letter-spacing:-.01em}
 
+/* tour search */
+.ts-status{font-size:var(--fs-small);color:rgba(16,26,44,.65);margin:-8px 0 22px}
+.ts-empty{text-align:center;padding:44px 20px;border:1.5px dashed var(--line);border-radius:20px}
+.ts-empty h3{font-family:var(--serif);font-size:var(--fs-h3);font-weight:500;margin-bottom:8px}
+.ts-empty p{max-width:46ch;margin:0 auto 20px;color:rgba(16,26,44,.7)}
+.ts-empty-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn-ghost-dark{border:1.5px solid var(--line);background:none;color:var(--ink)}
+.btn-ghost-dark:hover{border-color:var(--ink)}
+
+/* search in nav */
+.header-tools{gap:10px}
+.hs-btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border-radius:50%;border:0;background:none;color:inherit;cursor:pointer;transition:background .2s}
+.hs-btn svg{width:19px;height:19px}
+.hs-btn:hover,.hs-btn[aria-expanded="true"]{background:rgba(127,140,170,.22)}
+.header.searching{background:#fff;color:var(--ink);backdrop-filter:none;box-shadow:none}
+.header.searching::before{opacity:0}
+.hs-backdrop{position:fixed;inset:0;z-index:49;background:rgba(7,13,28,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.hs-backdrop.on{opacity:1;visibility:visible}
+.hs-panel{position:absolute;left:0;right:0;top:100%;background:#fff;color:var(--ink);border-top:1px solid var(--line);border-radius:0;box-shadow:0 40px 70px -30px rgba(10,31,77,.5);padding:10px 0 30px;max-height:calc(100vh - 90px);overflow:auto;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .3s var(--ease),visibility .25s}
+.header.searching .hs-panel{opacity:1;visibility:visible;transform:none}
+.hs-form{display:flex;align-items:center;gap:16px;border-bottom:1.5px solid var(--line);padding:14px 0;transition:border-color .2s}
+.hs-form:focus-within{border-color:var(--blue)}
+.hs-form > svg{width:28px;height:28px;flex:none;color:var(--blue)}
+.hs-form input{flex:1;min-width:0;border:0;outline:0;background:none;font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2.1rem);font-weight:500;letter-spacing:-.015em;color:var(--ink);padding:6px 0}
+.hs-form input::placeholder{color:rgba(16,26,44,.32)}
+.hs-form input::-webkit-search-cancel-button{display:none}
+.hs-kbd{font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:rgba(16,26,44,.5);border:1.5px solid var(--line);border-radius:7px;padding:6px 8px}
+.hs-close{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--sand);cursor:pointer;color:inherit;transition:background .2s,transform .3s var(--ease)}
+.hs-close:hover{background:var(--ink);color:#fff;transform:rotate(90deg)}
+.hs-close svg{width:18px;height:18px}
+.hs-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:22px 0 14px}
+.hs-label{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.hs-all{border:0;background:none;cursor:pointer;font:inherit;font-weight:600;font-size:14.5px}
+.hs-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hs-item{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:14px;padding:8px 14px 8px 8px;border:0;border-radius:16px;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit;transition:background .2s}
+.hs-item:hover,.hs-item:focus-visible{background:var(--sand);outline:0}
+.hs-item img{width:76px;height:60px;object-fit:cover;border-radius:11px}
+.hs-item b{display:block;font-family:var(--serif);font-weight:500;font-size:1.02rem;line-height:1.2;letter-spacing:-.008em}
+.hs-item small{display:block;margin-top:4px;font-size:12.5px;color:rgba(16,26,44,.6);font-variant-numeric:lining-nums tabular-nums}
+.hs-item svg{width:18px;height:18px;opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s;color:var(--blue)}
+.hs-item:hover svg,.hs-item:focus-visible svg{opacity:1;transform:none}
+.hs-none{padding:26px 0 6px;font-family:var(--serif);font-size:1.25rem;color:rgba(16,26,44,.6)}
+@media (max-width:1400px){.header-tools{gap:8px}.hs-btn{width:46px;height:46px}}
+@media (max-width:1000px){.hs-list{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){.hs-list{grid-template-columns:1fr;gap:4px}.hs-kbd{display:none}.hs-panel{padding-bottom:18px}.hs-form > svg{width:22px;height:22px}}
+@media (prefers-reduced-motion:reduce){.hs-panel,.hs-backdrop{transition:none}}
+
 /* per-language tuning */
 html:lang(de) h3{hyphens:auto;overflow-wrap:break-word}
 @media (max-width:680px){html:lang(de) h1,html:lang(de) h2{hyphens:auto;overflow-wrap:break-word}}
@@ -423,7 +470,7 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
 
 /* ---------- responsive ---------- */
 @media (min-width:681px){.hero-foot{padding-right:170px}}
-@media (max-width:1380px){
+@media (max-width:1400px){
   .nav,.header-tools .lang,.header-tools .btn{display:none}
   .burger{display:flex}
   .header-tools{margin-left:auto}
@@ -560,6 +607,9 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
     </ul>
 
     <div class="header-tools">
+      <button type="button" class="hs-btn" id="hsBtn" aria-label="Search tours" aria-expanded="false" aria-controls="hsPanel">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.6"/><path d="m13.4 13.4 3.6 3.6"/></svg>
+      </button>
       <div class="lang" id="lang">
         <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language">
           <svg class="globe" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.3 2.4 2.3 12.6 0 15M10 2.5c-2.3 2.4-2.3 12.6 0 15"/></svg>
@@ -576,7 +626,25 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile"><span></span></button>
     </div>
   </div>
+  <div class="hs-panel" id="hsPanel" aria-hidden="true">
+    <div class="wrap">
+      <form class="hs-form" id="hsForm" role="search" onsubmit="return false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.2 16.2 4.3 4.3"/></svg>
+        <input type="search" id="hsQ" data-ph="Tour, place or festival" placeholder="Tour, place or festival" autocomplete="off" aria-label="Search tours">
+        <kbd class="hs-kbd">Esc</kbd>
+        <button class="hs-close" type="button" id="hsClose" aria-label="Close search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+      </form>
+      <div class="hs-head">
+        <span class="hs-label" id="hsLblPop">Popular tours</span>
+        <span class="hs-label" id="hsLblRes" hidden>Results</span>
+        <button class="link hs-all" type="submit" form="hsForm">Show all results <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+      </div>
+      <div class="hs-list" id="hsSug"></div>
+      <p class="hs-none" id="hsNone" hidden>No tours match your search</p>
+    </div>
+  </div>
 </header>
+<div class="hs-backdrop" id="hsBackdrop"></div>
 
 <nav class="mobile" id="mobile" aria-label="Mobile">
   <a class="m-link" href="#">About Mongolia</a>
@@ -727,6 +795,8 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
       <button class="chip" aria-pressed="false" data-filter="east">Eastern</button>
     </div>
 
+    <p class="ts-status" id="tsStatus" aria-live="polite" hidden></p>
+
     <div class="tour-grid" id="tourGrid">
 
       <article class="tour rv" data-cat="top">
@@ -825,6 +895,15 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
         </div>
       </article>
 
+    </div>
+
+    <div class="ts-empty" id="tsEmpty" hidden>
+      <h3>No tours match your search</h3>
+      <p>Try a different word — or tell us what you have in mind and we will plan it for you.</p>
+      <div class="ts-empty-act">
+        <button class="btn btn-ghost-dark" type="button" id="tsClear">Clear search</button>
+        <a class="btn btn-blue" href="#booking">Plan a custom trip</a>
+      </div>
     </div>
     <div class="center rv">
       <a class="btn btn-line" href="#">See all tours
@@ -1129,7 +1208,7 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
     header.classList.toggle('solid', y > 40);
     // hide while scrolling down, show again on scroll up
     if(Math.abs(y - lastY) > 6){
-      var busy = body.classList.contains('menu-open') || header.querySelector('.lang.open') || header.querySelector('.nav > li:hover > .mega') || header.contains(document.activeElement);
+      var busy = header.classList.contains('searching') || body.classList.contains('menu-open') || header.querySelector('.lang.open') || header.querySelector('.nav > li:hover > .mega') || header.contains(document.activeElement);
       header.classList.toggle('hide', y > lastY && y > 160 && !busy);
       lastY = y;
     }
@@ -1176,15 +1255,75 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
     rv.forEach(function(el){ io.observe(el); });
   } else rv.forEach(function(el){ el.classList.add('in'); });
 
-  // tour filter
+  // tour filter + search (region chips + keyword from the nav search)
   var chips = document.querySelectorAll('.chip'), tours = document.querySelectorAll('.tour');
+  var tourQuery = '';
+  var tsStatus = document.getElementById('tsStatus'), tsEmpty = document.getElementById('tsEmpty'), region = 'all';
+  var COUNT = {
+    en:function(n){ return n === 1 ? '1 tour found' : n + ' tours found'; },
+    de:function(n){ return n === 1 ? '1 Tour gefunden' : n + ' Touren gefunden'; },
+    ko:function(n){ return '투어 ' + n + '개'; }
+  };
+  function fold(v){ return v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function applyTours(){
+    var q = fold(tourQuery.trim()).split(/\s+/).filter(Boolean), shown = 0;
+    tours.forEach(function(t){
+      var text = fold(t.textContent);
+      var ok = (region === 'all' || t.dataset.cat === region)
+        && q.every(function(w){ return text.indexOf(w) > -1; });
+      t.hidden = !ok; t.classList.add('in'); if(ok) shown++;
+    });
+    var active = q.length;
+    tsEmpty.hidden = shown > 0;
+    tsStatus.hidden = !active || shown === 0;
+    tsStatus.textContent = (COUNT[document.documentElement.lang] || COUNT.en)(shown);
+  }
   chips.forEach(function(c){
     c.addEventListener('click', function(){
       chips.forEach(function(x){ x.setAttribute('aria-pressed', x === c); });
-      var f = c.dataset.filter;
-      tours.forEach(function(t){ t.hidden = !(f === 'all' || t.dataset.cat === f); t.classList.add('in'); });
+      region = c.dataset.filter; applyTours();
     });
   });
+  function goTours(){ applyTours(); document.getElementById('tours').scrollIntoView(); }
+  document.getElementById('tsClear').addEventListener('click', function(){
+    tourQuery = ''; chips[0].click();
+  });
+  new MutationObserver(applyTours).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+
+  // search in nav: panel under the header with live results, drives the same tour filter
+  var hsBtn = document.getElementById('hsBtn'), hsPanel = document.getElementById('hsPanel'), hsQ = document.getElementById('hsQ');
+  var hsSug = document.getElementById('hsSug'), hsBack = document.getElementById('hsBackdrop'), hsNone = document.getElementById('hsNone');
+  var hsLblPop = document.getElementById('hsLblPop'), hsLblRes = document.getElementById('hsLblRes'), hsIsOpen = false;
+  var ARROW = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
+  function hsRender(){
+    var q = fold(hsQ.value.trim()).split(/\s+/).filter(Boolean), n = 0;
+    hsSug.innerHTML = '';
+    tours.forEach(function(t){
+      if(!q.every(function(w){ return fold(t.textContent).indexOf(w) > -1; })) return;
+      var title = t.querySelector('h3').textContent.trim(), b = document.createElement('button');
+      b.type = 'button'; b.className = 'hs-item';
+      var img = document.createElement('img'); img.src = t.querySelector('img').src; img.alt = ''; img.loading = 'lazy';
+      var box = document.createElement('span'), name = document.createElement('b'), meta = document.createElement('small');
+      name.textContent = title;
+      meta.textContent = t.querySelector('.dur').textContent.trim() + '  ·  ' + t.querySelector('.price').textContent.replace(/\s+/g, ' ').trim().replace(/([^\d\s])(\d)/, '$1 $2').replace(/(\d) €/, '$1 €');
+      box.appendChild(name); box.appendChild(meta); b.appendChild(img); b.appendChild(box); b.insertAdjacentHTML('beforeend', ARROW);
+      b.addEventListener('click', function(){ hsQ.value = title; hsGo(); });
+      hsSug.appendChild(b); n++;
+    });
+    hsNone.hidden = n > 0; hsLblPop.hidden = q.length > 0; hsLblRes.hidden = !q.length;
+  }
+  function hsOpen(o){
+    hsIsOpen = o; hsBtn.setAttribute('aria-expanded', o); hsPanel.setAttribute('aria-hidden', !o);
+    header.classList.toggle('searching', o); hsBack.classList.toggle('on', o);
+    if(o){ hsQ.value = tourQuery; hsRender(); setTimeout(function(){ hsQ.focus(); }, 60); }
+  }
+  function hsGo(){ tourQuery = hsQ.value; hsOpen(false); goTours(); }
+  hsBtn.addEventListener('click', function(){ hsOpen(!hsIsOpen); });
+  hsQ.addEventListener('input', hsRender);
+  hsBack.addEventListener('click', function(){ hsOpen(false); });
+  document.getElementById('hsClose').addEventListener('click', function(){ hsOpen(false); hsBtn.focus(); });
+  document.getElementById('hsForm').addEventListener('submit', hsGo);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && hsIsOpen){ hsOpen(false); hsBtn.focus(); } });
 
   // lightbox
   var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
@@ -1214,6 +1353,25 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
   // ---------- languages: EN (source text in the HTML) / DE / KR ----------
   // key = English text exactly as written in the HTML, value = [German, Korean]
   var T = {
+    "Results":["Ergebnisse", "검색 결과"],
+    "Show all results":["Alle Ergebnisse anzeigen", "전체 결과 보기"],
+    "Close search":["Suche schließen", "검색 닫기"],
+    "Search":["Suche", "검색"],
+    "Tour, place or festival":["Tour, Ort oder Fest", "투어, 지역 또는 축제"],
+    "Duration":["Dauer", "기간"],
+    "Any length":["Beliebige Dauer", "기간 무관"],
+    "Up to 14 days":["Bis 14 Tage", "14일 이하"],
+    "15–21 days":["15–21 Tage", "15–21일"],
+    "22 days or more":["22 Tage oder mehr", "22일 이상"],
+    "Budget per person":["Budget pro Person", "1인 예산"],
+    "Any budget":["Beliebiges Budget", "예산 무관"],
+    "Up to 1000 €":["Bis 1000 €", "1000 € 이하"],
+    "Up to 1500 €":["Bis 1500 €", "1500 € 이하"],
+    "Up to 2000 €":["Bis 2000 €", "2000 € 이하"],
+    "Search tours":["Touren suchen", "투어 검색"],
+    "No tours match your search":["Keine Tour passt zu Ihrer Suche", "검색 조건에 맞는 투어가 없습니다"],
+    "Try a different word — or tell us what you have in mind and we will plan it for you.":["Versuchen Sie ein anderes Wort — oder sagen Sie uns, was Sie sich vorstellen, und wir planen es für Sie.", "다른 검색어로 시도해 보세요. 원하시는 여행을 알려 주시면 저희가 직접 계획해 드립니다."],
+    "Clear search":["Suche zurücksetzen", "검색 초기화"],
     "Mongolian Tour Agency":["Mongolei-Reiseagentur","몽골 전문 여행사"],
     "About Mongolia":["Die Mongolei","몽골 소개"],
     "Signature Tours":["Signature-Touren","시그니처 투어"],
@@ -1422,6 +1580,7 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
     if(!TITLE[lang]) lang = 'en';
     nodes.forEach(function(o){ o.n.nodeValue = o.lead + tr(o.k, lang) + o.trail; });
     groups.forEach(function(o){ o.g.label = tr(o.k, lang); });
+    document.querySelectorAll('[data-ph]').forEach(function(i){ i.placeholder = tr(i.dataset.ph, lang); });
     document.querySelectorAll('[data-h]').forEach(function(h){ h.innerHTML = H[h.dataset.h][lang]; });
     document.querySelectorAll('[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang === lang); });
     doc.lang = lang; document.title = TITLE[lang];
