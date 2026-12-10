@@ -512,6 +512,67 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
   .wa span{display:none}
   .wa{padding:14px}
 }
+/* ---------- mobile polish ---------- */
+.tour{position:relative}
+.tour h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.dots button{position:relative}
+.dots button::after{content:"";position:absolute;inset:-14px 0}
+.wa{transition:transform .3s var(--ease),opacity .3s,visibility .3s}
+.wa.off{opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none}
+.swipe-bar{display:none}
+@media (max-width:680px){
+  section{padding-block:60px}
+  .sec-head{gap:14px;margin-bottom:26px}
+  .hero-in{padding-block:112px 30px}
+  .hero-cta{margin-top:26px}
+  .hero-cta .btn{flex:1 1 auto;justify-content:center}
+  .hero-foot{display:flex;margin-top:30px;padding-top:18px}
+  .dots button{width:26px}
+  .dots button[aria-current="true"]{width:44px}
+  /* swipe rows instead of long stacks */
+  .sig-grid,.tour-grid,.season-grid,.stay-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin-inline:calc(-1*clamp(18px,4vw,40px));padding-inline:clamp(18px,4vw,40px);scroll-padding-inline:clamp(18px,4vw,40px);scrollbar-width:none}
+  .tour-grid::-webkit-scrollbar,.season-grid::-webkit-scrollbar,.stay-grid::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+  .sig-grid .rv,.tour-grid .rv,.season-grid .rv,.stay-grid .rv{opacity:1;transform:none}
+  .sig{flex:0 0 80%;scroll-snap-align:start}
+  .tour{flex:0 0 82%;scroll-snap-align:start}
+  .season{flex:0 0 80%;min-height:380px;scroll-snap-align:start;padding:20px}
+  .stay-grid .stay,.stay-grid .stay:first-child{flex:0 0 82%;min-height:300px;scroll-snap-align:start;padding:20px}
+  .season::after{background:linear-gradient(180deg,rgba(6,14,32,.08) 25%,rgba(6,14,32,.55) 55%,rgba(6,14,32,.92))}
+  .season h3{font-size:28px}
+  .stay h3{font-size:26px}
+  .swipe-bar{display:block;height:3px;margin-top:20px;border-radius:3px;background:rgba(16,26,44,.1);overflow:hidden}
+  .swipe-bar i{display:block;height:100%;width:30%;border-radius:3px;background:var(--blue);transform-origin:0 50%;will-change:transform}
+  .seasons .swipe-bar{background:rgba(255,255,255,.16)}
+  .seasons .swipe-bar i{background:#ffd08a}
+  /* filter chips: one swipeable row */
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*clamp(18px,4vw,40px));padding-inline:clamp(18px,4vw,40px);scrollbar-width:none;margin-bottom:22px}
+  .chip{flex:none;padding:10px 18px}
+  /* readable small type */
+  .tag{font-size:.72rem}
+  .price{font-size:.75rem}
+  .season small{font-size:.72rem;letter-spacing:.16em}
+  .tour-foot{padding-top:14px}
+  .stay-list{margin-top:26px}
+  .stay-row{padding:18px 2px}
+  .gal{gap:10px;grid-auto-rows:35vw}
+  .steps{margin-top:28px}
+  .form{border-radius:20px}
+  .form .note{padding-inline:8px}
+  /* footer: link lists side by side, comfortable tap targets */
+  .ft-top{padding-block:52px 36px}
+  .ft-cta{width:100%}
+  .ft-cta .btn{flex:1 1 auto;justify-content:center}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:32px 20px;padding-block:36px}
+  .ft-grid > :first-child,.ft-grid > :last-child{grid-column:1/-1}
+  .ft-links a{padding-block:8px}
+  footer .ft-links{gap:0}
+  .ft-contact a{display:block;padding-block:9px}
+  .ft-bottom{padding-bottom:10px}
+  .to-top i{width:44px;height:44px}
+  .wa{right:16px;bottom:16px}
+  .hs-item{grid-template-columns:64px 1fr auto;gap:12px}
+  .hs-item img{width:64px;height:52px}
+}
 @media (prefers-reduced-motion:reduce){
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -1277,6 +1338,7 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
     tsEmpty.hidden = shown > 0;
     tsStatus.hidden = !active || shown === 0;
     tsStatus.textContent = (COUNT[document.documentElement.lang] || COUNT.en)(shown);
+    var tg = document.getElementById('tourGrid'); tg.scrollLeft = 0; if(typeof swipeRefresh === 'function') swipeRefresh();
   }
   chips.forEach(function(c){
     c.addEventListener('click', function(){
@@ -1289,6 +1351,36 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
     tourQuery = ''; chips[0].click();
   });
   new MutationObserver(applyTours).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+
+  // mobile: progress bar under each swipe row
+  var swipeRows = [];
+  document.querySelectorAll('.sig-grid,.tour-grid,.season-grid,.stay-grid').forEach(function(row){
+    var bar = document.createElement('div'), fill = document.createElement('i');
+    bar.className = 'swipe-bar'; bar.setAttribute('aria-hidden', 'true'); bar.appendChild(fill);
+    row.insertAdjacentElement('afterend', bar);
+    function upd(){
+      var max = row.scrollWidth - row.clientWidth;
+      bar.style.visibility = max > 4 ? '' : 'hidden';
+      var w = max > 4 ? row.clientWidth / row.scrollWidth : 1;
+      fill.style.width = (w * 100) + '%';
+      fill.style.transform = 'translateX(' + (max > 4 ? (row.scrollLeft / max) * (1 / w - 1) * 100 : 0) + '%)';
+    }
+    row.addEventListener('scroll', upd, {passive:true});
+    window.addEventListener('resize', upd);
+    swipeRows.push({row:row, upd:upd}); upd();
+  });
+  function swipeRefresh(){ swipeRows.forEach(function(r){ r.upd(); }); }
+  window.addEventListener('load', swipeRefresh);
+
+  // chat button steps aside where the page already offers WhatsApp
+  if('IntersectionObserver' in window){
+    var waBtn = document.querySelector('.wa'), waSeen = {};
+    var waIO = new IntersectionObserver(function(es){
+      es.forEach(function(e){ waSeen[e.target.id || e.target.tagName] = e.isIntersecting; });
+      waBtn.classList.toggle('off', Object.keys(waSeen).some(function(k){ return waSeen[k]; }));
+    }, {rootMargin:'0px 0px -25% 0px'});
+    [document.querySelector('#booking .form'), document.querySelector('footer')].forEach(function(el){ if(el) waIO.observe(el); });
+  }
 
   // search in nav: panel under the header with live results, drives the same tour filter
   var hsBtn = document.getElementById('hsBtn'), hsPanel = document.getElementById('hsPanel'), hsQ = document.getElementById('hsQ');
@@ -1306,6 +1398,7 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
       var box = document.createElement('span'), name = document.createElement('b'), meta = document.createElement('small');
       name.textContent = title;
       meta.textContent = t.querySelector('.dur').textContent.trim() + '  ·  ' + t.querySelector('.price').textContent.replace(/\s+/g, ' ').trim().replace(/([^\d\s])(\d)/, '$1 $2').replace(/(\d) €/, '$1 €');
+      meta.innerHTML = meta.textContent.split('·').map(function(x){ var e = document.createElement('span'); e.style.whiteSpace = 'nowrap'; e.textContent = x.trim(); return e.outerHTML; }).join(' · ');
       box.appendChild(name); box.appendChild(meta); b.appendChild(img); b.appendChild(box); b.insertAdjacentHTML('beforeend', ARROW);
       b.addEventListener('click', function(){ hsQ.value = title; hsGo(); });
       hsSug.appendChild(b); n++;
