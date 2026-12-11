@@ -1470,3 +1470,22 @@ footer.ft::before{background:radial-gradient(70% 60% at 90% 0%,rgba(255,255,255,
 /* label on amber: the palette's deep blue (6:1 against #f7ad19) */
 .btn-sun,.tcard #tb-go,.top-fab,.social a:hover,.to-top:hover i{color:var(--blue-deep);text-shadow:none}
 .btn-sun:hover,.tcard #tb-go:hover{background:#ffbd3d;border-color:#ffbd3d}
+
+/* =====================================================================
+   Home hero: centred — headline under the header, text and buttons at the foot
+   ===================================================================== */
+.hero{align-items:stretch}
+.hero::after{background:linear-gradient(180deg,rgba(5,25,40,.5) 0%,rgba(5,25,40,.12) 34%,rgba(5,25,40,.1) 55%,rgba(5,25,40,.8) 100%)}
+.hero .hero-in{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:max(100svh,680px);padding-block:clamp(150px,21vh,210px) clamp(44px,7vh,72px)}
+.hero .eyebrow{justify-content:center;font-size:12px;letter-spacing:.26em;opacity:.9}
+.hero .eyebrow::before{display:none}
+.hero h1,:lang(ko) .hero h1{max-width:18ch;margin:14px 0 0;font-family:var(--sans);font-weight:400;font-size:clamp(38px,5.6vw,84px);line-height:1.06;letter-spacing:-.045em;text-wrap:balance;text-shadow:0 2px 30px rgba(5,25,40,.35)}
+html:not(:lang(ko)) .hero h1 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.02em;color:#fff}
+.hero p.lead{margin-top:auto;max-width:58ch;font-size:clamp(15px,1.15vw,17.5px);line-height:1.55;opacity:.95;text-wrap:balance}
+.hero .hero-cta{justify-content:center;margin-top:26px}
+.hero .hero-cta .btn{padding:16px 30px}
+@media (max-width:680px){
+  .hero .hero-in{padding-block:118px 92px}
+  .hero h1{font-size:clamp(36px,10.6vw,48px)}
+  .hero .hero-cta{width:100%}
+}
