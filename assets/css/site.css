@@ -1250,3 +1250,5 @@ a.hs-item{text-decoration:none}
   .header .header-in{height:64px}
   .inner{--hh:64px}
 }
+/* home gallery, six photos: keep the grid full on three columns too */
+@media (min-width:681px) and (max-width:1000px){.gal button:nth-child(5){grid-column:auto}.gal button:nth-child(6){grid-column:1 / -1}}
