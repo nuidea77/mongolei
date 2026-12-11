@@ -296,6 +296,26 @@
 </main>
 
 <!-- =============== FOOTER =============== -->
+<section class="news" id="newsletter">
+  <div class="wrap">
+    <div class="news-in">
+      <div>
+        <span class="eyebrow">Stay inspired</span>
+        <h2>Get Mongolia travel tips and offers</h2>
+        <p>Seasonal highlights, new tours and festival dates from our team in Ulaanbaatar. No spam.</p>
+      </div>
+      <form class="news-form" id="newsForm">
+        <label class="sr-only" for="n-email">Email</label>
+        <input id="n-email" name="email" type="email" autocomplete="email" data-ph="Enter your email address" placeholder="Enter your email address" required>
+        <button class="btn btn-blue" type="submit">Subscribe
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </button>
+        <p class="note">You can unsubscribe at any time.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <footer class="ft">
   <div class="wrap">
 
@@ -402,6 +422,63 @@
   <form method="dialog"><button aria-label="Close">×</button></form>
   <img id="lbImg" alt="">
   <p id="lbCap"></p>
+</dialog>
+
+<!-- booking request: opens from every "Plan my trip" / "Book this tour" button.
+     NOTE for developer: point this form at the existing Laravel booking route (with @csrf).
+     Until then, submit opens the visitor's mail app with the request pre-filled. -->
+<dialog class="bk-modal" id="bookModal" aria-label="Book a tour">
+  <button type="button" class="bk-x" aria-label="Close">×</button>
+  <form class="form" id="bookForm">
+    <h3>Book a tour</h3>
+    <p>No payment now — this is only a request.</p>
+    <div class="fields">
+      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="f-start">Start date</label><input id="f-start" name="start" type="date" required></div>
+      <div class="field"><label for="f-end">End date</label><input id="f-end" name="end" type="date"></div>
+      <div class="field full"><label for="f-tour">Tour</label>
+        <select id="f-tour" name="tour">
+          <option>Not sure yet — help me choose</option>
+          <optgroup label="Top Tours">
+            <option>Naadam Tour</option>
+            <option>Heart of Mongolia Adventure</option>
+          </optgroup>
+          <optgroup label="Northern Mongolia">
+            <option>Excursion into the Land of the Tsaatans</option>
+            <option>Grand Mongolia &amp; Eagle Festival Adventure</option>
+            <option>Grand Journey Through Eastern &amp; Northern Mongolia</option>
+            <option>Ice Festival Trip in Mongolia</option>
+          </optgroup>
+          <optgroup label="Central Mongolia">
+            <option>Grand Adventure – Nature &amp; Experience Journey</option>
+          </optgroup>
+          <optgroup label="Southern Mongolia &amp; Gobi">
+            <option>Gobi Desert Highlights</option>
+            <option>Nomadic Tour</option>
+          </optgroup>
+          <optgroup label="Eastern Mongolia">
+            <option>Journey Through Eastern Mongolia</option>
+          </optgroup>
+          <optgroup label="Signature Tours">
+            <option>Eagle Festival Trip</option>
+            <option>Bayan Khangai Eco Tour</option>
+          </optgroup>
+          <optgroup label="Western Mongolia">
+            <option>The Majestic Eagle Adventure</option>
+            <option>Saiga Antelope Wildlife Adventure</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="field"><label for="f-phone">Phone / WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="f-pax">Travellers</label><input id="f-pax" name="pax" type="number" min="1" max="40" value="2"></div>
+      <div class="field full"><label for="f-msg">Anything we should know? <span style="font-weight:400;opacity:.6">(optional)</span></label><textarea id="f-msg" name="msg"></textarea></div>
+    </div>
+    <button class="btn btn-blue" type="submit">Send request
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+    </button>
+    <p class="note">We usually answer within one working day.</p>
+  </form>
 </dialog>
 
 <script src="/assets/js/tours.js"></script>

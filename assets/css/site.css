@@ -1279,3 +1279,41 @@ a.hs-item{text-decoration:none}
   #gal.gal button:nth-child(5){grid-column:1;grid-row:4}
   #gal.gal button:last-child{grid-column:2;grid-row:3 / 5}
 }
+
+/* =====================================================================
+   Booking request pop-up, booking call-to-action card, newsletter band
+   ===================================================================== */
+dialog.bk-modal{width:min(94vw,640px);max-height:min(92vh,880px);margin:auto;padding:0;border:0;border-radius:24px;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 50px 120px -30px rgba(0,0,0,.7)}
+dialog.bk-modal::backdrop{background:rgba(6,12,26,.72);backdrop-filter:blur(4px)}
+dialog.bk-modal[open]{animation:bkIn .35s var(--ease)}
+@keyframes bkIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.bk-modal .form{border-radius:0;box-shadow:none;background:none;padding:clamp(22px,3.2vw,36px)}
+.bk-modal .form h3{padding-right:52px}
+.bk-x{position:sticky;top:14px;float:right;z-index:2;display:grid;place-items:center;width:40px;height:40px;margin:14px 14px -54px 0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
+.bk-x:hover{background:var(--ink);color:#fff}
+@media (prefers-reduced-motion:reduce){dialog.bk-modal[open]{animation:none}}
+
+.book-grid{align-items:center}
+.book-cta{padding:clamp(26px,3.4vw,44px);border-radius:24px;background:var(--paper);color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.5);text-align:center}
+.book-cta h3{font-size:clamp(1.6rem,2.4vw,2rem);font-weight:500}
+.book-cta > p{margin-top:8px;color:var(--ink-soft);font-size:15.5px}
+.book-cta .btn{width:100%;justify-content:center;margin-top:22px;padding:17px}
+.book-cta .note{margin-top:14px;font-size:13px}
+
+.news{padding-block:clamp(36px,5vw,64px);background:var(--paper)}
+.news-in{display:grid;grid-template-columns:1.05fr 1fr;gap:28px clamp(28px,5vw,72px);align-items:center;padding:clamp(26px,3.6vw,48px);border-radius:24px;background:var(--sand)}
+.news h2{margin-top:10px;font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.15}
+.news-in > div > p{margin-top:10px;max-width:46ch;color:var(--ink-soft);font-size:15.5px}
+.news-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.news-form input{min-width:0;height:56px;padding:0 20px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:16px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.news-form input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(19,53,123,.12)}
+.news-form .btn{height:56px;padding:0 26px;background:var(--blue);border-color:var(--blue);color:#fff}
+.news-form .btn:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+.news-form .note{grid-column:1 / -1;padding-left:20px;font-size:12.5px;color:var(--ink-soft)}
+@media (max-width:860px){.news-in{grid-template-columns:1fr}}
+@media (max-width:520px){
+  .news-form{grid-template-columns:1fr}
+  .news-form .btn{justify-content:center}
+  .news-form .note{padding-left:0;text-align:center}
+  dialog.bk-modal{width:100vw;max-width:100vw;max-height:94vh;margin:auto 0 0;border-radius:22px 22px 0 0}
+}

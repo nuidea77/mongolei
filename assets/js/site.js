@@ -297,12 +297,36 @@
     location.href = 'mailto:Info@mongoleitour.com?subject=' + encodeURIComponent('Tour request: ' + d.tour.value) + '&body=' + encodeURIComponent(lines.join('\n'));
   });
 
-  var bq = new URLSearchParams(location.search);
-  if(/^\d{4}-\d\d-\d\d$/.test(bq.get('start') || '') && bq.get('start') >= today){ s.value = bq.get('start'); en.min = s.value; }
-  if(+bq.get('pax') >= 1 && +bq.get('pax') <= 40) form.elements.pax.value = +bq.get('pax');
-  var wantTour = bq.get('tour');
-  if(wantTour) [].forEach.call(form.elements.tour.options, function(o){ if(o.value === wantTour || o.text === wantTour) form.elements.tour.value = o.value; });
+  var bookFill = function(bq){
+    if(/^\d{4}-\d\d-\d\d$/.test(bq.get('start') || '') && bq.get('start') >= today){ s.value = bq.get('start'); en.min = s.value; }
+    if(+bq.get('pax') >= 1 && +bq.get('pax') <= 40) form.elements.pax.value = +bq.get('pax');
+    var wantTour = bq.get('tour');
+    if(wantTour) [].forEach.call(form.elements.tour.options, function(o){ if(o.value === wantTour || o.text === wantTour) form.elements.tour.value = o.value; });
+  };
+  // the form lives in a pop-up: every link to #booking opens it, with the tour, date and group size the link carries
+  var bookModal = document.getElementById('bookModal');
+  var bookOpen = function(q){
+    bookFill(q);
+    if(!bookModal || !bookModal.showModal) return false;
+    body.classList.remove('menu-open');
+    if(!bookModal.open) bookModal.showModal();
+    return true;
+  };
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href*="#booking"]');
+    if(a && bookOpen(new URL(a.href, location.href).searchParams)) e.preventDefault();
+    if(bookModal && (e.target === bookModal || (e.target.closest && e.target.closest('.bk-x')))) bookModal.close();
+  });
+  var bq0 = new URLSearchParams(location.search);
+  if(location.hash === '#booking' && (bq0.get('tour') || bq0.get('start'))) bookOpen(bq0); else bookFill(bq0);
   }
+
+  // newsletter: until a mailing service is connected, the address goes to the office by email
+  var nForm = document.getElementById('newsForm');
+  if(nForm) nForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    location.href = 'mailto:Info@mongoleitour.com?subject=' + encodeURIComponent('Newsletter subscription') + '&body=' + encodeURIComponent('Please add me to the Mongolei Tour newsletter: ' + nForm.elements.email.value);
+  });
 
   var cForm = document.querySelector('form[data-mailto]');
   if(cForm) cForm.addEventListener('submit', function(e){
@@ -515,6 +539,12 @@
     "Details":["Details","상세 정보"],
     "Day-by-Day Itinerary":["Reiseverlauf Tag für Tag","일자별 일정"],
     "Booking details":["Buchungsdetails","예약 정보"],
+    "Stay inspired":["Bleiben Sie inspiriert","여행 소식 받기"],
+    "Get Mongolia travel tips and offers":["Reisetipps und Angebote für die Mongolei","몽골 여행 팁과 특가 소식"],
+    "Seasonal highlights, new tours and festival dates from our team in Ulaanbaatar. No spam.":["Saisonale Höhepunkte, neue Touren und Festtermine von unserem Team in Ulaanbaatar. Kein Spam.","울란바토르 현지 팀이 전하는 계절별 추천, 새 투어, 축제 일정. 스팸은 없습니다."],
+    "Enter your email address":["E-Mail-Adresse eingeben","이메일 주소 입력"],
+    "Subscribe":["Abonnieren","구독하기"],
+    "You can unsubscribe at any time.":["Sie können sich jederzeit abmelden.","언제든지 구독을 취소할 수 있습니다."],
     "Select date":["Datum wählen","날짜 선택"],
     "No payment now":["Jetzt keine Zahlung","지금 결제 없음"],
     "Reply within a day":["Antwort binnen eines Tages","하루 안에 답변"],
