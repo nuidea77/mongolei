@@ -1440,3 +1440,13 @@ html:has(dialog[open]){overflow:hidden}
 .ft-bottom .dev a{font-weight:inherit;color:inherit;text-decoration:none}
 .ft-bottom .dev a:hover{text-decoration:underline;text-underline-offset:4px}
 @media (min-width:681px){.ft-bottom{padding-right:0}.ft-bottom .dev{margin-left:auto;text-align:right}}
+
+/* footer in the logo's blue */
+footer.ft{background:#0068b0;color:rgba(255,255,255,.9)}
+footer.ft::before{background:radial-gradient(70% 60% at 90% 0%,rgba(255,255,255,.13),transparent 70%),linear-gradient(180deg,transparent 45%,rgba(4,64,111,.55))}
+.ft-top,.ft-bottom{border-color:rgba(255,255,255,.22)}
+.ft-top .eyebrow,.ft-top h2 em{color:#ffe0a6}
+.ft-contact .ic{background:rgba(255,255,255,.14);color:#ffe0a6}
+.ft .social a{border-color:rgba(255,255,255,.4)}
+/* the logo is the same blue as the footer, so it sits on a white plate there */
+.ft .brand img{height:64px;padding:7px 10px;border-radius:14px;background:#fff;box-sizing:border-box}
