@@ -1317,3 +1317,41 @@ dialog.bk-modal[open]{animation:bkIn .35s var(--ease)}
   .news-form .note{padding-left:0;text-align:center}
   dialog.bk-modal{width:100vw;max-width:100vw;max-height:94vh;margin:auto 0 0;border-radius:22px 22px 0 0}
 }
+
+/* =====================================================================
+   Home booking section: heading, three step cards, one action bar
+   ===================================================================== */
+.booking{padding-block:clamp(56px,7vw,104px)}
+.bk-head{display:grid;grid-template-columns:1.15fr 1fr;gap:20px clamp(28px,5vw,72px);align-items:end}
+.booking .bk-head h2{margin:14px 0 0}
+.booking .bk-head .txt{margin-left:auto}
+.bk-steps{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(30px,4vw,52px)}
+.bk-steps li{position:relative;display:block;padding:26px 26px 28px;border:1px solid rgba(255,255,255,.14);border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.035));backdrop-filter:blur(6px);transition:transform .35s var(--ease),border-color .3s,background .3s}
+.bk-steps li:hover{transform:translateY(-4px);border-color:rgba(255,208,138,.55)}
+.bk-steps li::before{width:52px;height:52px;margin-bottom:22px;border:0;background:rgba(255,208,138,.16);color:#ffd08a;font-size:22px}
+.bk-steps li:not(:last-child)::after{content:"";position:absolute;left:94px;right:-17px;top:52px;border-top:1.5px dashed rgba(255,255,255,.22)}
+.bk-steps b{font-size:1.15rem;font-weight:600}
+.bk-steps span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.75)}
+.bk-bar{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-top:16px;padding:clamp(22px,2.8vw,34px) clamp(22px,3.2vw,40px);border-radius:22px;background:var(--paper);color:var(--ink);box-shadow:0 40px 80px -34px rgba(0,0,0,.6)}
+.bk-bar h3{font-size:clamp(1.5rem,2.3vw,1.9rem);font-weight:500;line-height:1.15}
+.bk-bar-txt p{margin-top:6px;font-size:15.5px;color:var(--ink-soft)}
+.bk-bar-txt .note{margin-top:2px;font-size:13.5px;opacity:.85}
+.bk-bar-act{display:flex;align-items:center;gap:18px 26px;flex-wrap:wrap}
+.bk-bar .btn-sun{padding:17px 30px;font-size:16px;box-shadow:0 16px 30px -16px rgba(242,160,31,.9)}
+.bk-bar .direct{display:grid;gap:8px;margin:0}
+.bk-bar .direct a{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;color:var(--blue-deep);transition:color .2s}
+.bk-bar .direct a:hover{color:var(--blue)}
+.bk-bar .direct svg{width:17px;height:17px;color:var(--sun-deep)}
+@media (max-width:900px){
+  .bk-head{grid-template-columns:1fr}
+  .booking .bk-head .txt{margin-left:0}
+  .bk-steps{grid-template-columns:1fr;gap:10px}
+  .bk-steps li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center;padding:18px 20px}
+  .bk-steps li::before{width:48px;height:48px;margin:0;font-size:20px}
+  .bk-steps li:not(:last-child)::after{display:none}
+  .bk-bar{margin-top:10px}
+}
+@media (max-width:680px){
+  .bk-bar-act{width:100%}
+  .bk-bar .btn-sun{width:100%;justify-content:center}
+}
