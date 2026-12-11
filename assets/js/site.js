@@ -6,7 +6,7 @@
   var lastY = window.scrollY;
   function onScroll(){
     var y = window.scrollY;
-    header.classList.toggle('solid', y > 40);
+    header.classList.toggle('solid', y > 40 || document.body.classList.contains('no-hero'));
     // hide while scrolling down, show again on scroll up
     if(Math.abs(y - lastY) > 6){
       var busy = header.classList.contains('searching') || body.classList.contains('menu-open') || header.querySelector('.lang.open') || header.querySelector('.nav > li:hover > .mega') || header.contains(document.activeElement);
@@ -90,6 +90,43 @@
     if(!hasGrid){ location.href = '/tours/' + (tourQuery.trim() ? '?q=' + encodeURIComponent(tourQuery.trim()) : ''); return; }
     applyTours(); document.getElementById('tours').scrollIntoView();
   }
+  // tour page: photo slider
+  var tgal = document.getElementById('tgal');
+  if(tgal){
+    var gImgs = tgal.querySelectorAll('.tgal-main img'), gTh = tgal.querySelectorAll('.tgal-thumbs button'), gCount = tgal.querySelector('.tgal-count b'), gi = 0;
+    var gShow = function(n){
+      gi = (n + gImgs.length) % gImgs.length;
+      gImgs.forEach(function(im, k){ im.classList.toggle('on', k === gi); });
+      gTh.forEach(function(b, k){ b.classList.toggle('on', k === gi); });
+      if(gCount) gCount.textContent = gi + 1;
+      if(gTh[gi]){ var row = gTh[gi].parentNode; row.scrollTo({left: gTh[gi].offsetLeft - row.clientWidth / 2 + gTh[gi].offsetWidth / 2, behavior:'smooth'}); }
+    };
+    var gPrev = tgal.querySelector('.prev'), gNext = tgal.querySelector('.next');
+    if(gPrev) gPrev.addEventListener('click', function(){ gShow(gi - 1); });
+    if(gNext) gNext.addEventListener('click', function(){ gShow(gi + 1); });
+    gTh.forEach(function(b, k){ b.addEventListener('click', function(){ gShow(k); }); });
+    var gx = null, gMain = tgal.querySelector('.tgal-main');
+    gMain.addEventListener('touchstart', function(e){ gx = e.touches[0].clientX; }, {passive:true});
+    gMain.addEventListener('touchend', function(e){ if(gx === null || gImgs.length < 2) return; var dx = e.changedTouches[0].clientX - gx; gx = null; if(Math.abs(dx) > 40) gShow(gi + (dx < 0 ? 1 : -1)); });
+  }
+  // tour page: open or close every day at once
+  var dayAll = document.querySelector('.day-all');
+  if(dayAll) dayAll.addEventListener('click', function(){
+    var all = document.querySelectorAll('details.day'), open = dayAll.dataset.state !== 'open';
+    all.forEach(function(d){ d.open = open; });
+    dayAll.dataset.state = open ? 'open' : '';
+    var key = open ? dayAll.dataset.close : dayAll.dataset.open;
+    var dl = document.documentElement.lang; dayAll.textContent = dl === 'en' ? key : tr(key, dl);
+  });
+  // tour page: mark the section being read in the tab row
+  var tTabs = document.querySelectorAll('.ttabs a');
+  if(tTabs.length && 'IntersectionObserver' in window){
+    var tabIO = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) tTabs.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); });
+    }, {rootMargin:'-25% 0px -65% 0px'});
+    tTabs.forEach(function(a){ var el = document.getElementById(a.getAttribute('href').slice(1)); if(el) tabIO.observe(el); });
+  }
+
   // all tours: sort order
   var tSort = document.getElementById('tSort'), tGrid = document.getElementById('tourGrid');
   if(tSort && tGrid) tSort.addEventListener('change', function(){
@@ -433,6 +470,14 @@
     // inner pages
     "Home":["Startseite","홈"],
     "Regions":["Regionen","지역"],
+    "Overview":["Überblick","개요"],
+    "Itinerary":["Reiseverlauf","일정"],
+    "Details":["Details","상세 정보"],
+    "Day-by-Day Itinerary":["Reiseverlauf Tag für Tag","일자별 일정"],
+    "Booking details":["Buchungsdetails","예약 정보"],
+    "Need a custom itinerary?":["Individuelle Reiseroute gewünscht?","맞춤 일정이 필요하신가요?"],
+    "Expand all":["Alle öffnen","모두 펼치기"],
+    "Collapse all":["Alle schließen","모두 접기"],
     "Days":["Tage","일"],
     "Region":["Region","지역"],
     "Accommodation":["Unterkunft","숙소"],

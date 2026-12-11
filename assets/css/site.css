@@ -863,3 +863,135 @@ a.hs-item{text-decoration:none}
 @media (prefers-reduced-motion:reduce){
   .phero-bg,.phero-in{animation:none}
 }
+
+/* =====================================================================
+   Tour page: title + photo slider on the left, booking card on the right
+   ===================================================================== */
+.no-hero .tpage{padding-block:calc(var(--hh) + 26px) clamp(48px,6vw,90px)}
+.tpage-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(28px,3.4vw,52px);align-items:start}
+.tmain{min-width:0}
+.tpage .crumbs{color:var(--ink-soft);margin-bottom:18px;font-size:13.5px}
+.tpage .crumbs span{color:var(--ink);font-weight:600}
+.tbadges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(19,53,123,.09);color:var(--blue);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
+.badge.alt{background:var(--sand);color:#5b4a26}
+.badge svg{width:13px;height:13px}
+.tplaces{margin-top:14px;font-size:var(--fs-micro);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--sun-deep)}
+.tpage h1{margin-top:8px;font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.1;letter-spacing:-.02em;color:var(--blue-deep)}
+
+/* photo slider */
+.tgal{margin-top:clamp(20px,3vw,30px)}
+.tgal-main{position:relative;aspect-ratio:16/9;border-radius:calc(var(--radius) + 2px);overflow:hidden;background:var(--sand)}
+.tgal-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease)}
+.tgal-main img.on{opacity:1}
+.tgal-nav{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:rgba(255,253,249,.94);color:var(--ink);cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);transition:transform .25s var(--ease),background .2s}
+.tgal-nav:hover{transform:scale(1.08);background:#fff}
+.tgal-nav svg{width:18px;height:18px}
+.tgal-nav.prev{left:16px}
+.tgal-nav.next{right:16px}
+.tgal-count{position:absolute;right:16px;bottom:16px;z-index:2;padding:6px 12px;border-radius:999px;background:rgba(10,20,40,.72);backdrop-filter:blur(6px);color:#fff;font-size:13px;font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.tgal-thumbs{display:flex;gap:10px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.tgal-thumbs::-webkit-scrollbar{display:none}
+.tgal-thumbs button{flex:none;width:92px;aspect-ratio:3/2;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--sand);cursor:pointer;opacity:.6;outline:2px solid transparent;outline-offset:1px;transition:opacity .25s,outline-color .25s}
+.tgal-thumbs button:hover{opacity:1}
+.tgal-thumbs button.on{opacity:1;outline-color:var(--blue)}
+.tgal-thumbs img{width:100%;height:100%;object-fit:cover}
+
+/* tabs */
+.ttabs{position:sticky;top:var(--hh);z-index:15;margin-top:clamp(22px,3vw,34px);background:var(--paper);border-bottom:1px solid var(--line)}
+.ttabs ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.ttabs ul::-webkit-scrollbar{display:none}
+.ttabs a{position:relative;display:block;padding:16px 14px;font-size:14.5px;font-weight:600;color:var(--ink-soft);white-space:nowrap;transition:color .2s}
+.ttabs a:hover{color:var(--ink)}
+.ttabs a.on{color:var(--blue)}
+.ttabs a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+
+/* sections */
+.tsec{padding:clamp(30px,4vw,48px) 0 0;scroll-margin-top:calc(var(--hh) + 62px)}
+.inner .tsec[id]{scroll-margin-top:calc(var(--hh) + 62px)}
+.tsec > h2,.tsec-head h2{font-size:clamp(1.7rem,2.8vw,2.3rem);color:var(--blue-deep);margin-bottom:.6em}
+.tsec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.day-all{flex:none;padding:0;border:0;background:none;font-size:14px;font-weight:600;color:var(--blue);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(19,53,123,.3);text-underline-offset:4px}
+.day-all:hover{text-decoration-color:currentColor}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;margin:26px 0 0;padding:0}
+.tiles li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center}
+.tiles svg{width:24px;height:24px;margin-bottom:6px;color:var(--sun-deep)}
+.tiles span{font-size:12.5px;font-weight:500;color:var(--ink-soft)}
+.tiles b{font-size:.94rem;font-weight:650;line-height:1.35;color:var(--blue-deep);font-variant-numeric:lining-nums}
+.tiles b span{font:inherit;color:inherit}
+.tbox{margin-top:14px;padding:22px 24px 24px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.tbox h3{font-family:var(--sans);font-size:var(--fs-micro);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.tbox .route,.tbox .acts{margin-top:16px}
+.tbox .acts{grid-template-columns:repeat(3,1fr)}
+.tbox .acts li{background:var(--paper)}
+.tpage .tstay-row{margin-top:6px}
+
+/* days: one collapsible block each */
+.tpage .prose.days{position:relative;margin:0}
+.tpage .prose.days [data-l]{position:relative;counter-reset:d}
+.tpage .prose.days [data-l]::before{content:"";position:absolute;left:17px;top:24px;bottom:24px;border-left:2px solid var(--line)}
+.prose details.day{position:relative;counter-increment:d;margin:0 0 10px;padding:0 0 0 52px;border:0;border-radius:0}
+.prose details.day:hover{background:none;border:0}
+.prose details.day::before{content:counter(d);position:absolute;left:4px;top:15px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--paper);border:1.5px solid rgba(16,26,44,.25);color:var(--ink-soft);font-size:12.5px;font-weight:700;font-variant-numeric:lining-nums;box-shadow:0 0 0 5px var(--paper)}
+.prose details.day[open]::before{background:var(--blue);border-color:var(--blue);color:#fff}
+.prose details.day > summary{position:relative;display:block;padding:16px 46px 16px 18px;border:1px solid transparent;border-radius:14px;font-family:var(--sans);font-size:1.02rem;line-height:1.4;color:var(--blue-deep);cursor:pointer;list-style:none;transition:background .2s,border-color .2s}
+.prose details.day > summary::-webkit-details-marker{display:none}
+.prose details.day > summary strong{font-weight:650;color:inherit}
+.prose details.day > summary::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);transform:rotate(45deg);transition:transform .3s var(--ease)}
+.prose details.day[open] > summary::after{transform:rotate(-135deg);margin-top:-2px}
+.prose details.day > summary:hover{background:#fff;border-color:var(--line)}
+.prose details.day[open]{margin-bottom:16px}
+.prose details.day[open] > summary{background:#fff;border-color:var(--line);border-bottom-color:transparent;border-radius:14px 14px 0 0}
+.prose .day-b{padding:4px 22px 10px 18px;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;font-size:1rem}
+.prose .day-b > :last-child{margin-bottom:.6em}
+.prose .day-b:empty{display:none}
+
+/* booking card */
+.tside{position:sticky;top:calc(var(--hh) + 20px);display:grid;gap:14px}
+.tpage .tcard{position:static;display:block;padding:0;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:calc(var(--radius) + 2px);overflow:hidden;box-shadow:0 34px 70px -46px rgba(10,31,77,.7)}
+.tcard-top{padding:22px 26px 24px;background:var(--blue);color:#fff}
+.tcard-top span{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.tpage .tcard-price{margin-top:8px;font-family:var(--serif);font-size:2rem;line-height:1.1;color:#fff;font-variant-numeric:lining-nums}
+.tcard-price span{font:inherit;letter-spacing:0;text-transform:none;opacity:1}
+.tcard-body{display:flex;flex-direction:column;gap:10px;padding:8px 26px 24px}
+.tpage .tcard dl{margin:0 0 10px;border-top:0}
+.tpage .tcard dl div{border-bottom-color:var(--line);padding:14px 0}
+.tpage .tcard dt{opacity:1;color:var(--ink-soft)}
+.tpage .tcard .btn{justify-content:center;padding:16px}
+.tpage .tcard .btn-blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.tpage .tcard .btn-blue:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+.tpage .tcard .btn-ghost-dark{border-color:var(--line);color:var(--ink);background:none}
+.tpage .tcard .btn-ghost-dark:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tpage .ticks{margin:0;padding:16px 26px;background:var(--sand);opacity:1;color:var(--ink-soft)}
+.tpage .ticks li::before{border-color:var(--sun-deep)}
+.tcustom{padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;text-align:center}
+.tcustom p{font-size:14px;color:var(--ink-soft)}
+.tcustom a{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:14.5px;font-weight:650;color:var(--blue)}
+.tcustom svg{width:15px;height:15px;transition:transform .25s var(--ease)}
+.tcustom a:hover svg{transform:translateX(4px)}
+.no-hero .more{background:var(--sand)}
+
+@media (max-width:1000px){
+  .tpage-grid{grid-template-columns:1fr}
+  .tside{display:none}
+  .tbox .acts{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:680px){
+  .no-hero .tpage{padding-top:calc(var(--hh) + 16px)}
+  .tgal-main{aspect-ratio:4/3;margin-inline:calc(-1*clamp(18px,4vw,40px));border-radius:0}
+  .tgal-nav{width:38px;height:38px;margin-top:-19px}
+  .tgal-nav.prev{left:10px}.tgal-nav.next{right:10px}
+  .tgal-thumbs button{width:70px}
+  .ttabs{margin-inline:calc(-1*clamp(18px,4vw,40px));padding-inline:clamp(18px,4vw,40px)}
+  .ttabs a{padding:14px 10px}
+  .ttabs a.on::after{left:10px;right:10px}
+  .tiles{grid-template-columns:1fr 1fr;gap:8px}
+  .tiles li{padding:16px 10px}
+  .tbox{padding:18px 16px 18px}
+  .tpage .prose.days [data-l]::before{left:13px}
+  .prose details.day{padding-left:38px}
+  .prose details.day::before{left:0;top:13px}
+  .prose details.day > summary{padding:14px 38px 14px 14px;font-size:.98rem}
+  .prose details.day > summary::after{right:14px}
+  .prose .day-b{padding:2px 14px 8px}
+}

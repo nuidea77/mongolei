@@ -60,23 +60,27 @@ const I = {
 };
 const ACT_ICON = { naadam: 'flag', eagle: 'bird', ice: 'snow', city: 'city', monastery: 'temple', museum: 'museum', folklore: 'music', hiking: 'mountain', horse: 'paw', camel: 'paw', nomads: 'ger', reindeer: 'ger', wildlife: 'paw', birds: 'bird', hotsprings: 'waves', swim: 'waves', boat: 'boat', photo: 'camera', skate: 'snow', sled: 'snow' };
 
-// itinerary: wrap every "Day N" paragraph and what follows it in one block (text untouched)
+// itinerary: split the text into what comes before the days, the days (one
+// collapsible block each) and what follows. Only markup is added, no wording changes.
 function days(html) {
   const re = /<p><strong>(?:<strong>)*\s*(?:Day|Tag)[\s\u00a0]*\d+/g, at = [];
   for (let m; (m = re.exec(html));) at.push(m.index);
-  if (at.length < 2) return html;
-  let out = html.slice(0, at[0]), open = false;
+  if (at.length < 2) return { pre: html, days: '', post: '', n: 0 };
+  let out = '', post = '', n = 0;
   at.forEach((a, i) => {
     let seg = html.slice(a, at[i + 1] ?? html.length), rest = '';
     const stop = seg.slice(10).search(/<h[2-4]>|<div|<figure class="pics n[34]/);
     if (stop > -1 && (i === at.length - 1 || /<h[2-4]>|<div/.test(seg))) { rest = seg.slice(stop + 10); seg = seg.slice(0, stop + 10); }
     const bal = t => (seg.match(new RegExp('<' + t + '[ >]', 'g')) || []).length === (seg.match(new RegExp('</' + t + '>', 'g')) || []).length;
-    if (!['ul', 'ol', 'div', 'table', 'li'].every(bal)) { out += (open ? '</div>' : '') + seg + rest; open = false; return; }
-    if (!open) { out += '<div class="days">'; open = true; }
-    out += `<section class="day">${seg.replace('<p>', '<p class="day-h">')}</section>`;
-    if (rest || i === at.length - 1) { out += '</div>' + rest; open = false; }
+    const head = seg.match(/^<p>((?:<strong>)+[\s\S]*?(?:<\/strong>)+)(?:\s*<br>)*([\s\S]*?)<\/p>/);
+    if (!head || !['ul', 'ol', 'div', 'table', 'li'].every(bal)) out += seg;
+    else {
+      const more = head[2].trim() ? `<p>${head[2]}</p>` : '';
+      out += `<details class="day"${n++ ? '' : ' open'}><summary>${head[1]}</summary><div class="day-b">${more}${seg.slice(head[0].length)}</div></details>`;
+    }
+    if (i === at.length - 1) post = rest; else out += rest;
   });
-  return out;
+  return { pre: html.slice(0, at[0]), days: out, post, n };
 }
 // headings get ids so a contents list can link to them
 function toc(html, l) {
@@ -201,62 +205,96 @@ for (const t of tours) {
     title: { en: t.en.title, de: t.de.title },
     desc: firstText(t.en.html),
     hero: t.hero,
-    cls: 'has-bookbar',
-    main: `${hero({
-      img: t.hero, crumbs: [['Tours', '/tours/']], eyebrow: esc(CAT[t.cats[0]]), h1: bi(t.en.title, t.de.title),
-      extra: `
-    <div class="hero-cta">
-      <a class="btn btn-sun" href="${bookUrl}">Book this tour ${ARROW}</a>
-      <a class="btn btn-ghost" href="#itinerary">Itinerary &amp; details</a>
-    </div>`
-    })}
+    cls: 'has-bookbar no-hero',
+    main: (() => {
+      const en = days(body(t.en.html)), de = days(body(t.de.html));
+      const pics = [...new Set([t.hero, ...[...t.en.html.matchAll(/<img[^>]*? src="([^"]+)"/g)].map(m => m[1])])];
+      const block = (a, b) => [a.trim() ? `<div data-l="en">${a}</div>` : '', b.trim() ? `<div data-l="de" lang="de">${b}</div>` : ''].join('\n');
+      const tab = (id, label, show) => show ? `<li><a href="#${id}">${label}</a></li>` : '';
+      return `
+<section class="tpage">
+  <div class="wrap tpage-grid">
+    <div class="tmain">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i>/</i><a href="/tours/">Tours</a><i>/</i><span>${bi(t.en.title, t.de.title)}</span></nav>
+      <div class="tbadges"><span class="badge">${esc(CAT[t.cats[0]])}</span><span class="badge alt">${CLOCK}${bi(t.en.duration, t.de.duration)}</span></div>
+      <p class="tplaces">${bi(t.placeEn.slice(0, 4).join(', '), t.placeDe.slice(0, 4).join(', '))}</p>
+      <h1>${bi(t.en.title, t.de.title)}</h1>
 
-<div class="wrap">
-  <ul class="factbar">
-    <li>${I.clock}<div><span>Duration</span><b>${bi(t.en.duration, t.de.duration)}</b></div></li>
-    <li>${I.price}<div><span>Price</span><b>${bi(t.en.price, t.de.price)}</b></div></li>
-    <li>${I.pin}<div><span>Region</span><b class="sep">${t.region.map(r => `<i>${esc(r)}</i>`).join('')}</b></div></li>${t.stays.length ? `
-    <li>${I.bed}<div><span>Accommodation</span><b class="sep">${t.stays.map(k => `<i>${esc(STAY[k].name)}</i>`).join('')}</b></div></li>` : ''}
-  </ul>
-</div>
+      <div class="tgal" id="tgal">
+        <div class="tgal-main">${pics.map((p, i) => `<img${i ? ' loading="lazy"' : ' class="on"'} src="${p}" alt="">`).join('')}${pics.length > 1 ? `
+          <button class="tgal-nav prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
+          <button class="tgal-nav next" type="button" aria-label="Next photo">${ARROW}</button>
+          <span class="tgal-count"><b>1</b> / ${pics.length}</span>` : ''}
+        </div>${pics.length > 1 ? `
+        <div class="tgal-thumbs">${pics.map((p, i) => `<button type="button"${i ? '' : ' class="on"'} aria-label="Photo ${i + 1}"><img loading="lazy" src="${p}" alt=""></button>`).join('')}</div>` : ''}
+      </div>
 
-<section class="tsum">
-  <div class="wrap">
-    <div class="tsum-grid">
-      <div class="rv">
-        <span class="eyebrow">Destinations</span>
-        <ol class="route">${t.places.map((p, i) => `<li>${bi(t.placeEn[i], t.placeDe[i])}</li>`).join('')}</ol>
-      </div>
-      <div class="rv" style="--d:.08s">
-        <span class="eyebrow">Activities</span>
-        <ul class="acts">${t.acts.map(a => `<li>${I[ACT_ICON[a]]}<span>${ACT[a][0]}</span></li>`).join('')}</ul>
-      </div>
-    </div>${t.stays.length ? `
-    <div class="tstay rv">
-      <span class="eyebrow">Where you’ll stay</span>
-      <div class="tstay-row">${t.stays.map(k => `
-        <a class="ministay" href="/stay/${STAY[k].slug}/"><img loading="lazy" src="${stayImg(k)}" alt=""><span><b>${esc(STAY[k].name)}</b><small>${esc(STAY[k].blurb)}</small></span>${ARROW}</a>`).join('')}
-      </div>
-    </div>` : ''}
-  </div>
-</section>
+      <nav class="ttabs" aria-label="Section"><ul>
+        ${tab('overview', 'Overview', true)}${tab('itinerary', 'Itinerary', en.n)}${tab('details', 'Details', en.post.trim())}${tab('stay', 'Accommodation', t.stays.length)}
+      </ul></nav>
 
-<section class="tbody" id="itinerary">
-  <div class="wrap tbody-grid">
-    <article class="prose">
-${biBlock(days(body(t.en.html)), days(body(t.de.html)))}
-    </article>
-    <aside class="tcard">
-      <span class="eyebrow">${esc(CAT[t.cats[0]])}</span>
-      <h2>${bi(t.en.title, t.de.title)}</h2>
-      <p class="tcard-price">${bi(t.en.price, t.de.price)}</p>
-      <dl>
-        <div><dt>Duration</dt><dd>${bi(t.en.duration, t.de.duration)}</dd></div>
-        <div><dt>Destinations</dt><dd>${t.places.length}</dd></div>
-      </dl>
-      <a class="btn btn-blue" href="${bookUrl}">Book this tour ${ARROW}</a>
-      <a class="btn btn-ghost-dark" href="https://wa.me/97689848514">Ask on WhatsApp</a>
-      <ul class="ticks"><li>No payment now — this is only a request.</li><li>We usually answer within one working day.</li></ul>
+      <section class="tsec" id="overview">
+        <h2>Overview</h2>
+        <div class="prose">
+${block(en.pre, de.pre)}
+        </div>
+        <ul class="tiles">
+          <li>${I.clock}<span>Duration</span><b>${bi(t.en.duration, t.de.duration)}</b></li>
+          <li>${I.price}<span>Price</span><b>${bi(t.en.price, t.de.price)}</b></li>
+          <li>${I.pin}<span>Region</span><b class="sep">${t.region.map(r => `<i>${esc(r)}</i>`).join('')}</b></li>
+          <li>${I.flag}<span>Destinations</span><b>${t.places.length}</b></li>
+        </ul>
+        <div class="tbox">
+          <h3>Destinations</h3>
+          <ol class="route">${t.places.map((p, i) => `<li>${bi(t.placeEn[i], t.placeDe[i])}</li>`).join('')}</ol>
+        </div>
+        <div class="tbox">
+          <h3>Activities</h3>
+          <ul class="acts">${t.acts.map(a => `<li>${I[ACT_ICON[a]]}<span>${ACT[a][0]}</span></li>`).join('')}</ul>
+        </div>
+      </section>
+${en.n || de.n ? `
+      <section class="tsec" id="itinerary">
+        <div class="tsec-head"><h2>Day-by-Day Itinerary</h2>${en.n ? `<button class="day-all" type="button" data-open="Expand all" data-close="Collapse all">Expand all</button>` : ''}</div>
+        <div class="prose days">
+${block(en.days, de.days)}
+        </div>
+      </section>` : ''}${en.post.trim() || de.post.trim() ? `
+      <section class="tsec" id="details">
+        <h2>Details</h2>
+        <div class="prose">
+${block(en.post, de.post)}
+        </div>
+      </section>` : ''}${t.stays.length ? `
+      <section class="tsec" id="stay">
+        <h2>Where you’ll stay</h2>
+        <div class="tstay-row">${t.stays.map(k => `
+          <a class="ministay" href="/stay/${STAY[k].slug}/"><img loading="lazy" src="${stayImg(k)}" alt=""><span><b>${esc(STAY[k].name)}</b><small>${esc(STAY[k].blurb)}</small></span>${ARROW}</a>`).join('')}
+        </div>
+      </section>` : ''}
+    </div>
+
+    <aside class="tside">
+      <div class="tcard">
+        <div class="tcard-top">
+          <span>Booking details</span>
+          <p class="tcard-price">${bi(t.en.price, t.de.price)}</p>
+        </div>
+        <div class="tcard-body">
+          <dl>
+            <div><dt>Duration</dt><dd>${bi(t.en.duration, t.de.duration)}</dd></div>
+            <div><dt>Region</dt><dd class="sep">${t.region.map(r => `<i>${esc(r)}</i>`).join('')}</dd></div>
+            <div><dt>Destinations</dt><dd>${t.places.length}</dd></div>
+          </dl>
+          <a class="btn btn-blue" href="${bookUrl}">Book this tour ${ARROW}</a>
+          <a class="btn btn-ghost-dark" href="https://wa.me/97689848514">Ask on WhatsApp</a>
+        </div>
+        <ul class="ticks"><li>No payment now — this is only a request.</li><li>We usually answer within one working day.</li></ul>
+      </div>
+      <div class="tcustom">
+        <p>Need a custom itinerary?</p>
+        <a href="/#booking">Plan a custom trip ${ARROW}</a>
+      </div>
     </aside>
   </div>
 </section>
@@ -275,7 +313,8 @@ ${biBlock(days(body(t.en.html)), days(body(t.de.html)))}
     </div>
     <div class="center"><a class="btn btn-line" href="/tours/">See all tours ${ARROW}</a></div>
   </div>
-</section>`
+</section>`;
+    })()
   });
 }
 
