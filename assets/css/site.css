@@ -5,8 +5,8 @@
   --blue-deep:#053f5c;
   --sun:#f7ad19;
   --sun-deep:#d48f06;
-  --sand:#e9f6fa;
-  --paper:#fbfdfe;
+  --sand:#f2f5f7;
+  --paper:#fcfdfd;
   --line:rgba(16,26,44,.12);
   --radius:18px;
   --wrap:1240px;
@@ -1010,7 +1010,7 @@ a.hs-item{text-decoration:none}
 /* =====================================================================
    Tour page, second pass: same proportions and blocks as the reference
    ===================================================================== */
-.no-hero .tpage{--tbg:#f3f9fb;background:var(--tbg);padding-top:calc(var(--hh) + 22px)}
+.no-hero .tpage{--tbg:#f5f7f9;background:var(--tbg);padding-top:calc(var(--hh) + 22px)}
 .tpage > .wrap{max-width:1312px}
 .tpage-grid{grid-template-columns:minmax(0,1fr) 380px;gap:32px}
 .tpage .crumbs i{font-style:normal;opacity:.5;margin-inline:10px}
@@ -1160,7 +1160,7 @@ a.hs-item{text-decoration:none}
 
 /* activities: pills that take only the room they need */
 .tbox .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.tbox .acts li{gap:10px;padding:6px 16px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--tbg,#f3f9fb);font-size:.9rem;font-weight:600;color:var(--blue-deep)}
+.tbox .acts li{gap:10px;padding:6px 16px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--tbg,#f5f7f9);font-size:.9rem;font-weight:600;color:var(--blue-deep)}
 .tbox .acts li:hover{transform:none;border-color:rgba(247,173,25,.7);background:#fff}
 .tbox .acts svg{width:32px;height:32px;padding:7px;border-radius:50%;background:#fff;color:var(--sun-deep);box-shadow:0 0 0 1px var(--line)}
 
@@ -1465,3 +1465,5 @@ footer.ft::before{background:radial-gradient(70% 60% at 90% 0%,rgba(255,255,255,
 .booking .eyebrow::before,.seasons .eyebrow::before,.ft .eyebrow::before,.hero .eyebrow::before{background:var(--sun)}
 .btn-sun,.tcard #tb-go,.top-fab,.social a:hover,.to-top:hover i{color:var(--mist)}
 .btn-sun,.tcard #tb-go{text-shadow:0 1px 2px rgba(120,72,0,.5)}
+/* the palest sky tone is no longer used: labels on amber are white again */
+.btn-sun,.tcard #tb-go,.top-fab,.social a:hover,.to-top:hover i{color:#fff}
