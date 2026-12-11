@@ -1398,3 +1398,37 @@ html:has(dialog[open]){overflow:hidden}
 .mega-sig-list img{flex:none;width:46px;height:46px;border-radius:10px;object-fit:cover}
 .mega-sig-list b{font-size:15px;font-weight:600;line-height:1.25}
 .mega-sig .link{margin-left:6px}
+
+/* =====================================================================
+   Home booking, third pass: message and action on the left,
+   the three steps as a timeline card on the right
+   ===================================================================== */
+.bk2{grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,96px);align-items:center}
+.booking .bk2-main h2{margin:14px 0 20px}
+.bk2-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.bk2-cta .btn{padding:17px 28px;font-size:16px}
+.bk2-cta .btn-sun{box-shadow:0 18px 34px -16px rgba(242,160,31,.85)}
+.bk2-cta .btn-ghost svg{width:18px;height:18px}
+.bk2-notes{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.16)}
+.bk2-notes li{display:flex;align-items:center;gap:9px;font-size:14.5px;color:rgba(255,255,255,.86)}
+.bk2-notes svg{flex:none;width:19px;height:19px;color:#ffd08a}
+.bk2-card{position:relative;padding:clamp(26px,3vw,40px);border-radius:26px;background:var(--paper);color:var(--ink);box-shadow:0 50px 90px -36px rgba(0,0,0,.65)}
+.bk2-card::before{content:"";position:absolute;inset:-10px 22px auto;height:22px;border-radius:22px 22px 0 0;background:rgba(255,255,255,.16);z-index:-1}
+.bk2-card h3{font-size:clamp(1.5rem,2.2vw,1.85rem);font-weight:500}
+.bk2-card .steps{position:relative;margin-top:26px;gap:0}
+.bk2-card .steps li{position:relative;grid-template-columns:46px 1fr;gap:18px;padding-bottom:26px}
+.bk2-card .steps li:last-child{padding-bottom:0}
+.bk2-card .steps li:not(:last-child)::after{content:"";position:absolute;left:22px;top:50px;bottom:4px;border-left:1.5px dashed rgba(19,53,123,.28)}
+.bk2-card .steps li::before{width:46px;height:46px;border:0;background:var(--blue-deep);color:#ffd08a;font-size:19px}
+.bk2-card .steps b{font-size:1.06rem;color:var(--ink)}
+.bk2-card .steps span{display:block;margin-top:3px;font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
+.bk2-mail{display:flex;align-items:center;gap:10px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;font-weight:600;color:var(--blue-deep);transition:color .2s}
+.bk2-mail:hover{color:var(--blue)}
+.bk2-mail svg{width:18px;height:18px;color:#9a5a00}
+@media (max-width:900px){
+  .bk2{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .bk2-cta .btn{flex:1 1 100%;justify-content:center}
+  .bk2-notes{flex-direction:column}
+}

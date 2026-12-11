@@ -225,7 +225,7 @@
       waBtn.classList.toggle('off', aside);
       if(topFab) topFab.classList.toggle('off', !aside);
     }, {rootMargin:'0px 0px -25% 0px'});
-    [document.querySelector('#booking .bk-bar'), document.querySelector('footer')].forEach(function(el){ if(el) waIO.observe(el); });
+    [document.querySelector('#booking .bk2-card'), document.querySelector('footer')].forEach(function(el){ if(el) waIO.observe(el); });
   }
 
   var topBtn = document.querySelector('.top-fab');
