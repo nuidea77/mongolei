@@ -1,0 +1,446 @@
+{
+  "_note": "Per-tour extras that the old site did not have: category, places on the route, activities and kinds of stay. Everything here was picked from the tour's own itinerary text in content/site.json. A place is either one name or [English, German].",
+  "tours": [
+    {
+      "slug": "naadam-tour",
+      "src": "travels_18",
+      "cats": [
+        "top"
+      ],
+      "pop": true,
+      "places": [
+        "Ulaanbaatar",
+        "Kharkhorin",
+        "Ikh Tamir",
+        "Tsetserleg",
+        ["Orkhon Valley", "Orkhon-Tal"],
+        ["Tuvkhun Monastery", "Kloster Tuvkhun"],
+        "Bat-Ulzii",
+        ["Khogno Khan Sand Dunes", "Sanddünen von Khogno Khan"]
+      ],
+      "acts": [
+        "naadam",
+        "city",
+        "monastery",
+        "museum",
+        "hiking",
+        "camel",
+        "horse",
+        "nomads"
+      ],
+      "stays": [
+        "hotel",
+        "nomadic",
+        "ger"
+      ]
+    },
+    {
+      "slug": "land-of-the-tsaatans",
+      "src": "travels_19",
+      "cats": [
+        "top",
+        "north",
+        "signature"
+      ],
+      "pop": true,
+      "places": [
+        "Ulaanbaatar",
+        "Murun",
+        "Khatgal",
+        ["Lake Khuvsgul", "Khuvsgul-See"],
+        "Ulaan Uul",
+        ["Darkhad Depression", "Darkhad-Senke"],
+        "Tsagaan Nuur"
+      ],
+      "acts": [
+        "reindeer",
+        "horse",
+        "city",
+        "folklore",
+        "nomads"
+      ],
+      "stays": [
+        "hotel",
+        "ger",
+        "nomadic",
+        "guest",
+        "tent"
+      ]
+    },
+    {
+      "slug": "grand-mongolia-eagle-festival-adventure",
+      "src": "travels_9",
+      "cats": ["central", "north"],
+      "pop": true,
+      "places": [
+        "Ulaanbaatar",
+        ["Amarbayasgalant Monastery", "Kloster Amarbayasgalant"],
+        "Urantogoo",
+        "Murun",
+        ["Lake Khovsgol", "Chöwsgölsee"],
+        "Shine-Ider",
+        ["Khorgo Volcano", "Khorgo-Vulkan"],
+        ["Tsenkher Hot Springs", "Heiße Quellen von Tsenkher"],
+        "Kharkhorin",
+        "Elsen Tasarkhai",
+        "Ulgii",
+        "Sagsai",
+        ["Altai Tavan Bogd National Park", "Nationalpark Altai Tavan Bogd"],
+        ["Potanin Glacier", "Potanin-Gletscher"]
+      ],
+      "acts": [
+        "eagle",
+        "monastery",
+        "folklore",
+        "museum",
+        "horse",
+        "hiking",
+        "hotsprings",
+        "photo"
+      ],
+      "stays": [
+        "ger",
+        "tent",
+        "guest"
+      ]
+    },
+    {
+      "slug": "heart-of-mongolia-adventure",
+      "src": "travels_12",
+      "cats": [
+        "top"
+      ],
+      "pop": true,
+      "places": [
+        "Ulaanbaatar",
+        "Baga Gazariin Chuluu",
+        "Tsagaan Suvarga",
+        ["Vulture Gorge", "Geierschlucht"],
+        "Khongoriin Els",
+        "Bayanzag",
+        ["Ongii Monastery", "Kloster Ongii"],
+        ["Orkhon Waterfall", "Orchon-Wasserfall"],
+        ["Tuvkhun Monastery", "Kloster Tuvkhun"],
+        "Kharkhorin",
+        ["Khustai National Park", "Khustai-Nationalpark"]
+      ],
+      "acts": [
+        "city",
+        "monastery",
+        "museum",
+        "hiking",
+        "camel",
+        "nomads",
+        "wildlife"
+      ],
+      "stays": [
+        "hotel",
+        "nomadic",
+        "ger"
+      ]
+    },
+    {
+      "slug": "journey-through-eastern-mongolia",
+      "src": "travels_13",
+      "cats": [
+        "east"
+      ],
+      "pop": true,
+      "places": [
+        "Ulaanbaatar",
+        "Chinggis City",
+        "Binder",
+        "Batshireet",
+        "Ömnödelger",
+        "Dadal",
+        "Choibalsan",
+        "Khalkhin Gol",
+        ["Buir Lake", "Buir-See"],
+        "Matad",
+        "Dariganga"
+      ],
+      "acts": [
+        "hiking",
+        "nomads",
+        "wildlife",
+        "museum",
+        "swim",
+        "birds",
+        "photo"
+      ],
+      "stays": [
+        "nomadic"
+      ]
+    },
+    {
+      "slug": "grand-adventure-nature-experience-journey",
+      "src": "travels_17",
+      "cats": [
+        "central"
+      ],
+      "pop": true,
+      "places": [
+        "Ulaanbaatar",
+        ["Terelj National Park", "Terelj-Nationalpark"],
+        ["Uvs Lake", "Uvs-See"],
+        ["Khyargas Lake", "Khyargas-See"],
+        "Khetsuu Khad",
+        "Ulaagchiin Khar Nuur",
+        "Bor Khayariin Els",
+        "Otgontenger",
+        ["Khorgo Volcano", "Khorgo-Vulkan"],
+        ["Terkhiin Tsagaan Lake", "Terkhiin-Tsagaan-See"],
+        "Shine Ider",
+        ["Khuvsgul Lake", "Khuvsgul-See"],
+        ["Uran Togoo Volcano", "Vulkan Uran Togoo"],
+        ["Amarbayasgalant Monastery", "Kloster Amarbayasgalant"],
+        "Dugan Khad"
+      ],
+      "acts": [
+        "hiking",
+        "birds",
+        "nomads",
+        "boat",
+        "monastery",
+        "photo"
+      ],
+      "stays": ["hotel", "nomadic"]
+    },
+    {
+      "slug": "gobi-desert-highlights",
+      "src": "travels_11",
+      "cats": [
+        "south"
+      ],
+      "places": [
+        "Ulaanbaatar",
+        ["Khustai National Park", "Khustai-Nationalpark"],
+        "Baga Gazriin Chuluu",
+        "Tsagaan Suvarga",
+        ["Eagle Gorge", "Adlerschlucht"],
+        ["Khongor Sand Dunes", "Khongor-Sanddünen"],
+        "Bayanzag",
+        ["Ongi Monastery", "Kloster Ongi"],
+        "Kharkhorin"
+      ],
+      "acts": [
+        "city",
+        "wildlife",
+        "hiking",
+        "camel",
+        "nomads",
+        "monastery",
+        "museum",
+        "photo"
+      ],
+      "stays": [
+        "hotel",
+        "ger",
+        "tent"
+      ]
+    },
+    {
+      "slug": "nomadic-tour",
+      "src": "travels_10",
+      "cats": [
+        "south"
+      ],
+      "places": [
+        "Ulaanbaatar",
+        "Baga Gazariin Chuluu",
+        "Tsagaan Suvarga",
+        ["Eagle Gorge", "Adlerschlucht"],
+        "Khongoriin Els",
+        "Bayanzag",
+        ["Ongi Monastery", "Kloster Ongi"],
+        ["Orkhon Waterfall", "Orchon-Wasserfall"],
+        ["Tuvkhun Monastery", "Kloster Tuvkhun"],
+        ["Orkhon Valley", "Orkhon-Tal"],
+        "Kharkhorin",
+        ["Khustai National Park", "Khustai-Nationalpark"]
+      ],
+      "acts": [
+        "city",
+        "monastery",
+        "museum",
+        "hiking",
+        "camel",
+        "nomads",
+        "wildlife"
+      ],
+      "stays": [
+        "hotel",
+        "nomadic",
+        "ger"
+      ]
+    },
+    {
+      "slug": "grand-journey-eastern-northern-mongolia",
+      "src": "travels_14",
+      "cats": [
+        "north"
+      ],
+      "places": [
+        "Ulaanbaatar",
+        "Undurkhaan",
+        "Choibalsan",
+        ["Buir Lake", "Buir-See"],
+        "Khalkh Gol Sum",
+        "Dadal Sum",
+        "Batshireet Sum",
+        ["Khokh Lake", "Khokh-See"],
+        ["Amarbayasgalant Monastery", "Kloster Amarbayasgalant"],
+        ["Uran Togoo Volcano", "Vulkan Uran Togoo"],
+        ["Khovsgol Lake", "Khovsgol-See"],
+        "Khutag-Undur",
+        "Bulgan"
+      ],
+      "acts": [
+        "swim",
+        "birds",
+        "boat",
+        "hiking",
+        "monastery",
+        "museum",
+        "nomads",
+        "photo"
+      ],
+      "stays": [
+        "hotel"
+      ]
+    },
+    {
+      "slug": "majestic-eagle-adventure",
+      "src": "travels_15",
+      "cats": [
+        "west"
+      ],
+      "places": [
+        "Ulaanbaatar",
+        ["Amarbayasgalant Monastery", "Kloster Amarbayasgalant"],
+        "Urantogoo",
+        "Murun",
+        ["Khovsgol Lake", "Khovsgol-See"],
+        "Shine-Ider",
+        ["Khorgo Volcano", "Khorgo-Vulkan"],
+        ["Tsenkher Hot Springs", "Heiße Quellen von Tsenkher"],
+        "Kharkhorin",
+        "Elsen Tasarkhai",
+        "Ulgii",
+        "Sagsai",
+        ["Altai Tavan Bogd National Park", "Nationalpark Altai Tavan Bogd"],
+        ["Potanin Glacier", "Potanin-Gletscher"]
+      ],
+      "acts": [
+        "eagle",
+        "monastery",
+        "folklore",
+        "museum",
+        "boat",
+        "hiking",
+        "hotsprings"
+      ],
+      "stays": [
+        "ger",
+        "tent",
+        "guest"
+      ]
+    },
+    {
+      "slug": "saiga-antelope-wildlife-adventure",
+      "src": "travels_16",
+      "cats": [
+        "west"
+      ],
+      "places": [
+        "Ulaanbaatar",
+        ["Khovd Province", "Provinz Khovd"],
+        "Gobi-Altai",
+        "Shargiin Gobi",
+        ["Zavkhan Province", "Provinz Zavkhan"]
+      ],
+      "acts": [
+        "wildlife",
+        "birds",
+        "photo",
+        "nomads",
+        "hiking",
+        "city"
+      ],
+      "stays": ["hotel", "ger"]
+    },
+    {
+      "slug": "ice-festival-trip",
+      "src": "travels_23",
+      "cats": ["north", "signature"],
+      "places": [
+        "Ulaanbaatar",
+        "Murun",
+        ["Khövsgöl Lake", "Khövsgöl-See"],
+        ["Terelj National Park", "Terelj-Nationalpark"]
+      ],
+      "acts": [
+        "ice",
+        "city",
+        "monastery",
+        "skate",
+        "sled",
+        "horse",
+        "reindeer",
+        "nomads",
+        "hiking"
+      ],
+      "stays": [
+        "hotel"
+      ]
+    },
+    {
+      "slug": "eagle-festival-trip",
+      "src": "brandtour_2",
+      "cats": [
+        "signature"
+      ],
+      "places": [
+        "Ulaanbaatar",
+        ["Amarbayasgalant Monastery", "Kloster Amarbayasgalant"],
+        "Urantogoo",
+        "Murun",
+        ["Lake Khövsgöl", "Khövsgöl-See"],
+        "Shine-Ider",
+        ["Khorgo Volcano", "Khorgo-Vulkan"],
+        ["Tsenkher Hot Springs", "Heiße Quellen von Tsenkher"],
+        "Kharkhorin",
+        ["Altai Tavan Bogd National Park", "Nationalpark Altai Tavan Bogd"]
+      ],
+      "acts": [
+        "eagle",
+        "monastery",
+        "folklore",
+        "museum",
+        "boat",
+        "hiking",
+        "hotsprings"
+      ],
+      "stays": [
+        "ger",
+        "tent",
+        "guest"
+      ]
+    },
+    {
+      "slug": "bayan-khangai-eco-tour",
+      "src": "brandtour_1",
+      "cats": [
+        "signature"
+      ],
+      "places": [
+        ["Terelj National Park", "Terelj-Nationalpark"],
+        "Khongoriin Els",
+        ["Orkhon Valley", "Orchon-Tal"],
+        ["Khan Khentii Mountains", "Khan-Khentii-Gebirge"]
+      ],
+      "acts": ["nomads", "wildlife"],
+      "stays": []
+    }
+  ]
+}

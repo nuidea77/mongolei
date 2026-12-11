@@ -1,0 +1,499 @@
+(function(){
+  var doc = document.documentElement, body = document.body;
+
+  // header state
+  var header = document.getElementById('header');
+  var lastY = window.scrollY;
+  function onScroll(){
+    var y = window.scrollY;
+    header.classList.toggle('solid', y > 40);
+    // hide while scrolling down, show again on scroll up
+    if(Math.abs(y - lastY) > 6){
+      var busy = header.classList.contains('searching') || body.classList.contains('menu-open') || header.querySelector('.lang.open') || header.querySelector('.nav > li:hover > .mega') || header.contains(document.activeElement);
+      header.classList.toggle('hide', y > lastY && y > 160 && !busy);
+      lastY = y;
+    }
+  }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  // mobile menu
+  var burger = document.getElementById('burger'), mobile = document.getElementById('mobile');
+  function setMenu(open){
+    body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if(open) header.classList.remove('solid'); else onScroll();
+  }
+  burger.addEventListener('click', function(){ setMenu(!body.classList.contains('menu-open')); });
+  mobile.addEventListener('click', function(e){ if(e.target.closest('a,[data-lang]')) setMenu(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+
+  // hero slideshow
+  var slides = [].slice.call(document.querySelectorAll('#heroMedia img')), dots = document.getElementById('heroDots'), cur = 0, timer;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(dots) slides.forEach(function(_, i){
+    var b = document.createElement('button');
+    b.setAttribute('aria-label', 'Photo ' + (i + 1));
+    b.addEventListener('click', function(){ show(i); start(); });
+    dots.appendChild(b);
+  });
+  function show(i){
+    slides[cur].classList.remove('on');
+    cur = (i + slides.length) % slides.length;
+    slides[cur].loading = 'eager';
+    slides[cur].classList.add('on');
+    [].forEach.call(dots.children, function(d, n){ d.setAttribute('aria-current', n === cur); });
+  }
+  function start(){ clearInterval(timer); if(!reduce) timer = setInterval(function(){ show(cur + 1); }, 6500); }
+  if(slides.length && dots){ show(0); start(); }
+
+  // reveal on scroll
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else rv.forEach(function(el){ el.classList.add('in'); });
+
+  // tour filter + search (region chips + keyword from the nav search)
+  var chips = document.querySelectorAll('.chip'), tours = document.querySelectorAll('.tour');
+  var tourQuery = '';
+  var tsStatus = document.getElementById('tsStatus'), tsEmpty = document.getElementById('tsEmpty'), region = 'all';
+  var COUNT = {
+    en:function(n){ return n === 1 ? '1 tour found' : n + ' tours found'; },
+    de:function(n){ return n === 1 ? '1 Tour gefunden' : n + ' Touren gefunden'; },
+    ko:function(n){ return '투어 ' + n + '개'; }
+  };
+  function fold(v){ return v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function applyTours(){
+    var q = fold(tourQuery.trim()).split(/\s+/).filter(Boolean), shown = 0;
+    tours.forEach(function(t){
+      var text = fold(t.textContent);
+      var ok = (region === 'all' || (' ' + t.dataset.cat + ' ').indexOf(' ' + region + ' ') > -1)
+        && q.every(function(w){ return text.indexOf(w) > -1; });
+      t.hidden = !ok; t.classList.add('in'); if(ok) shown++;
+    });
+    var active = q.length;
+    if(tsEmpty) tsEmpty.hidden = shown > 0;
+    if(tsStatus){ tsStatus.hidden = !active || shown === 0; tsStatus.textContent = (COUNT[document.documentElement.lang] || COUNT.en)(shown); }
+    var tg = document.getElementById('tourGrid'); if(tg) tg.scrollLeft = 0; if(typeof swipeRefresh === 'function') swipeRefresh();
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed', x === c); });
+      region = c.dataset.filter; applyTours();
+    });
+  });
+  var hasGrid = !!document.getElementById('tourGrid');
+  function goTours(){
+    if(!hasGrid){ location.href = '/tours/' + (tourQuery.trim() ? '?q=' + encodeURIComponent(tourQuery.trim()) : ''); return; }
+    applyTours(); document.getElementById('tours').scrollIntoView();
+  }
+  var tsClear = document.getElementById('tsClear');
+  if(tsClear) tsClear.addEventListener('click', function(){
+    tourQuery = ''; chips[0].click();
+  });
+  var qs = new URLSearchParams(location.search);
+  if(hasGrid && (qs.get('cat') || qs.get('q'))){
+    tourQuery = qs.get('q') || '';
+    chips.forEach(function(c){ if(c.dataset.filter === qs.get('cat')){ region = c.dataset.filter; chips.forEach(function(x){ x.setAttribute('aria-pressed', x === c); }); } });
+    applyTours();
+  }
+  new MutationObserver(applyTours).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+
+  // mobile: progress bar under each swipe row
+  var swipeRows = [];
+  document.querySelectorAll('.sig-grid,.tour-grid,.season-grid,.stay-grid').forEach(function(row){
+    var bar = document.createElement('div'), fill = document.createElement('i');
+    bar.className = 'swipe-bar'; bar.setAttribute('aria-hidden', 'true'); bar.appendChild(fill);
+    row.insertAdjacentElement('afterend', bar);
+    function upd(){
+      var max = row.scrollWidth - row.clientWidth;
+      bar.style.visibility = max > 4 ? '' : 'hidden';
+      var w = max > 4 ? row.clientWidth / row.scrollWidth : 1;
+      fill.style.width = (w * 100) + '%';
+      fill.style.transform = 'translateX(' + (max > 4 ? (row.scrollLeft / max) * (1 / w - 1) * 100 : 0) + '%)';
+    }
+    row.addEventListener('scroll', upd, {passive:true});
+    window.addEventListener('resize', upd);
+    swipeRows.push({row:row, upd:upd}); upd();
+  });
+  function swipeRefresh(){ (swipeRows || []).forEach(function(r){ r.upd(); }); }
+  window.addEventListener('load', swipeRefresh);
+
+  // chat button steps aside where the page already offers WhatsApp
+  if('IntersectionObserver' in window){
+    var waBtn = document.querySelector('.wa'), waSeen = {};
+    var waIO = new IntersectionObserver(function(es){
+      es.forEach(function(e){ waSeen[e.target.id || e.target.tagName] = e.isIntersecting; });
+      waBtn.classList.toggle('off', Object.keys(waSeen).some(function(k){ return waSeen[k]; }));
+    }, {rootMargin:'0px 0px -25% 0px'});
+    [document.querySelector('#booking .form'), document.querySelector('footer')].forEach(function(el){ if(el) waIO.observe(el); });
+  }
+
+  // search in nav: panel under the header with live results, drives the same tour filter
+  var hsBtn = document.getElementById('hsBtn'), hsPanel = document.getElementById('hsPanel'), hsQ = document.getElementById('hsQ');
+  var hsSug = document.getElementById('hsSug'), hsBack = document.getElementById('hsBackdrop'), hsNone = document.getElementById('hsNone');
+  var hsLblPop = document.getElementById('hsLblPop'), hsLblRes = document.getElementById('hsLblRes'), hsIsOpen = false;
+  var ARROW = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
+  var ALL = window.MT_TOURS || [];
+  function hsRender(){
+    var lang = doc.lang === 'de' ? 'de' : 'en';
+    var q = fold(hsQ.value.trim()).split(/\s+/).filter(Boolean), n = 0;
+    hsSug.innerHTML = '';
+    ALL.forEach(function(t){
+      if(!q.length && !t.pop) return;
+      var hay = fold([t.en, t.de, t.places, t.acts].join(' '));
+      if(!q.every(function(w){ return hay.indexOf(w) > -1; })) return;
+      var b = document.createElement('a');
+      b.href = t.url; b.className = 'hs-item';
+      var img = document.createElement('img'); img.src = t.img; img.alt = ''; img.loading = 'lazy';
+      var box = document.createElement('span'), name = document.createElement('b'), meta = document.createElement('small');
+      name.textContent = t[lang] || t.en;
+      [t.dur, t.price[lang] || t.price.en].forEach(function(x, i){
+        if(i) meta.appendChild(document.createTextNode(' · '));
+        var e = document.createElement('span'); e.style.whiteSpace = 'nowrap'; e.textContent = x; meta.appendChild(e);
+      });
+      box.appendChild(name); box.appendChild(meta); b.appendChild(img); b.appendChild(box); b.insertAdjacentHTML('beforeend', ARROW);
+      hsSug.appendChild(b); n++;
+    });
+    hsNone.hidden = n > 0; hsLblPop.hidden = q.length > 0; hsLblRes.hidden = !q.length;
+  }
+  function hsOpen(o){
+    hsIsOpen = o; hsBtn.setAttribute('aria-expanded', o); hsPanel.setAttribute('aria-hidden', !o);
+    header.classList.toggle('searching', o); hsBack.classList.toggle('on', o);
+    if(o){ hsQ.value = tourQuery; hsRender(); setTimeout(function(){ hsQ.focus(); }, 60); }
+  }
+  function hsGo(){ tourQuery = hsQ.value; hsOpen(false); goTours(); }
+  hsBtn.addEventListener('click', function(){ hsOpen(!hsIsOpen); });
+  hsQ.addEventListener('input', hsRender);
+  hsBack.addEventListener('click', function(){ hsOpen(false); });
+  document.getElementById('hsClose').addEventListener('click', function(){ hsOpen(false); hsBtn.focus(); });
+  document.getElementById('hsForm').addEventListener('submit', hsGo);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && hsIsOpen){ hsOpen(false); hsBtn.focus(); } });
+
+  // lightbox
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('#gal button, .prose img'); if(!b || !lb || !lb.showModal) return;
+    var im = b.tagName === 'IMG' ? b : b.querySelector('img');
+    lbImg.src = im.src; lbImg.alt = im.alt; lbCap.textContent = (b.querySelector('.cap') || {}).textContent || '';
+    lb.showModal();
+  });
+  if(lb) lb.addEventListener('click', function(e){ if(e.target === lb) lb.close(); });
+
+  // booking form: min dates + mail fallback (replace with real backend action)
+  var form = document.getElementById('bookForm');
+  if(form){
+  var s = form.elements.start, en = form.elements.end;
+  var today = new Date().toISOString().slice(0,10);
+  s.min = today; en.min = today;
+  s.addEventListener('change', function(){ en.min = s.value || today; if(en.value && en.value < s.value) en.value = ''; });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = form.elements;
+    var lines = ['Name: ' + d.name.value, 'Email: ' + d.email.value, 'Phone: ' + d.phone.value, 'Tour: ' + d.tour.value,
+                 'Dates: ' + d.start.value + ' to ' + (d.end.value || '?'), 'Travellers: ' + d.pax.value, '', d.msg.value];
+    location.href = 'mailto:Info@mongoleitour.com?subject=' + encodeURIComponent('Tour request: ' + d.tour.value) + '&body=' + encodeURIComponent(lines.join('\n'));
+  });
+
+  var wantTour = new URLSearchParams(location.search).get('tour');
+  if(wantTour) [].forEach.call(form.elements.tour.options, function(o){ if(o.value === wantTour || o.text === wantTour) form.elements.tour.value = o.value; });
+  }
+
+  var cForm = document.querySelector('form[data-mailto]');
+  if(cForm) cForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = cForm.elements;
+    location.href = 'mailto:' + cForm.dataset.mailto + '?subject=' + encodeURIComponent(d.subject.value) + '&body=' + encodeURIComponent(['Name: ' + d.name.value, 'Email: ' + d.email.value, '', d.message.value].join('\n'));
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---------- languages: EN (source text in the HTML) / DE / KR ----------
+  // key = English text exactly as written in the HTML, value = [German, Korean]
+  var T = {
+    "Results":["Ergebnisse", "검색 결과"],
+    "Show all results":["Alle Ergebnisse anzeigen", "전체 결과 보기"],
+    "Close search":["Suche schließen", "검색 닫기"],
+    "Search":["Suche", "검색"],
+    "Tour, place or festival":["Tour, Ort oder Fest", "투어, 지역 또는 축제"],
+    "Duration":["Dauer", "기간"],
+    "Any length":["Beliebige Dauer", "기간 무관"],
+    "Up to 14 days":["Bis 14 Tage", "14일 이하"],
+    "15–21 days":["15–21 Tage", "15–21일"],
+    "22 days or more":["22 Tage oder mehr", "22일 이상"],
+    "Budget per person":["Budget pro Person", "1인 예산"],
+    "Any budget":["Beliebiges Budget", "예산 무관"],
+    "Up to 1000 €":["Bis 1000 €", "1000 € 이하"],
+    "Up to 1500 €":["Bis 1500 €", "1500 € 이하"],
+    "Up to 2000 €":["Bis 2000 €", "2000 € 이하"],
+    "Search tours":["Touren suchen", "투어 검색"],
+    "No tours match your search":["Keine Tour passt zu Ihrer Suche", "검색 조건에 맞는 투어가 없습니다"],
+    "Try a different word — or tell us what you have in mind and we will plan it for you.":["Versuchen Sie ein anderes Wort — oder sagen Sie uns, was Sie sich vorstellen, und wir planen es für Sie.", "다른 검색어로 시도해 보세요. 원하시는 여행을 알려 주시면 저희가 직접 계획해 드립니다."],
+    "Clear search":["Suche zurücksetzen", "검색 초기화"],
+    "Mongolian Tour Agency":["Mongolei-Reiseagentur","몽골 전문 여행사"],
+    "About Mongolia":["Die Mongolei","몽골 소개"],
+    "Signature Tours":["Signature-Touren","시그니처 투어"],
+    "Signature tours":["Signature-Touren","시그니처 투어"],
+    "Bayan Khangai Eco Tour":["Bayan-Khangai-Öko-Tour","바양 항가이 에코 투어"],
+    "Eagle Festival Trip":["Reise zum Adlerfest","독수리 축제 여행"],
+    "Excursion into the Land of the Tsaatans":["Ausflug ins Land der Tsaatan","차탕족의 땅으로 떠나는 여행"],
+    "Land of the Tsaatans":["Im Land der Tsaatan","차탕족의 땅"],
+    "Ice Festival Trip in Mongolia":["Reise zum Eisfestival in der Mongolei","몽골 얼음 축제 여행"],
+    "Ice Festival Trip":["Reise zum Eisfestival","얼음 축제 여행"],
+    "Tours":["Touren","투어"],
+    "All tours":["Alle Touren","전체 투어"],
+    "Top Tours":["Top-Touren","인기 투어"],
+    "Top tours":["Top-Touren","인기 투어"],
+    "Top Tour":["Top-Tour","인기 투어"],
+    "Central Mongolia":["Zentralmongolei","중부 몽골"],
+    "Northern Mongolia":["Nordmongolei","북부 몽골"],
+    "Southern Mongolia & Gobi":["Südmongolei & Gobi","남부 몽골 · 고비"],
+    "Eastern Mongolia":["Ostmongolei","동부 몽골"],
+    "Western Mongolia":["Westmongolei","서부 몽골"],
+    "Eastern Journey":["Ostmongolei","동부 여행"],
+    "City VIP Tour":["VIP-Stadttour","시티 VIP 투어"],
+    "Northern":["Norden","북부"],
+    "Central":["Zentrum","중부"],
+    "Eastern":["Osten","동부"],
+    "Where to Stay":["Unterkünfte","숙소"],
+    "Ger Camp":["Jurtencamp","게르 캠프"],
+    "Nomadic Family Stay":["Bei einer Nomadenfamilie","유목민 가정 체험"],
+    "Tent Camping Experience":["Zelten in der Natur","텐트 캠핑 체험"],
+    "Guest House":["Gästehaus","게스트하우스"],
+    "Hotels":["Hotels","호텔"],
+    "Seasons":["Jahreszeiten","계절"],
+    "Spring":["Frühling","봄"],
+    "Summer Festival":["Sommerfest","여름 축제"],
+    "Autumn":["Herbst","가을"],
+    "Winter Festival":["Winterfest","겨울 축제"],
+    "About Us":["Über uns","회사 소개"],
+    "Contact":["Kontakt","문의"],
+    "Plan my trip":["Reise planen","여행 계획하기"],
+
+    "Welcome to Mongolia":["Willkommen in der Mongolei","몽골에 오신 것을 환영합니다"],
+    "Ride across open steppe, sleep in a nomad’s ger, stand in the roar of Naadam. Every journey is planned and guided by our local team in Ulaanbaatar.":
+      ["Reiten Sie durch die weite Steppe, schlafen Sie in der Jurte einer Nomadenfamilie, erleben Sie das Naadam-Fest hautnah. Jede Reise wird von unserem Team in Ulaanbaatar geplant und begleitet.",
+       "드넓은 초원을 달리고, 유목민의 게르에서 잠들고, 나담 축제의 함성 속에 서 보세요. 모든 여정은 울란바토르 현지 팀이 직접 기획하고 안내합니다."],
+    "Explore tours":["Touren entdecken","투어 둘러보기"],
+    "Plan a custom trip":["Individuelle Reise planen","맞춤 여행 문의"],
+    "regions of Mongolia":["Regionen der Mongolei","개 지역"],
+    "signature tours":["Signature-Touren","개 시그니처 투어"],
+    "day journeys":["Tage Reisedauer","일 일정"],
+    "speaking team":["Betreuung","상담 가능"],
+
+    "Our own routes, built around the festivals and people that make Mongolia unlike anywhere else.":
+      ["Unsere eigenen Routen – rund um die Feste und Menschen, die die Mongolei einzigartig machen.",
+       "몽골을 특별하게 만드는 축제와 사람들을 중심으로 저희가 직접 설계한 코스입니다."],
+    "Meet the eagle hunters of western Mongolia and watch them compete.":
+      ["Begegnen Sie den Adlerjägern der Westmongolei und erleben Sie ihren Wettkampf.","서부 몽골의 독수리 사냥꾼들을 만나고 그들의 경연을 관람합니다."],
+    "An excursion to the reindeer herders of the northern taiga.":
+      ["Ein Ausflug zu den Rentierzüchtern der nördlichen Taiga.","북부 타이가의 순록 유목민을 찾아가는 여행입니다."],
+    "Winter on a frozen lake — the quiet, bright side of Mongolia.":
+      ["Winter auf dem zugefrorenen See – die stille, helle Seite der Mongolei.","얼어붙은 호수 위의 겨울, 고요하고 눈부신 몽골을 만납니다."],
+    "Slow travel through green Khangai country, close to the land.":
+      ["Entschleunigt durch das grüne Khangai-Gebirge – ganz nah an der Natur.","푸른 항가이 지역을 자연 가까이에서 천천히 여행합니다."],
+    "View tour":["Zur Tour","투어 보기"],
+
+    "Popular tours":["Beliebte Touren","인기 투어"],
+    "Prices are per person. Every itinerary can be adjusted to your dates, pace and group size.":
+      ["Preise pro Person. Jede Route lässt sich an Ihre Termine, Ihr Tempo und Ihre Gruppengröße anpassen.",
+       "가격은 1인 기준입니다. 모든 일정은 날짜, 여행 속도, 인원에 맞춰 조정할 수 있습니다."],
+    "Naadam Tour":["Naadam-Tour","나담 축제 투어"],
+    "Grand Mongolia & Eagle Festival Adventure":["Große Mongolei-Reise & Adlerfest","몽골 대일주 & 독수리 축제"],
+    "Heart of Mongolia Adventure":["Herz der Mongolei","몽골의 심장 어드벤처"],
+    "Journey Through Eastern Mongolia":["Reise durch die Ostmongolei","동부 몽골 여행"],
+    "Grand Adventure – Nature & Experience Journey":["Großes Abenteuer – Natur- und Erlebnisreise","그랜드 어드벤처 – 자연 & 체험 여행"],
+    "Gobi Desert Highlights":["Höhepunkte der Wüste Gobi","고비 사막 하이라이트"],
+    "Nomadic Tour":["Nomaden-Tour","유목민 투어"],
+    "Grand Journey Through Eastern & Northern Mongolia":["Große Reise durch die Ost- und Nordmongolei","동부 · 북부 몽골 대일주"],
+    "The Majestic Eagle Adventure":["Das majestätische Adler-Abenteuer","웅장한 독수리 어드벤처"],
+    "Saiga Antelope Wildlife Adventure":["Saiga-Antilopen – Wildtier-Abenteuer","사이가 영양 야생 탐험"],
+    "Wrestling, archery and horse racing — Mongolia’s biggest festival, seen up close.":
+      ["Ringen, Bogenschießen und Pferderennen – das größte Fest der Mongolei aus nächster Nähe.","씨름, 활쏘기, 말 경주 — 몽골 최대의 축제를 가까이에서 즐깁니다."],
+    "Travel north to the taiga and the families who live with their reindeer.":
+      ["In den Norden zur Taiga und zu den Familien, die mit ihren Rentieren leben.","북쪽 타이가로 떠나 순록과 함께 살아가는 가족들을 만납니다."],
+    "From Ulaanbaatar and Gandan Monastery to the eagle hunters’ festival.":
+      ["Von Ulaanbaatar und dem Gandan-Kloster bis zum Fest der Adlerjäger.","울란바토르와 간단 사원에서 독수리 사냥꾼 축제까지 이어지는 여정입니다."],
+    "The classic first journey: the country’s heartland in under two weeks.":
+      ["Die klassische erste Reise: das Herzland in weniger als zwei Wochen.","처음 가는 분께 추천하는 코스, 2주 안에 몽골의 중심부를 여행합니다."],
+    "Some of the most untouched and authentic regions of the east.":
+      ["Einige der unberührtesten und ursprünglichsten Regionen des Ostens.","가장 때 묻지 않은 동부 지역의 본모습을 만납니다."],
+    "Our longest route, for travellers who want to see it all without rushing.":
+      ["Unsere längste Route – für alle, die alles sehen möchten, ohne Eile.","서두르지 않고 모든 것을 보고 싶은 분들을 위한 가장 긴 코스입니다."],
+    "from":["ab","최저"],
+    "See all tours":["Alle Touren ansehen","전체 투어 보기"],
+
+    "When to go":["Beste Reisezeit","여행 시기"],
+    "The country changes completely through the year. Pick the season first — the right tour follows.":
+      ["Das Land verändert sich im Lauf des Jahres völlig. Wählen Sie zuerst die Jahreszeit – die passende Tour ergibt sich daraus.",
+       "몽골은 계절마다 전혀 다른 모습입니다. 먼저 계절을 고르면 알맞은 투어가 보입니다."],
+    "March – May":["März – Mai","3월 – 5월"],
+    "June – August":["Juni – August","6월 – 8월"],
+    "September – October":["September – Oktober","9월 – 10월"],
+    "November – February":["November – Februar","11월 – 2월"],
+    "The steppe wakes up, young animals arrive, and the roads are still empty.":
+      ["Die Steppe erwacht, die Jungtiere kommen zur Welt, und die Wege sind noch leer.","초원이 깨어나고 어린 가축이 태어나며, 길은 아직 한적합니다."],
+    "Green valleys and Naadam — the high point of the Mongolian year.":
+      ["Grüne Täler und Naadam – der Höhepunkt des mongolischen Jahres.","푸른 계곡과 나담 축제 — 몽골의 한 해 중 절정입니다."],
+    "Golden light, clear air and the eagle festivals of the west.":
+      ["Goldenes Licht, klare Luft und die Adlerfeste im Westen.","황금빛 햇살, 맑은 공기, 그리고 서부의 독수리 축제."],
+    "Frozen lakes, ice festivals and a silence you won’t forget.":
+      ["Zugefrorene Seen, Eisfestivals und eine Stille, die man nicht vergisst.","얼어붙은 호수와 얼음 축제, 그리고 잊지 못할 고요함."],
+
+    "Where you’ll stay":["Ihre Unterkünfte","숙소 안내"],
+    "Choose how close you want to be to nomadic life. Most tours combine several kinds of stay.":
+      ["Entscheiden Sie, wie nah Sie dem Nomadenleben kommen möchten. Die meisten Touren verbinden mehrere Unterkunftsarten.",
+       "유목 생활을 얼마나 가까이에서 경험할지 선택하세요. 대부분의 투어는 여러 숙소 유형을 함께 이용합니다."],
+    "Traditional felt gers in the middle of the landscape":["Traditionelle Filzjurten mitten in der Landschaft","자연 한가운데 자리한 전통 게르"],
+    "Simple, friendly, family-run":["Einfach, herzlich, familiengeführt","소박하고 친절한 가족 운영 숙소"],
+    "Comfort in Ulaanbaatar before and after":["Komfort in Ulaanbaatar – vor und nach der Tour","여행 전후 울란바토르에서의 편안한 숙박"],
+    "Live with a herder family and share their everyday life.":["Leben Sie bei einer Hirtenfamilie und teilen Sie ihren Alltag.","유목민 가족과 함께 지내며 그들의 일상을 나눕니다."],
+    "Camp where no road leads — under a sky full of stars.":["Zelten, wo keine Straße hinführt – unter einem Himmel voller Sterne.","길이 닿지 않는 곳, 별이 쏟아지는 하늘 아래에서 캠핑합니다."],
+
+    "Gallery":["Galerie","갤러리"],
+    "A few moments from the road. Tap any photo to see it larger.":["Ein paar Momente von unterwegs. Tippen Sie auf ein Foto, um es größer zu sehen.","여행길에서 담은 순간들입니다. 사진을 누르면 크게 볼 수 있습니다."],
+    "Gobi Desert":["Wüste Gobi","고비 사막"],
+    "Eagle hunters":["Adlerjäger","독수리 사냥꾼"],
+    "Naadam":["Naadam","나담 축제"],
+    "Chinggis Khaan":["Dschingis Khan","칭기즈 칸"],
+    "Monasteries":["Klöster","사원"],
+    "Open steppe":["Weite Steppe","드넓은 초원"],
+    "Waterfalls":["Wasserfälle","폭포"],
+    "Sacred sites":["Heilige Stätten","성지"],
+    "Ice Festival":["Eisfestival","얼음 축제"],
+
+    "Booking":["Buchung","예약"],
+    "Whether you need help planning an itinerary or just have a question, our team is here for every step of your journey to Mongolia.":
+      ["Ob Sie Hilfe bei der Reiseplanung brauchen oder einfach eine Frage haben – unser Team begleitet Sie bei jedem Schritt Ihrer Mongolei-Reise.",
+       "일정 계획에 도움이 필요하시거나 궁금한 점이 있으시면, 몽골 여행의 모든 단계에서 저희 팀이 함께합니다."],
+    "Send your request":["Anfrage senden","문의 보내기"],
+    "Pick a tour, or simply tell us what you’d like to see.":["Wählen Sie eine Tour oder sagen Sie uns einfach, was Sie sehen möchten.","투어를 고르거나, 보고 싶은 것을 편하게 알려 주세요."],
+    "Get a personal plan":["Persönlichen Plan erhalten","맞춤 일정 받기"],
+    "We reply with a route, dates and a clear price.":["Wir antworten mit Route, Terminen und einem klaren Preis.","코스, 날짜, 명확한 가격을 정리해 답변드립니다."],
+    "Travel with a local team":["Mit einem lokalen Team reisen","현지 팀과 함께 여행"],
+    "Guide, driver and stays — all arranged for you.":["Guide, Fahrer und Unterkünfte – alles für Sie organisiert.","가이드, 기사, 숙소까지 모두 준비해 드립니다."],
+    "Book a tour":["Tour anfragen","투어 예약 문의"],
+    "No payment now — this is only a request.":["Jetzt keine Zahlung – dies ist nur eine Anfrage.","지금 결제하지 않습니다. 문의만 접수됩니다."],
+    "Your name":["Ihr Name","이름"],
+    "Email":["E-Mail","이메일"],
+    "Start date":["Anreise","시작일"],
+    "End date":["Abreise","종료일"],
+    "Tour":["Tour","투어"],
+    "Not sure yet — help me choose":["Noch unsicher – bitte beraten Sie mich","아직 미정 — 추천해 주세요"],
+    "Phone / WhatsApp":["Telefon / WhatsApp","전화 / WhatsApp"],
+    "Travellers":["Reisende","인원"],
+    "Anything we should know?":["Was sollten wir wissen?","전하고 싶은 말씀"],
+    "(optional)":["(optional)","(선택)"],
+    "Send request":["Anfrage senden","문의 보내기"],
+    "We usually answer within one working day.":["Wir antworten in der Regel innerhalb eines Werktags.","보통 영업일 기준 1일 이내에 답변드립니다."],
+
+    "Company":["Unternehmen","회사"],
+    "Travel Destination":["Reiseziele","여행지"],
+    "Support":["Service","고객 지원"],
+    "Terms and Conditions":["Allgemeine Geschäftsbedingungen","이용 약관"],
+    "Online Booking":["Online-Buchung","온라인 예약"],
+    "Get in touch":["Kontakt","연락처"],
+    "Follow us":["Folgen Sie uns","팔로우"],
+    "All signature tours":["Alle Signature-Touren","시그니처 투어 전체 보기"],
+    "All accommodation":["Alle Unterkünfte","숙소 전체 보기"],
+    "Small-group and private tours across Mongolia, planned and guided by our local team in Ulaanbaatar.":
+      ["Kleingruppen- und Privatreisen durch die Mongolei – geplant und begleitet von unserem Team in Ulaanbaatar.","울란바토르 현지 팀이 직접 기획하고 안내하는 소규모 · 프라이빗 몽골 여행."],
+    "Back to top":["Nach oben","맨 위로"],
+    "Mongoleitour.com. All rights reserved.":["Mongoleitour.com. Alle Rechte vorbehalten.","Mongoleitour.com. All rights reserved."],
+    "Chat with us":["Chatten Sie mit uns","채팅 상담"],
+
+    // inner pages
+    "Home":["Startseite","홈"],
+    "Destinations":["Reiseziele","여행지"],
+    "Activities":["Aktivitäten","액티비티"],
+    "Book this tour":["Diese Tour anfragen","이 투어 문의하기"],
+    "Itinerary & details":["Reiseverlauf & Details","일정 및 상세 정보"],
+    "Price":["Preis","가격"],
+    "Ask on WhatsApp":["Per WhatsApp fragen","WhatsApp으로 문의"],
+    "More tours":["Weitere Touren","다른 투어"],
+    "Tours with this kind of stay":["Touren mit dieser Unterkunft","이 숙소를 이용하는 투어"],
+    "Naadam festival":["Naadam-Fest","나담 축제"],
+    "Eagle Festival":["Adlerfest","독수리 축제"],
+    "City tour":["Stadtrundfahrt","시티 투어"],
+    "Monastery visits":["Klosterbesuche","사원 방문"],
+    "Museum visits":["Museumsbesuche","박물관 관람"],
+    "Folklore performance":["Folklore-Aufführung","민속 공연"],
+    "Hiking":["Wandern","하이킹"],
+    "Horse riding":["Reiten","승마"],
+    "Camel riding":["Kamelreiten","낙타 타기"],
+    "Visiting nomadic families":["Besuch bei Nomadenfamilien","유목민 가정 방문"],
+    "Visiting reindeer herders":["Besuch bei Rentierzüchtern","순록 유목민 방문"],
+    "Wildlife watching":["Tierbeobachtung","야생동물 관찰"],
+    "Birdwatching":["Vogelbeobachtung","조류 관찰"],
+    "Hot springs":["Heiße Quellen","온천"],
+    "Swimming":["Schwimmen","수영"],
+    "Boat trips":["Bootsfahrten","보트 타기"],
+    "Photography":["Fotografie","사진 촬영"],
+    "Ice skating":["Eislaufen","아이스 스케이팅"],
+    "Dog sledding":["Hundeschlittenfahren","개썰매"]
+  };
+  // headings that contain an <em> highlight
+  var H = {
+    hero:{en:"The land of the <em>endless</em> sky.", de:"Das Land des <em>endlosen</em> Himmels.", ko:"<em>끝없는</em> 하늘의 땅."},
+    sig:{en:"Four journeys you’ll find <em>only with us</em>", de:"Vier Reisen, die es <em>nur bei uns</em> gibt", ko:"<em>오직 저희와 함께</em> 만나는 네 가지 여정"},
+    tours:{en:"Find the journey that <em>fits you</em>", de:"Finden Sie die Reise, die <em>zu Ihnen passt</em>", ko:"<em>나에게 맞는</em> 여행을 찾아보세요"},
+    seasons:{en:"Four seasons, <em>four Mongolias</em>", de:"Vier Jahreszeiten, <em>viermal Mongolei</em>", ko:"사계절, <em>네 가지 몽골</em>"},
+    stay:{en:"From a felt ger to a <em>city hotel</em>", de:"Von der Filzjurte bis zum <em>Stadthotel</em>", ko:"전통 게르에서 <em>도심 호텔</em>까지"},
+    gal:{en:"Mongolia, <em>in pictures</em>", de:"Die Mongolei <em>in Bildern</em>", ko:"<em>사진으로 보는</em> 몽골"},
+    book:{en:"Tell us your dates. <em>We’ll do the rest.</em>", de:"Nennen Sie uns Ihre Daten. <em>Den Rest erledigen wir.</em>", ko:"날짜만 알려주세요. <em>나머지는 저희가 준비합니다.</em>"},
+    foot:{en:"Your journey starts <em>with one message.</em>", de:"Ihre Reise beginnt <em>mit einer Nachricht.</em>", ko:"여행은 <em>메시지 한 통으로</em> 시작됩니다."}
+  };
+  var TITLE = {
+    en:"Mongolei Tour — Mongolian Tour Agency | Tours across Mongolia",
+    de:"Mongolei Tour — Mongolei-Reiseagentur | Reisen durch die Mongolei",
+    ko:"Mongolei Tour — 몽골 전문 여행사 | 몽골 투어"
+  };
+  var IDX = {de:0, ko:1};
+  function norm(s){ return s.replace(/\s+/g, ' ').trim(); }
+  function tr(key, lang){
+    if(lang === 'en') return key;
+    var m = key.match(/^(\d+) days · (\d+) nights$/);
+    if(m) return lang === 'de' ? m[1] + ' Tage · ' + m[2] + ' Nächte' : m[1] + '일 · ' + m[2] + '박';
+    m = key.match(/^(\d+) days$/);
+    if(m) return lang === 'de' ? m[1] + ' Tage' : m[1] + '일';
+    return T[key] ? T[key][IDX[lang]] : key;
+  }
+  var nodes = [], w = document.createTreeWalker(body, NodeFilter.SHOW_TEXT), n;
+  while((n = w.nextNode())){
+    var p = n.parentElement;
+    if(!p || p.closest('script,style,address,[data-h],[data-lang],[data-l],.prose')) continue;
+    var k = norm(n.nodeValue);
+    if(k) nodes.push({n:n, k:k, lead:n.nodeValue.match(/^\s*/)[0], trail:n.nodeValue.match(/\s*$/)[0]});
+  }
+  var groups = [].map.call(document.querySelectorAll('optgroup'), function(g){ return {g:g, k:g.label}; });
+  function setLang(lang, save){
+    if(!TITLE[lang]) lang = 'en';
+    nodes.forEach(function(o){ o.n.nodeValue = o.lead + tr(o.k, lang) + o.trail; });
+    groups.forEach(function(o){ o.g.label = tr(o.k, lang); });
+    document.querySelectorAll('[data-ph]').forEach(function(i){ i.placeholder = tr(i.dataset.ph, lang); });
+    document.querySelectorAll('[data-h]').forEach(function(h){ h.innerHTML = H[h.dataset.h][lang]; });
+    document.querySelectorAll('[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang === lang); });
+    doc.lang = lang; document.title = doc.getAttribute('data-title-' + (lang === 'de' ? 'de' : 'en')) || TITLE[lang];
+    document.getElementById('langCur').textContent = {en:'EN', de:'DE', ko:'KR'}[lang];
+    if(save) try{ localStorage.setItem('lang', lang); }catch(e){}
+  }
+  var langBox = document.getElementById('lang'), langBtn = document.getElementById('langBtn');
+  function langOpen(o){ langBox.classList.toggle('open', o); langBtn.setAttribute('aria-expanded', o); }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-lang]');
+    if(b) setLang(b.dataset.lang, true);
+    langOpen(e.target.closest('#langBtn') ? !langBox.classList.contains('open') : false);
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') langOpen(false); });
+  var saved = null; try{ saved = localStorage.getItem('lang'); }catch(e){}
+  var nav = (navigator.language || 'en').slice(0,2).toLowerCase();
+  setLang(saved || (TITLE[nav] ? nav : 'en'), false);
+})();
+// placeholder links (href="#") do nothing instead of jumping to the top of the page
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[href="#"]');
+  if(a) e.preventDefault();
+});
