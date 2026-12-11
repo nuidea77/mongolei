@@ -1355,3 +1355,36 @@ dialog.bk-modal[open]{animation:bkIn .35s var(--ease)}
   .bk-bar-act{width:100%}
   .bk-bar .btn-sun{width:100%;justify-content:center}
 }
+
+/* =====================================================================
+   UI / accessibility pass: contrast, tap targets, overlaps
+   ===================================================================== */
+/* amber labels on light backgrounds: 2.6:1 -> 5:1 */
+.tplaces,.day .dn{color:#9a5a00}
+.day.solo .dn{color:var(--blue-deep)}
+/* larger hit areas for small text links */
+.crumbs a{display:inline-block;padding:8px 4px;margin:-8px -4px}
+.day-all{padding:10px 6px;margin:-10px -6px}
+.header-top a{padding-block:10px}
+.ft-links a,.ft-contact a{padding-block:5px}
+.ft-links{gap:2px}
+/* the pop-up keeps the page behind it still */
+html:has(dialog[open]){overflow:hidden}
+/* visible focus on dark surfaces and inside the pop-up */
+.booking :focus-visible,.ft :focus-visible,.hero :focus-visible{outline-color:#ffd08a}
+.bk-x:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:50%}
+@media (max-width:1000px){
+  /* the booking bar already holds the main action; the chat bubble only covered text */
+  .has-bookbar .wa{display:none}
+}
+@media (max-width:680px){
+  /* room for the chat bubble under the hero buttons */
+  .hero .hero-in{padding-bottom:92px}
+  .top-fab{width:46px;height:46px}
+  .ft-bottom{padding-bottom:70px}
+}
+@media (max-width:520px){
+  .tsec-head{flex-wrap:wrap;gap:6px 16px}
+  .tsec-head h2{white-space:nowrap;font-size:1.6rem}
+  .tsec-side{width:100%;justify-content:space-between}
+}
