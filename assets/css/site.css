@@ -495,7 +495,18 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
   .stay-row{flex-wrap:wrap}
   .stay-row p{flex-basis:100%;order:3;margin:0}
   .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
-  .fields{grid-template-columns:1fr}
+  /* booking form: keep short pairs side by side so the form stays compact */
+  .fields{gap:10px 10px}
+  .field:has(#f-name),.field:has(#f-email),.field:has(#c-name),.field:has(#c-email){grid-column:1/-1}
+  .field{gap:4px}
+  .field input,.field select,.field textarea{padding:10px 12px;border-radius:10px}
+  .field input[type="date"]{min-height:44px;padding-inline:10px}
+  .field textarea{min-height:60px}
+  .form{padding:20px 16px}
+  .form h3{font-size:24px}
+  .form > p{margin-bottom:14px;font-size:14px}
+  .form .btn{margin-top:14px;padding:14px}
+  .form .note{margin-top:10px}
   .foot{grid-template-columns:1fr}
   .facts{gap:8px 24px}
   .facts b{font-size:22px}
@@ -509,7 +520,11 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
 .dots button{position:relative}
 .dots button::after{content:"";position:absolute;inset:-14px 0}
 .wa{transition:transform .3s var(--ease),opacity .3s,visibility .3s}
-.wa.off{opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none}
+.wa.off,.top-fab.off{opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none}
+/* back to top takes the chat button's place once that steps aside */
+.top-fab{position:fixed;right:20px;bottom:20px;z-index:30;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:#1b1300;box-shadow:0 14px 30px -10px rgba(0,0,0,.55);transition:transform .3s var(--ease),opacity .3s,visibility .3s}
+.top-fab:hover{transform:translateY(-3px)}
+.top-fab svg{width:20px;height:20px}
 .swipe-bar{display:none}
 @media (max-width:680px){
   section{padding-block:60px}
@@ -560,7 +575,7 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
   .ft-contact a{display:block;padding-block:9px}
   .ft-bottom{padding-bottom:10px}
   .to-top i{width:44px;height:44px}
-  .wa{right:16px;bottom:16px}
+  .wa,.top-fab{right:16px;bottom:16px}
   .hs-item{grid-template-columns:64px 1fr auto;gap:12px}
   .hs-item img{width:64px;height:52px}
 }

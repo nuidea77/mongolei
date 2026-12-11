@@ -124,13 +124,18 @@
 
   // chat button steps aside where the page already offers WhatsApp
   if('IntersectionObserver' in window){
-    var waBtn = document.querySelector('.wa'), waSeen = {};
+    var waBtn = document.querySelector('.wa'), topFab = document.querySelector('.top-fab'), waSeen = {};
     var waIO = new IntersectionObserver(function(es){
       es.forEach(function(e){ waSeen[e.target.id || e.target.tagName] = e.isIntersecting; });
-      waBtn.classList.toggle('off', Object.keys(waSeen).some(function(k){ return waSeen[k]; }));
+      var aside = Object.keys(waSeen).some(function(k){ return waSeen[k]; });
+      waBtn.classList.toggle('off', aside);
+      if(topFab) topFab.classList.toggle('off', !aside);
     }, {rootMargin:'0px 0px -25% 0px'});
     [document.querySelector('#booking .form'), document.querySelector('footer')].forEach(function(el){ if(el) waIO.observe(el); });
   }
+
+  var topBtn = document.querySelector('.top-fab');
+  if(topBtn) topBtn.addEventListener('click', function(e){ e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); });
 
   // search in nav: panel under the header with live results, drives the same tour filter
   var hsBtn = document.getElementById('hsBtn'), hsPanel = document.getElementById('hsPanel'), hsQ = document.getElementById('hsQ');
