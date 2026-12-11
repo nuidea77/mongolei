@@ -110,6 +110,38 @@
     var gx = null, gMain = tgal.querySelector('.tgal-main');
     gMain.addEventListener('touchstart', function(e){ gx = e.touches[0].clientX; }, {passive:true});
     gMain.addEventListener('touchend', function(e){ if(gx === null || gImgs.length < 2) return; var dx = e.changedTouches[0].clientX - gx; gx = null; if(Math.abs(dx) > 40) gShow(gi + (dx < 0 ? 1 : -1)); });
+    // slideshow with a pause button
+    var gPlay = tgal.querySelector('.tgal-play'), gTimer = null;
+    var gRun = function(on){
+      clearInterval(gTimer); gTimer = on ? setInterval(function(){ if(!document.hidden) gShow(gi + 1); }, 5000) : null;
+      if(gPlay){ gPlay.classList.toggle('off', !on); gPlay.setAttribute('aria-label', on ? 'Pause slideshow' : 'Play slideshow'); }
+    };
+    if(gPlay){
+      gPlay.addEventListener('click', function(){ gRun(!gTimer); });
+      gRun(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+      [gPrev, gNext].concat([].slice.call(gTh)).forEach(function(b){ if(b) b.addEventListener('click', function(){ if(gTimer) gRun(true); }); });
+    }
+  }
+  // tour page: share button
+  var tShare = document.getElementById('tshare');
+  if(tShare) tShare.addEventListener('click', function(){
+    var lab = tShare.querySelector('span'), url = location.origin + location.pathname;
+    if(navigator.share){ navigator.share({title: document.title, url: url}).catch(function(){}); return; }
+    var done = function(){ var dl = document.documentElement.lang, k = tShare.dataset.done; lab.textContent = dl === 'en' ? k : (tr(k, dl) || k); setTimeout(function(){ lab.textContent = dl === 'en' ? 'Share' : (tr('Share', dl) || 'Share'); }, 2200); };
+    if(navigator.clipboard) navigator.clipboard.writeText(url).then(done, function(){});
+  });
+  // tour page: date and group size go along to the request form
+  var tbGo = document.getElementById('tb-go');
+  if(tbGo){
+    var tbDate = document.getElementById('tb-date'), tbPax = document.getElementById('tb-pax'), tbBase = tbGo.getAttribute('href');
+    tbDate.min = new Date().toISOString().slice(0,10);
+    var tbSync = function(){
+      var parts = tbBase.split('#');
+      tbGo.href = parts[0] + (tbDate.value ? '&start=' + tbDate.value : '') + '&pax=' + tbPax.value + '#' + parts[1];
+      document.querySelectorAll('.bookbar a').forEach(function(a){ a.href = tbGo.href; });
+    };
+    document.querySelectorAll('.tstep button').forEach(function(b){ b.addEventListener('click', function(){ tbPax.value = Math.min(40, Math.max(1, (+tbPax.value || 2) + (+b.dataset.d))); tbSync(); }); });
+    tbDate.addEventListener('change', tbSync);
   }
   // tour page: open or close every day at once
   var dayAll = document.querySelector('.day-all');
@@ -124,6 +156,7 @@
   new MutationObserver(function(){ setTimeout(dayLabel, 0); }).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
   // tour page: mark the section being read in the tab row
   var tTabs = document.querySelectorAll('.ttabs a');
+  if(tTabs.length) tTabs[0].classList.add('on');
   if(tTabs.length && 'IntersectionObserver' in window){
     var tabIO = new IntersectionObserver(function(es){
       es.forEach(function(e){ if(e.isIntersecting) tTabs.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); });
@@ -264,7 +297,10 @@
     location.href = 'mailto:Info@mongoleitour.com?subject=' + encodeURIComponent('Tour request: ' + d.tour.value) + '&body=' + encodeURIComponent(lines.join('\n'));
   });
 
-  var wantTour = new URLSearchParams(location.search).get('tour');
+  var bq = new URLSearchParams(location.search);
+  if(/^\d{4}-\d\d-\d\d$/.test(bq.get('start') || '') && bq.get('start') >= today){ s.value = bq.get('start'); en.min = s.value; }
+  if(+bq.get('pax') >= 1 && +bq.get('pax') <= 40) form.elements.pax.value = +bq.get('pax');
+  var wantTour = bq.get('tour');
   if(wantTour) [].forEach.call(form.elements.tour.options, function(o){ if(o.value === wantTour || o.text === wantTour) form.elements.tour.value = o.value; });
   }
 
@@ -479,6 +515,11 @@
     "Details":["Details","상세 정보"],
     "Day-by-Day Itinerary":["Reiseverlauf Tag für Tag","일자별 일정"],
     "Booking details":["Buchungsdetails","예약 정보"],
+    "Select date":["Datum wählen","날짜 선택"],
+    "No payment now":["Jetzt keine Zahlung","지금 결제 없음"],
+    "Reply within a day":["Antwort binnen eines Tages","하루 안에 답변"],
+    "Share":["Teilen","공유"],
+    "Link copied":["Link kopiert","링크 복사됨"],
     "Need a custom itinerary?":["Individuelle Reiseroute gewünscht?","맞춤 일정이 필요하신가요?"],
     "Expand all":["Alle öffnen","모두 펼치기"],
     "Collapse all":["Alle schließen","모두 접기"],

@@ -76,11 +76,17 @@ function days(html) {
     if (!head || !['ul', 'ol', 'div', 'table', 'li'].every(bal)) out += seg;
     else {
       const more = head[2].trim() ? `<p>${head[2]}</p>` : '';
-      out += `<details class="day"${n++ ? '' : ' open'}><summary>${head[1]}</summary><div class="day-b">${more}${seg.slice(head[0].length)}</div></details>`;
+      const hm = head[1].match(/^((?:<strong>)+\s*)((?:Day|Tag)[\s\u00a0]*\d+)(\s*[–:\-]?\s*)([\s\S]*?)((?:<\/strong>)+[\s\S]*)$/);
+      const sum = hm ? `${hm[1]}<span class="dn">${hm[2]}</span><span class="ds">${hm[3]}</span>${hm[4].trim() ? `<span class="dt">${hm[4]}</span>` : ''}${hm[5]}` : head[1];
+      out += `<details class="day${hm && !hm[4].trim() ? ' solo' : ''}"${n++ ? '' : ' open'}><summary>${sum}</summary><div class="day-b">${more}${seg.slice(head[0].length)}</div></details>`;
     }
     if (i === at.length - 1) post = rest; else out += rest;
   });
   return { pre: html.slice(0, at[0]), days: out, post, n };
+}
+// "Included / Not included" paragraphs become two cards side by side (markup only)
+function incl(html) {
+  return html.replace(/(<p><strong>[^<]*(?:ncluded|enthalten)[^<]*<\/strong><\/p>)((?:\s*<p>(?!<strong>)[^<]*<\/p>)+)\s*(<p><strong>[^<]*<\/strong><\/p>)((?:\s*<p>(?!<strong>)[^<]*<\/p>)+)/, (m, h1, a, h2, b) => `<div class="incl"><div class="incl-c yes">${h1}${a}</div><div class="incl-c no">${h2}${b}</div></div>`);
 }
 // headings get ids so a contents list can link to them
 function toc(html, l) {
@@ -120,7 +126,7 @@ ${HEAD_LINKS}<link rel="preload" as="image" href="${hero}">
 </head>
 <body class="inner${cls ? ' ' + cls : ''}">
 
-${HEADER}<main>
+${/no-hero/.test(cls || '') ? HEADER.replace('class="header"', 'class="header solid"') : HEADER}<main>
 ${main}
 </main>
 
@@ -215,16 +221,17 @@ for (const t of tours) {
 <section class="tpage">
   <div class="wrap tpage-grid">
     <div class="tmain">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i>/</i><a href="/tours/">Tours</a><i>/</i><span>${bi(t.en.title, t.de.title)}</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i>›</i><a href="/tours/">Tours</a><i>›</i><span>${bi(t.en.title, t.de.title)}</span></nav>
       <div class="tbadges"><span class="badge">${esc(CAT[t.cats[0]])}</span><span class="badge alt">${CLOCK}${bi(t.en.duration, t.de.duration)}</span></div>
       <p class="tplaces">${bi(t.placeEn.slice(0, 4).join(', '), t.placeDe.slice(0, 4).join(', '))}</p>
       <h1>${bi(t.en.title, t.de.title)}</h1>
+      <div class="tmeta"><button class="tpill" type="button" id="tshare" data-done="Link copied"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.5" r="2.3"/><circle cx="5" cy="10" r="2.3"/><circle cx="15" cy="15.5" r="2.3"/><path d="M7 9l6-3.4M7 11l6 3.4"/></svg><span>Share</span></button><a class="tpill" href="https://wa.me/97689848514"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l1.2-3.6A7 7 0 1 1 7 16.2L3 17z"/></svg><span>Ask on WhatsApp</span></a></div>
 
       <div class="tgal" id="tgal">
         <div class="tgal-main">${pics.map((p, i) => `<img${i ? ' loading="lazy"' : ' class="on"'} src="${p}" alt="">`).join('')}${pics.length > 1 ? `
           <button class="tgal-nav prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
           <button class="tgal-nav next" type="button" aria-label="Next photo">${ARROW}</button>
-          <span class="tgal-count"><b>1</b> / ${pics.length}</span>` : ''}
+          <div class="tgal-ctl"><button class="tgal-play" type="button" aria-label="Pause slideshow"></button><span class="tgal-count"><b>1</b> / ${pics.length}</span></div>` : ''}
         </div>${pics.length > 1 ? `
         <div class="tgal-thumbs">${pics.map((p, i) => `<button type="button"${i ? '' : ' class="on"'} aria-label="Photo ${i + 1}"><img loading="lazy" src="${p}" alt=""></button>`).join('')}</div>` : ''}
       </div>
@@ -255,7 +262,7 @@ ${block(en.pre, de.pre)}
       </section>
 ${en.n || de.n ? `
       <section class="tsec" id="itinerary">
-        <div class="tsec-head"><h2>Day-by-Day Itinerary</h2>${en.n ? `<button class="day-all" type="button" data-open="Expand all" data-close="Collapse all">Expand all</button>` : ''}</div>
+        <div class="tsec-head"><h2>Day-by-Day Itinerary</h2><div class="tsec-side"><span class="day-n">${t.days} days</span>${en.n ? `<button class="day-all" type="button" data-open="Expand all" data-close="Collapse all">Expand all</button>` : ''}</div></div>
         <div class="prose days">
 ${block(en.days, de.days)}
         </div>
@@ -263,7 +270,7 @@ ${block(en.days, de.days)}
       <section class="tsec" id="details">
         <h2>Details</h2>
         <div class="prose">
-${block(en.post, de.post)}
+${block(incl(en.post), incl(de.post))}
         </div>
       </section>` : ''}${t.stays.length ? `
       <section class="tsec" id="stay">
@@ -281,15 +288,14 @@ ${block(en.post, de.post)}
           <p class="tcard-price">${bi(t.en.price, t.de.price)}</p>
         </div>
         <div class="tcard-body">
-          <dl>
-            <div><dt>Duration</dt><dd>${bi(t.en.duration, t.de.duration)}</dd></div>
-            <div><dt>Region</dt><dd class="sep">${t.region.map(r => `<i>${esc(r)}</i>`).join('')}</dd></div>
-            <div><dt>Destinations</dt><dd>${t.places.length}</dd></div>
-          </dl>
-          <a class="btn btn-blue" href="${bookUrl}">Book this tour ${ARROW}</a>
-          <a class="btn btn-ghost-dark" href="https://wa.me/97689848514">Ask on WhatsApp</a>
+          <label class="tf"><span>Select date</span><input type="date" id="tb-date"></label>
+          <div class="tf"><span>Travellers</span>
+            <div class="tstep"><button type="button" data-d="-1" aria-label="Fewer travellers">−</button><output id="tb-pax">2</output><button type="button" data-d="1" aria-label="More travellers">+</button></div>
+          </div>
+          <div class="trow"><span>Duration</span><b>${bi(t.en.duration, t.de.duration)}</b></div>
+          <a class="btn btn-blue" id="tb-go" href="${bookUrl}">Book this tour <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
         </div>
-        <ul class="ticks"><li>No payment now — this is only a request.</li><li>We usually answer within one working day.</li></ul>
+        <ul class="tfoot"><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l6 2.2v4.6c0 3.7-2.5 6.7-6 8.2-3.5-1.5-6-4.5-6-8.2V4.7l6-2.2z"/></svg><span>No payment now</span></li><li>${I.clock}<span>Reply within a day</span></li></ul>
       </div>
       <div class="tcustom">
         <p>Need a custom itinerary?</p>

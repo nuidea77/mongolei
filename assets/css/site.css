@@ -1006,3 +1006,131 @@ a.hs-item{text-decoration:none}
 /* a tab row with a single tab says nothing */
 .ttabs:has(li:only-child){display:none}
 .ttabs:has(li:only-child) + .tsec{padding-top:clamp(22px,3vw,34px)}
+
+/* =====================================================================
+   Tour page, second pass: same proportions and blocks as the reference
+   ===================================================================== */
+.no-hero .tpage{--tbg:#f8f6f1;background:var(--tbg);padding-top:calc(var(--hh) + 22px)}
+.tpage > .wrap{max-width:1312px}
+.tpage-grid{grid-template-columns:minmax(0,1fr) 380px;gap:32px}
+.tpage .crumbs i{font-style:normal;opacity:.5;margin-inline:10px}
+.tpage .crumbs{margin-bottom:14px;font-size:13px}
+.tplaces{margin-top:16px;letter-spacing:.16em}
+.tpage h1{margin-top:6px;font-size:clamp(2rem,3.6vw,3rem);font-weight:500;line-height:1.15}
+.tmeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tpill{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink-soft);font:inherit;font-size:13px;font-weight:500;line-height:1.3;cursor:pointer;transition:color .2s,border-color .2s}
+.tpill:hover{color:var(--blue);border-color:rgba(19,53,123,.4)}
+.tpill svg{width:15px;height:15px}
+.tgal{margin-top:22px}
+.tgal-main{border-radius:16px;box-shadow:0 20px 44px -30px rgba(10,31,77,.55)}
+.tgal-ctl{position:absolute;right:16px;bottom:16px;z-index:2;display:flex;align-items:center;gap:8px}
+.tgal-ctl .tgal-count{position:static}
+.tgal-play{position:relative;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:rgba(10,20,40,.72);backdrop-filter:blur(6px);cursor:pointer}
+.tgal-play::before{content:"";position:absolute;left:11px;top:10px;width:10px;height:12px;border-left:3.5px solid #fff;border-right:3.5px solid #fff;box-sizing:border-box}
+.tgal-play.off::before{left:12px;top:9px;width:0;height:0;border:7px solid transparent;border-left:11px solid #fff;border-right:0}
+.tgal-thumbs{gap:8px;margin-top:12px}
+.tgal-thumbs button{width:90px;border-radius:8px}
+.ttabs{background:var(--tbg);margin-top:26px}
+.ttabs ul{gap:8px}
+.ttabs a{padding:16px 16px;font-size:14px;font-weight:500}
+.ttabs a.on{font-weight:600}
+.ttabs a.on::after{left:0;right:0;height:2px}
+
+/* text fills the column; the section title is the only big heading */
+.tpage .prose{max-width:none;font-size:1rem;line-height:1.75}
+.tpage .prose > [data-l] > :first-child{margin-top:0}
+.tpage .prose h2{padding-top:0;margin:1.6em 0 .6em;font-size:clamp(1.3rem,1.9vw,1.55rem);color:var(--blue-deep)}
+.tpage .prose h2::before{display:none}
+.tsec{padding-top:40px}
+.tsec > h2,.tsec-head h2{font-size:clamp(1.7rem,2.6vw,2.1rem);font-weight:500;margin-bottom:16px}
+.tsec-head{align-items:center;margin-bottom:8px}
+.tsec-head h2{margin-bottom:0}
+.tsec-side{display:flex;align-items:center;gap:16px;flex:none}
+.day-n{font-size:13px;color:var(--ink-soft)}
+.tiles{margin-top:24px}
+.tiles li{padding:22px 12px;border-color:transparent;box-shadow:0 1px 0 var(--line),0 12px 26px -22px rgba(10,31,77,.5)}
+.tiles svg{color:var(--sun-deep)}
+.tiles span{font-size:12px}
+.tiles b{font-size:.86rem;color:var(--blue)}
+.tbox{border-color:transparent;box-shadow:0 1px 0 var(--line),0 12px 26px -22px rgba(10,31,77,.5)}
+
+/* days: number, small "Day n" label and title; the open day is one white card */
+.tpage .prose.days{margin-top:16px}
+.tpage .prose.days [data-l]::before{left:27px;top:30px;bottom:30px;border-left-width:1.5px}
+.prose details.day{margin:0 0 4px;padding:0;border:1px solid transparent;border-radius:16px;transition:background .25s,box-shadow .25s}
+.prose details.day:hover{border:1px solid transparent}
+.prose details.day::before{left:14px;top:18px;width:26px;height:26px;font-size:12px;background:var(--tbg);box-shadow:0 0 0 4px var(--tbg)}
+.prose details.day[open]{margin:6px 0 14px;background:#fff;border-color:var(--line);box-shadow:0 16px 34px -26px rgba(10,31,77,.55)}
+.prose details.day[open]:hover{border-color:var(--line)}
+.prose details.day[open]::before{box-shadow:0 0 0 4px #fff}
+.prose details.day > summary,.prose details.day[open] > summary{padding:14px 56px 14px 56px;border:0;border-radius:16px;background:none;font-size:.98rem;line-height:1.4}
+.prose details.day > summary:hover{background:none}
+.prose details.day:not([open]) > summary:hover .dt,.prose details.day.solo:not([open]) > summary:hover .dn{color:var(--blue)}
+.prose details.day > summary strong{display:block;font-weight:600}
+.day .dn{display:block;margin-bottom:2px;font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sun-deep)}
+.day .ds{display:none}
+.day .dt{display:block;color:var(--blue-deep);transition:color .2s}
+.day.solo .dn{margin:6px 0;font-size:.98rem;letter-spacing:0;text-transform:none;color:var(--blue-deep)}
+.prose details.day > summary::after{right:22px;width:8px;height:8px;border-width:1.5px}
+.prose details.day[open] > summary::before{content:"";position:absolute;right:11px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:9px;background:var(--tbg)}
+.prose .day-b{padding:0 22px 14px 56px;background:none;border:0;border-radius:0;font-size:.97rem}
+.prose .day-b img{border-radius:10px}
+
+/* included / not included */
+.incl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.2em 0 1.6em}
+.incl-c{padding:22px 24px;border-radius:16px;background:#fff;box-shadow:0 1px 0 var(--line),0 12px 26px -22px rgba(10,31,77,.5)}
+.prose .incl-c > p{position:relative;margin:0 0 .65em;padding-left:28px;font-size:.94rem;line-height:1.5}
+.prose .incl-c > p:last-child{margin-bottom:0}
+.prose .incl-c > p:first-child{margin-bottom:1em;padding-left:38px;font-size:1rem;line-height:28px}
+.incl-c > p::before{content:"";position:absolute;left:4px;top:.32em;width:11px;height:6px;border-left:2px solid #1f9d63;border-bottom:2px solid #1f9d63;transform:rotate(-45deg)}
+.incl-c.no > p::before{left:3px;top:.68em;width:12px;height:0;border-left:0;border-bottom:2px solid #c4533f;transform:none}
+.incl-c > p:first-child::before{left:0;top:0;width:28px;height:28px;border:0;border-radius:50%;background:rgba(31,157,99,.14);transform:none}
+.incl-c.no > p:first-child::before{left:0;top:0;width:28px;height:28px;border:0;background:rgba(196,83,63,.14)}
+.incl-c > p:first-child::after{content:"";position:absolute;left:9px;top:9px;width:10px;height:6px;border-left:2px solid #1f9d63;border-bottom:2px solid #1f9d63;transform:rotate(-45deg)}
+.incl-c.no > p:first-child::after{left:8px;top:13px;width:12px;height:0;border-left:0;border-bottom:2px solid #c4533f;transform:none}
+
+/* booking card: date, travellers, summary row, one button */
+.tside{top:calc(var(--hh) + 16px);gap:16px}
+.tpage .tcard{border:0;border-radius:16px;box-shadow:0 1px 0 var(--line),0 30px 60px -40px rgba(10,31,77,.6)}
+.tcard-top{padding:20px 24px 22px}
+.tpage .tcard-price{font-size:1.75rem}
+.tcard-body{gap:16px;padding:22px 24px 24px}
+.tf{display:block}
+.tf > span{display:block;margin-bottom:8px;font-size:12px;font-weight:600;color:var(--blue)}
+.tf input[type=date]{display:block;width:100%;min-width:0;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--tbg);color:var(--ink);font:inherit;font-size:14.5px;-webkit-appearance:none;appearance:none}
+.tf input[type=date]:focus{outline:2px solid var(--blue);outline-offset:1px}
+.tstep{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 10px;border:1px solid var(--line);border-radius:12px}
+.tstep button{width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:18px;line-height:1;cursor:pointer;transition:border-color .2s,color .2s}
+.tstep button:hover{border-color:var(--blue);color:var(--blue)}
+.tstep output{font-size:14.5px;font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 14px;border:1px solid var(--line);border-radius:12px;background:var(--tbg)}
+.trow span{font-size:13px;color:var(--ink-soft)}
+.trow b{font-family:var(--serif);font-size:1.15rem;font-weight:500;color:var(--blue-deep);font-variant-numeric:lining-nums;text-align:right}
+.trow b span{font:inherit;color:inherit}
+.tpage .tcard .btn{padding:17px;border-radius:999px;gap:10px;box-shadow:0 14px 26px -16px rgba(19,53,123,.9)}
+.tpage .tcard .btn svg{width:15px;height:15px}
+.tfoot{display:flex;justify-content:center;gap:22px;list-style:none;margin:0;padding:15px 16px;background:var(--tbg);border-top:1px solid var(--line)}
+.tfoot li{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-soft)}
+.tfoot svg{width:15px;height:15px;opacity:.75}
+.tcustom{padding:22px 20px;border:0;border-radius:16px;box-shadow:0 1px 0 var(--line),0 12px 26px -22px rgba(10,31,77,.5)}
+.tcustom p{font-size:13.5px}
+.tcustom a{font-size:14px}
+.tpage .ministay{border-color:transparent;box-shadow:0 1px 0 var(--line),0 12px 26px -22px rgba(10,31,77,.5)}
+
+@media (max-width:1100px){.tpage-grid{grid-template-columns:minmax(0,1fr) 340px;gap:24px}}
+@media (max-width:1000px){.tpage-grid{grid-template-columns:1fr}}
+@media (max-width:680px){
+  .tgal-main{box-shadow:none}
+  .tgal-ctl{right:10px;bottom:10px}
+  .ttabs a{padding:14px 10px}
+  .ttabs a.on::after{left:0;right:0}
+  .tsec{padding-top:30px}
+  .tpage .prose.days [data-l]::before{left:21px}
+  .prose details.day::before{left:8px;top:17px}
+  .prose details.day > summary,.prose details.day[open] > summary{padding:13px 44px 13px 44px}
+  .prose details.day > summary::after{right:18px}
+  .prose details.day[open] > summary::before{right:7px}
+  .prose .day-b{padding:0 14px 10px 14px}
+  .incl{grid-template-columns:1fr}
+  .incl-c{padding:18px 18px}
+}
