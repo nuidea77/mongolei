@@ -1134,3 +1134,55 @@ a.hs-item{text-decoration:none}
   .incl{grid-template-columns:1fr}
   .incl-c{padding:18px 18px}
 }
+
+/* =====================================================================
+   Tour page: facts strip, route stepper, activity pills
+   ===================================================================== */
+.tiles{grid-template-columns:repeat(4,1fr);gap:0;padding:6px 0;border-radius:16px;background:#fff;box-shadow:0 1px 0 var(--line),0 12px 26px -22px rgba(10,31,77,.5)}
+.tiles li{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:1px;align-items:center;justify-items:start;padding:16px 18px;border:0;border-radius:0;background:none;box-shadow:none;text-align:left}
+.tiles li + li::before{content:"";position:absolute;left:0;top:14px;bottom:14px;border-left:1px solid var(--line)}
+.tiles svg{grid-row:1 / 3;width:42px;height:42px;margin:0;padding:10px;border-radius:12px;background:rgba(242,160,31,.14);color:var(--sun-deep)}
+.tiles span{align-self:end;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.tiles b{align-self:start;font-size:.92rem;font-weight:650;line-height:1.3;color:var(--blue-deep)}
+.tiles b span{letter-spacing:0;text-transform:none}
+
+.tbox{margin-top:16px;padding:24px 26px 26px}
+.tbox h3{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.18em;color:var(--ink-soft)}
+.tbox h3::after{content:"";flex:1;border-top:1px solid var(--line)}
+
+/* route: numbered stops on one continuous line */
+.tbox .route{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:22px 0;margin-top:22px}
+.tbox .route li{position:relative;display:block;padding:40px 14px 0 0;font-size:.9rem;font-weight:600;line-height:1.35;color:var(--blue-deep)}
+.tbox .route li::before{position:absolute;left:0;top:0;z-index:1;width:30px;height:30px;margin:0;background:#fff;color:var(--blue);border:1.5px solid var(--blue);font-size:12px;box-shadow:0 0 0 4px #fff}
+.tbox .route li:first-child::before{background:var(--sun);border-color:var(--sun);color:#1b1300}
+.tbox .route li:last-child::before{background:var(--blue);color:#fff}
+.tbox .route li:not(:last-child)::after{content:"";position:absolute;left:30px;right:0;top:14px;width:auto;height:0;margin:0;border-top:2px dotted rgba(19,53,123,.35)}
+
+/* activities: pills that take only the room they need */
+.tbox .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tbox .acts li{gap:10px;padding:6px 16px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--tbg,#f8f6f1);font-size:.9rem;font-weight:600;color:var(--blue-deep)}
+.tbox .acts li:hover{transform:none;border-color:rgba(242,160,31,.7);background:#fff}
+.tbox .acts svg{width:32px;height:32px;padding:7px;border-radius:50%;background:#fff;color:var(--sun-deep);box-shadow:0 0 0 1px var(--line)}
+
+@media (max-width:860px){
+  .tiles{grid-template-columns:1fr 1fr}
+  .tiles li:nth-child(3)::before{display:none}
+  .tiles li:nth-child(n+3)::after{content:"";position:absolute;left:18px;right:18px;top:0;border-top:1px solid var(--line)}
+}
+@media (max-width:680px){
+  .tiles li{grid-template-columns:36px minmax(0,1fr);column-gap:10px;padding:14px 12px}
+  .tiles svg{width:36px;height:36px;padding:8px;border-radius:10px}
+  .tiles li:nth-child(n+3)::after{left:12px;right:12px}
+  .tiles b{font-size:.86rem}
+  .tbox{padding:20px 16px 20px}
+  .tbox .route{grid-template-columns:1fr;gap:0}
+  .tbox .route li{padding:5px 0 19px 44px;font-size:.94rem}
+  .tbox .route li:last-child{padding-bottom:0}
+  .tbox .route li:not(:last-child)::after{left:14px;right:auto;top:30px;bottom:0;border-top:0;border-left:2px dotted rgba(19,53,123,.35)}
+  .tbox .acts{gap:8px}
+  .tbox .acts li{padding:5px 13px 5px 5px;font-size:.86rem}
+  .tbox .acts svg{width:28px;height:28px;padding:6px}
+}
+@media (max-width:680px){
+  .tbox .route li:not(:last-child)::after{height:auto;top:32px;bottom:2px}
+}
