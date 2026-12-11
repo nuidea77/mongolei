@@ -11,6 +11,8 @@
     if(Math.abs(y - lastY) > 6){
       var busy = header.classList.contains('searching') || body.classList.contains('menu-open') || header.querySelector('.lang.open') || header.querySelector('.nav > li:hover > .mega') || header.contains(document.activeElement);
       header.classList.toggle('hide', y > lastY && y > 160 && !busy);
+      // sticky bars below the header move up into its place while it is hidden
+      body.classList.toggle('hdr-hidden', header.classList.contains('hide'));
       lastY = y;
     }
   }
@@ -116,8 +118,10 @@
     all.forEach(function(d){ d.open = open; });
     dayAll.dataset.state = open ? 'open' : '';
     var key = open ? dayAll.dataset.close : dayAll.dataset.open;
-    var dl = document.documentElement.lang; dayAll.textContent = dl === 'en' ? key : tr(key, dl);
+    dayAll.dataset.key = key; dayLabel();
   });
+  function dayLabel(){ if(!dayAll || !dayAll.dataset.key) return; var dl = document.documentElement.lang; dayAll.textContent = dl === 'en' ? dayAll.dataset.key : tr(dayAll.dataset.key, dl); }
+  new MutationObserver(function(){ setTimeout(dayLabel, 0); }).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
   // tour page: mark the section being read in the tab row
   var tTabs = document.querySelectorAll('.ttabs a');
   if(tTabs.length && 'IntersectionObserver' in window){

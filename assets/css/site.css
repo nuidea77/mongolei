@@ -995,3 +995,14 @@ a.hs-item{text-decoration:none}
   .prose details.day > summary::after{right:14px}
   .prose .day-b{padding:2px 14px 8px}
 }
+
+/* sticky bars follow the header: when it slides away they take its place */
+.inner.hdr-hidden .subnav,.inner.hdr-hidden .tbar,.inner.hdr-hidden .ttabs{top:0}
+.inner.hdr-hidden .toc{top:84px}
+.inner.hdr-hidden .tside{top:20px}
+.subnav,.tbar,.ttabs,.toc,.tside{transition:top .4s var(--ease)}
+/* portrait on About Us: keep the ring inside the column */
+.prose .c4 > img:first-child{margin:7px 7px 18px}
+/* a tab row with a single tab says nothing */
+.ttabs:has(li:only-child){display:none}
+.ttabs:has(li:only-child) + .tsec{padding-top:clamp(22px,3vw,34px)}
