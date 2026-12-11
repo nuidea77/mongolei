@@ -1388,3 +1388,13 @@ html:has(dialog[open]){overflow:hidden}
   .tsec-head h2{white-space:nowrap;font-size:1.6rem}
   .tsec-side{width:100%;justify-content:space-between}
 }
+
+/* Tours menu: the signature tours take the place of the intro panel */
+.mega-sig{padding:22px 20px 20px}
+.mega-sig h3{font-size:24px;padding-inline:6px}
+.mega-sig-list{display:grid;gap:2px;width:100%;margin:12px 0 14px}
+.mega-sig-list a{display:flex;align-items:center;gap:12px;padding:6px;border-radius:12px;transition:background .2s,color .2s}
+.mega-sig-list a:hover{background:#fff;color:var(--blue)}
+.mega-sig-list img{flex:none;width:46px;height:46px;border-radius:10px;object-fit:cover}
+.mega-sig-list b{font-size:15px;font-weight:600;line-height:1.25}
+.mega-sig .link{margin-left:6px}
