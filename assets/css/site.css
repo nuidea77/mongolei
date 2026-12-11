@@ -1467,3 +1467,6 @@ footer.ft::before{background:radial-gradient(70% 60% at 90% 0%,rgba(255,255,255,
 .btn-sun,.tcard #tb-go{text-shadow:0 1px 2px rgba(120,72,0,.5)}
 /* the palest sky tone is no longer used: labels on amber are white again */
 .btn-sun,.tcard #tb-go,.top-fab,.social a:hover,.to-top:hover i{color:#fff}
+/* label on amber: the palette's deep blue (6:1 against #f7ad19) */
+.btn-sun,.tcard #tb-go,.top-fab,.social a:hover,.to-top:hover i{color:var(--blue-deep);text-shadow:none}
+.btn-sun:hover,.tcard #tb-go:hover{background:#ffbd3d;border-color:#ffbd3d}
