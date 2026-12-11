@@ -116,6 +116,23 @@
           <li><button type="button" data-lang="ko" aria-pressed="false">한국어 <small>KR</small></button></li>
         </ul>
       </div>
+      <div class="lang cur" id="cur">
+        <button type="button" class="lang-btn" id="curBtn" aria-haspopup="true" aria-expanded="false" aria-label="Currency">
+          <b id="curSym">€</b>
+          <span id="curCur">EUR</span>
+          <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 3l4 4 4-4"/></svg>
+        </button>
+        <ul class="lang-menu cur-menu">
+          <li><button type="button" data-cur="EUR" aria-pressed="true"><i>€</i><span>Euro<small>EUR</small></span></button></li>
+          <li><button type="button" data-cur="USD" aria-pressed="false"><i>$</i><span>US Dollar<small>USD</small></span></button></li>
+          <li><button type="button" data-cur="GBP" aria-pressed="false"><i>£</i><span>British Pound<small>GBP</small></span></button></li>
+          <li><button type="button" data-cur="SGD" aria-pressed="false"><i>S$</i><span>Singapore Dollar<small>SGD</small></span></button></li>
+          <li><button type="button" data-cur="JPY" aria-pressed="false"><i>¥</i><span>Japanese Yen<small>JPY</small></span></button></li>
+          <li><button type="button" data-cur="CNY" aria-pressed="false"><i>¥</i><span>Chinese Yuan<small>CNY</small></span></button></li>
+          <li><button type="button" data-cur="KRW" aria-pressed="false"><i>₩</i><span>Korean Won<small>KRW</small></span></button></li>
+          <li class="cur-note">Converted prices are approximate. Tours are priced in euro.</li>
+        </ul>
+      </div>
       <a class="btn btn-sun" href="#booking">Plan my trip</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile"><span></span></button>
     </div>
@@ -189,6 +206,15 @@
     <button type="button" data-lang="en" aria-pressed="true">English</button>
     <button type="button" data-lang="de" aria-pressed="false">Deutsch</button>
     <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+  </div>
+  <div class="m-lang m-cur" aria-label="Currency">
+    <button type="button" data-cur="EUR" aria-pressed="true">€ EUR</button>
+    <button type="button" data-cur="USD" aria-pressed="false">$ USD</button>
+    <button type="button" data-cur="GBP" aria-pressed="false">£ GBP</button>
+    <button type="button" data-cur="SGD" aria-pressed="false">S$ SGD</button>
+    <button type="button" data-cur="JPY" aria-pressed="false">¥ JPY</button>
+    <button type="button" data-cur="CNY" aria-pressed="false">¥ CNY</button>
+    <button type="button" data-cur="KRW" aria-pressed="false">₩ KRW</button>
   </div>
   <a class="btn btn-sun" href="#booking">Plan my trip</a>
 </nav>

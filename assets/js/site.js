@@ -589,7 +589,7 @@
   var nodes = [], w = document.createTreeWalker(body, NodeFilter.SHOW_TEXT), n;
   while((n = w.nextNode())){
     var p = n.parentElement;
-    if(!p || p.closest('script,style,address,[data-h],[data-lang],[data-l],.prose')) continue;
+    if(!p || p.closest('script,style,address,[data-h],[data-lang],[data-cur],[data-l],.prose')) continue;
     var k = norm(n.nodeValue);
     if(k) nodes.push({n:n, k:k, lead:n.nodeValue.match(/^\s*/)[0], trail:n.nodeValue.match(/\s*$/)[0]});
   }
@@ -604,6 +604,7 @@
     doc.lang = lang; document.title = doc.getAttribute('data-title-' + (lang === 'de' ? 'de' : 'en')) || TITLE[lang];
     document.getElementById('langCur').textContent = {en:'EN', de:'DE', ko:'KR'}[lang];
     if(save) try{ localStorage.setItem('lang', lang); }catch(e){}
+    if(typeof curApply === 'function') curApply();
   }
   var langBox = document.getElementById('lang'), langBtn = document.getElementById('langBtn');
   function langOpen(o){ langBox.classList.toggle('open', o); langBtn.setAttribute('aria-expanded', o); }
@@ -611,8 +612,61 @@
     var b = e.target.closest('[data-lang]');
     if(b) setLang(b.dataset.lang, true);
     langOpen(e.target.closest('#langBtn') ? !langBox.classList.contains('open') : false);
+    var c = e.target.closest('[data-cur]');
+    if(c) setCur(c.dataset.cur, true);
+    curOpen(e.target.closest('#curBtn') ? !curBox.classList.contains('open') : false);
   });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') langOpen(false); });
+
+  // ---------- currency: prices are written in euro, shown in the chosen currency ----------
+  var CUR = {EUR:['€',1,1], USD:['$',1.082,1], GBP:['£',0.835,1], SGD:['S$',1.4024,1], JPY:['¥',174.42,100], CNY:['CN¥',7.2284,1], KRW:['₩',1434.19,1000]};   // symbol, rate per euro, rounding step
+  var PRICE = /€\s?\d[\d.,]*|\d[\d.,]*\s?€/g, fxCur = 'EUR';
+  var curBox = document.getElementById('cur'), curBtn = document.getElementById('curBtn');
+  function curOpen(o){ if(!curBox) return; curBox.classList.toggle('open', o); curBtn.setAttribute('aria-expanded', o); }
+  var byNode = new Map(); nodes.forEach(function(o){ byNode.set(o.n, o); });
+  var prices = [], pw = document.createTreeWalker(body, NodeFilter.SHOW_TEXT), pn;
+  while((pn = pw.nextNode())){
+    var pp = pn.parentElement;
+    if(!pp || pp.closest('script,style,select,[data-cur],.cur-note') || !/\d/.test(pn.nodeValue) || pn.nodeValue.indexOf('€') < 0) continue;
+    PRICE.lastIndex = 0;
+    if(PRICE.test(pn.nodeValue)) prices.push({n:pn, src:pn.nodeValue, o:byNode.get(pn)});
+  }
+  function curText(s){
+    if(fxCur === 'EUR') return s;
+    var c = CUR[fxCur];
+    return s.replace(PRICE, function(m){
+      var v = parseFloat(m.replace(/[€\s]/g, '').replace(/[.,](?=\d{3}(\D|$))/g, '').replace(',', '.'));
+      if(!isFinite(v)) return m;
+      return c[0] + (Math.round(v * c[1] / c[2]) * c[2]).toLocaleString('en-US');
+    });
+  }
+  function curApply(){
+    prices.forEach(function(p){ p.n.nodeValue = curText(p.o ? p.o.lead + tr(p.o.k, doc.lang) + p.o.trail : p.src); });
+  }
+  function setCur(code, save){
+    if(!CUR[code]) code = 'EUR';
+    fxCur = code;
+    document.querySelectorAll('[data-cur]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.cur === code); });
+    var sym = document.getElementById('curSym'), lab = document.getElementById('curCur');
+    if(sym){ sym.textContent = CUR[code][0].replace('CN', ''); lab.textContent = code; }
+    curApply();
+    if(save) try{ localStorage.setItem('cur', code); }catch(e){}
+  }
+  // today's rates (European Central Bank reference rates); the numbers above are the fallback
+  (function(){
+    var day = new Date().toISOString().slice(0,10), hit = null;
+    try{ hit = JSON.parse(localStorage.getItem('fx') || 'null'); }catch(e){}
+    var use = function(r){ Object.keys(r || {}).forEach(function(k){ if(CUR[k] && r[k] > 0) CUR[k][1] = r[k]; }); if(fxCur !== 'EUR') curApply(); };
+    if(hit && hit.day === day) return use(hit.rates);
+    if(!window.fetch) return;
+    fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,GBP,SGD,JPY,CNY,KRW').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+      if(!j || !j.rates) return;
+      use(j.rates);
+      try{ localStorage.setItem('fx', JSON.stringify({day:day, rates:j.rates})); }catch(e){}
+    }).catch(function(){});
+  })();
+  var savedCur = null; try{ savedCur = localStorage.getItem('cur'); }catch(e){}
+  if(savedCur && savedCur !== 'EUR') setCur(savedCur, false);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ langOpen(false); curOpen(false); } });
   var saved = null; try{ saved = localStorage.getItem('lang'); }catch(e){}
   var nav = (navigator.language || 'en').slice(0,2).toLowerCase();
   setLang(saved || (TITLE[nav] ? nav : 'en'), false);

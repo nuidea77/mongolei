@@ -1186,3 +1186,29 @@ a.hs-item{text-decoration:none}
 @media (max-width:680px){
   .tbox .route li:not(:last-child)::after{height:auto;top:32px;bottom:2px}
 }
+
+/* ---------- currency menu (same shell as the language menu) ---------- */
+.cur .lang-btn b{font-size:14px;font-weight:700;line-height:1}
+.cur-menu{min-width:250px;max-height:min(70vh,460px);overflow:auto}
+.cur-menu button{justify-content:flex-start;gap:12px;padding:8px 10px}
+.cur-menu button i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--sand);color:var(--blue-deep);font-style:normal;font-size:14px;font-weight:700}
+.cur-menu button span{display:flex;flex-direction:column;line-height:1.25;font-size:15px}
+.cur-menu button small{font-size:12px;font-weight:500;opacity:.55}
+.cur-menu button[aria-pressed="true"]{background:rgba(19,53,123,.07)}
+.cur-menu button[aria-pressed="true"] i{background:rgba(19,53,123,.14);color:var(--blue)}
+.cur-menu button[aria-pressed="true"]::after{content:"";margin-left:auto;margin-right:6px;width:12px;height:6px;border-left:2px solid #1f9d63;border-bottom:2px solid #1f9d63;transform:rotate(-45deg) translateY(-2px)}
+.cur-note{margin-top:6px;padding:10px 10px 4px;border-top:1px solid var(--line);font-size:12px;line-height:1.45;color:var(--ink-soft)}
+.m-cur{flex-wrap:wrap;gap:8px;padding-top:12px}
+.m-cur button{padding:7px 13px;font-size:14px}
+@media (max-width:1400px){.header-tools .lang.cur{display:block}}
+@media (max-width:680px){
+  .cur .lang-btn{padding:7px 10px;gap:5px;font-size:12.5px}
+  .cur .lang-btn svg.chev{display:none}
+  .cur-menu{position:fixed;top:calc(var(--hh) + 6px);right:12px;left:auto}
+}
+@media (max-width:380px){.cur #curCur{display:none}}
+
+/* hero: no slide dots under the buttons (photos still change on their own) */
+.hero .hero-foot{display:none !important}
+/* phones: the header has no room, the currency buttons sit in the menu instead */
+@media (max-width:520px){.header-tools .lang.cur{display:none}}
