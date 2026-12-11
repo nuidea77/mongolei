@@ -1212,3 +1212,41 @@ a.hs-item{text-decoration:none}
 .hero .hero-foot{display:none !important}
 /* phones: the header has no room, the currency buttons sit in the menu instead */
 @media (max-width:520px){.header-tools .lang.cur{display:none}}
+
+/* =====================================================================
+   Header in two rows: contact + language/currency on top, navigation below
+   ===================================================================== */
+.header-top{position:relative;z-index:2;background:rgba(8,18,44,.42);color:#fff;font-size:12.5px;transition:background .35s}
+.header.solid .header-top,.header.searching .header-top,.header:has(.nav > li:hover > .mega,.nav > li:focus-within > .mega) .header-top{background:var(--blue-deep)}
+.header-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:38px}
+.ht-contact{display:flex;align-items:center;min-width:0}
+.ht-contact a{display:flex;align-items:center;gap:7px;padding-right:18px;margin-right:18px;border-right:1px solid rgba(255,255,255,.2);line-height:1;white-space:nowrap;opacity:.88;transition:opacity .2s}
+.ht-contact a:last-child{border-right:0;margin-right:0;padding-right:0}
+.ht-contact a:hover{opacity:1}
+.ht-contact svg{width:14px;height:14px;color:var(--sun)}
+.ht-tools{display:flex;align-items:center;gap:4px;flex:none}
+.header-top .lang-btn{padding:6px 10px;border:0;border-radius:8px;font-size:12.5px;gap:6px;opacity:.92;color:#fff;transition:background .2s}
+.header-top .lang-btn:hover,.header-top .lang.open .lang-btn{background:rgba(255,255,255,.14);opacity:1}
+.header-top .lang-btn svg.globe{width:14px;height:14px}
+.header-top .cur .lang-btn b{font-size:13px}
+.header-top .lang + .lang{padding-left:4px;border-left:1px solid rgba(255,255,255,.2)}
+.header-top .lang-menu{top:calc(100% + 6px)}
+.header .header-in{height:72px}
+.inner{--hh:110px}
+.header .nav{margin-inline:auto}
+.header-tools{margin-left:0}
+/* without language and currency in the way the menu fits on smaller laptops too */
+@media (min-width:1241px) and (max-width:1400px){
+  .header .nav{display:flex;gap:0}
+  .header .nav > li > a{padding-inline:8px;font-size:14px}
+  .header-tools .btn{display:inline-flex}
+  .burger{display:none}
+  .brand small{display:none}
+}
+@media (max-width:1240px){.header-tools{margin-left:auto}}
+@media (max-width:860px){.ht-contact a:nth-child(2){display:none}}
+@media (max-width:680px){
+  .header-top{display:none}
+  .header .header-in{height:64px}
+  .inner{--hh:64px}
+}

@@ -16,6 +16,46 @@
 
 <!-- =============== HEADER =============== -->
 <header class="header solid" id="header">
+  <div class="header-top">
+    <div class="wrap">
+      <div class="ht-contact">
+        <a href="mailto:Info@mongoleitour.com"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3 6 7 5 7-5"/></svg>Info@mongoleitour.com</a>
+        <a href="tel:+97689077667"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h3l1.5 4-2 1.2a10 10 0 0 0 5.3 5.3l1.2-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A14 14 0 0 1 2.5 4.6 1.5 1.5 0 0 1 4 3z"/></svg>+976 8907 7667</a>
+        <a href="https://wa.me/97689848514"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l1.2-3.6A7 7 0 1 1 7 16.2L3 17z"/></svg>WhatsApp +976 8984 8514</a>
+      </div>
+      <div class="ht-tools">
+    <div class="lang" id="lang">
+      <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+        <svg class="globe" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.3 2.4 2.3 12.6 0 15M10 2.5c-2.3 2.4-2.3 12.6 0 15"/></svg>
+        <span id="langCur">EN</span>
+        <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 3l4 4 4-4"/></svg>
+      </button>
+      <ul class="lang-menu">
+        <li><button type="button" data-lang="en" aria-pressed="true">English <small>EN</small></button></li>
+        <li><button type="button" data-lang="de" aria-pressed="false">Deutsch <small>DE</small></button></li>
+        <li><button type="button" data-lang="ko" aria-pressed="false">한국어 <small>KR</small></button></li>
+      </ul>
+    </div>
+    <div class="lang cur" id="cur">
+      <button type="button" class="lang-btn" id="curBtn" aria-haspopup="true" aria-expanded="false" aria-label="Currency">
+        <b id="curSym">€</b>
+        <span id="curCur">EUR</span>
+        <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 3l4 4 4-4"/></svg>
+      </button>
+      <ul class="lang-menu cur-menu">
+        <li><button type="button" data-cur="EUR" aria-pressed="true"><i>€</i><span>Euro<small>EUR</small></span></button></li>
+        <li><button type="button" data-cur="USD" aria-pressed="false"><i>$</i><span>US Dollar<small>USD</small></span></button></li>
+        <li><button type="button" data-cur="GBP" aria-pressed="false"><i>£</i><span>British Pound<small>GBP</small></span></button></li>
+        <li><button type="button" data-cur="SGD" aria-pressed="false"><i>S$</i><span>Singapore Dollar<small>SGD</small></span></button></li>
+        <li><button type="button" data-cur="JPY" aria-pressed="false"><i>¥</i><span>Japanese Yen<small>JPY</small></span></button></li>
+        <li><button type="button" data-cur="CNY" aria-pressed="false"><i>¥</i><span>Chinese Yuan<small>CNY</small></span></button></li>
+        <li><button type="button" data-cur="KRW" aria-pressed="false"><i>₩</i><span>Korean Won<small>KRW</small></span></button></li>
+        <li class="cur-note">Converted prices are approximate. Tours are priced in euro.</li>
+      </ul>
+    </div>
+      </div>
+    </div>
+  </div>
   <div class="wrap header-in">
     <a class="brand" href="/" aria-label="Mongolei Tour — Mongolian Tour Agency, home">
       <img src="/assets/img/site/logo.png" alt="" width="407" height="239">
@@ -103,35 +143,6 @@
       <button type="button" class="hs-btn" id="hsBtn" aria-label="Search tours" aria-expanded="false" aria-controls="hsPanel">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.6"/><path d="m13.4 13.4 3.6 3.6"/></svg>
       </button>
-      <div class="lang" id="lang">
-        <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language">
-          <svg class="globe" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.3 2.4 2.3 12.6 0 15M10 2.5c-2.3 2.4-2.3 12.6 0 15"/></svg>
-          <span id="langCur">EN</span>
-          <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 3l4 4 4-4"/></svg>
-        </button>
-        <ul class="lang-menu">
-          <li><button type="button" data-lang="en" aria-pressed="true">English <small>EN</small></button></li>
-          <li><button type="button" data-lang="de" aria-pressed="false">Deutsch <small>DE</small></button></li>
-          <li><button type="button" data-lang="ko" aria-pressed="false">한국어 <small>KR</small></button></li>
-        </ul>
-      </div>
-      <div class="lang cur" id="cur">
-        <button type="button" class="lang-btn" id="curBtn" aria-haspopup="true" aria-expanded="false" aria-label="Currency">
-          <b id="curSym">€</b>
-          <span id="curCur">EUR</span>
-          <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 3l4 4 4-4"/></svg>
-        </button>
-        <ul class="lang-menu cur-menu">
-          <li><button type="button" data-cur="EUR" aria-pressed="true"><i>€</i><span>Euro<small>EUR</small></span></button></li>
-          <li><button type="button" data-cur="USD" aria-pressed="false"><i>$</i><span>US Dollar<small>USD</small></span></button></li>
-          <li><button type="button" data-cur="GBP" aria-pressed="false"><i>£</i><span>British Pound<small>GBP</small></span></button></li>
-          <li><button type="button" data-cur="SGD" aria-pressed="false"><i>S$</i><span>Singapore Dollar<small>SGD</small></span></button></li>
-          <li><button type="button" data-cur="JPY" aria-pressed="false"><i>¥</i><span>Japanese Yen<small>JPY</small></span></button></li>
-          <li><button type="button" data-cur="CNY" aria-pressed="false"><i>¥</i><span>Chinese Yuan<small>CNY</small></span></button></li>
-          <li><button type="button" data-cur="KRW" aria-pressed="false"><i>₩</i><span>Korean Won<small>KRW</small></span></button></li>
-          <li class="cur-note">Converted prices are approximate. Tours are priced in euro.</li>
-        </ul>
-      </div>
       <a class="btn btn-sun" href="/#booking">Plan my trip</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile"><span></span></button>
     </div>
