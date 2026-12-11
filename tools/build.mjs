@@ -252,10 +252,6 @@ ${block(en.pre, de.pre)}
           <li>${I.flag}<span>Destinations</span><b>${t.places.length}</b></li>
         </ul>
         <div class="tbox">
-          <h3>Destinations</h3>
-          <ol class="route">${t.places.map((p, i) => `<li>${bi(t.placeEn[i], t.placeDe[i])}</li>`).join('')}</ol>
-        </div>
-        <div class="tbox">
           <h3>Activities</h3>
           <ul class="acts">${t.acts.map(a => `<li>${I[ACT_ICON[a]]}<span>${ACT[a][0]}</span></li>`).join('')}</ul>
         </div>
