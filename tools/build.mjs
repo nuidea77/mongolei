@@ -86,7 +86,7 @@ function days(html) {
 }
 // the "Included / Not included" lists are left out of the tour pages (they stay in content/site.json)
 function incl(html) {
-  return html.replace(/(<p><strong>[^<]*(?:ncluded|enthalten)[^<]*<\/strong><\/p>)((?:\s*<p>(?!<strong>)[^<]*<\/p>)+)\s*(<p><strong>[^<]*<\/strong><\/p>)((?:\s*<p>(?!<strong>)[^<]*<\/p>)+)/, '');
+  return html.replace(/<h2>(?:Rates and Services|Preise und Leistungen)<\/h2>\s*<p><strong>[^<]*<\/strong>[^<]*<\/p>\s*/, '').replace(/(<p><strong>[^<]*(?:ncluded|enthalten)[^<]*<\/strong><\/p>)((?:\s*<p>(?!<strong>)[^<]*<\/p>)+)\s*(<p><strong>[^<]*<\/strong><\/p>)((?:\s*<p>(?!<strong>)[^<]*<\/p>)+)/, '');
 }
 // headings get ids so a contents list can link to them
 function toc(html, l) {
