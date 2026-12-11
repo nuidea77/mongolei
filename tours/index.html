@@ -201,25 +201,42 @@
     <span class="eyebrow">Tours</span>
     <h1>All tours</h1>
     <p class="lead">Prices are per person. Every itinerary can be adjusted to your dates, pace and group size.</p>
+    <ul class="pstats">
+      <li><b>14</b><span>Tours</span></li>
+      <li><b>5</b><span>Regions</span></li>
+      <li><b>8–25</b><span>Days</span></li>
+    </ul>
   </div>
 </section>
 
 <section id="tours" class="tlist">
-  <div class="wrap">
-    <div class="chips" role="group" aria-label="Filter tours by region">
-      <button class="chip" aria-pressed="true" data-filter="all">All tours</button>
-      <button class="chip" aria-pressed="false" data-filter="top">Top Tours</button>
-      <button class="chip" aria-pressed="false" data-filter="signature">Signature Tours</button>
-      <button class="chip" aria-pressed="false" data-filter="central">Central Mongolia</button>
-      <button class="chip" aria-pressed="false" data-filter="north">Northern Mongolia</button>
-      <button class="chip" aria-pressed="false" data-filter="south">Southern Mongolia &amp; Gobi</button>
-      <button class="chip" aria-pressed="false" data-filter="east">Eastern Mongolia</button>
-      <button class="chip" aria-pressed="false" data-filter="west">Western Mongolia</button>
-      <button class="chip" aria-pressed="false" data-filter="city">City VIP Tour</button>
+  <div class="tbar">
+    <div class="wrap tbar-in">
+      <div class="chips" role="group" aria-label="Filter tours by region">
+        <button class="chip" aria-pressed="true" data-filter="all">All tours <i>14</i></button>
+        <button class="chip" aria-pressed="false" data-filter="top">Top Tours <i>3</i></button>
+        <button class="chip" aria-pressed="false" data-filter="signature">Signature Tours <i>4</i></button>
+        <button class="chip" aria-pressed="false" data-filter="central">Central Mongolia <i>2</i></button>
+        <button class="chip" aria-pressed="false" data-filter="north">Northern Mongolia <i>4</i></button>
+        <button class="chip" aria-pressed="false" data-filter="south">Southern Mongolia &amp; Gobi <i>2</i></button>
+        <button class="chip" aria-pressed="false" data-filter="east">Eastern Mongolia <i>1</i></button>
+        <button class="chip" aria-pressed="false" data-filter="west">Western Mongolia <i>2</i></button>
+        <button class="chip" aria-pressed="false" data-filter="city">City VIP Tour <i>0</i></button>
+      </div>
+      <label class="tsort"><span>Sort by</span>
+        <select id="tSort">
+          <option value="rec">Recommended</option>
+          <option value="price">Price: low to high</option>
+          <option value="short">Shortest first</option>
+          <option value="long">Longest first</option>
+        </select>
+      </label>
     </div>
+  </div>
+  <div class="wrap">
     <p class="ts-status" id="tsStatus" aria-live="polite" hidden></p>
     <div class="tour-list" id="tourGrid">
-      <article class="tour rv" data-cat="top">
+      <article class="tour rv" data-cat="top" data-price="900" data-days="14" data-i="0">
         <a class="tour-img" href="/tours/naadam-tour/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/hYrpABlFXhpfXdtPH7rsaTskcpdiqIBz7r8ACGLK.jpg" alt="">
           <span class="tag">Top Tour</span>
@@ -227,7 +244,8 @@
         </a>
         <div class="tour-body">
           <h3><a href="/tours/naadam-tour/"><span data-l="en">Naadam Tour</span><span data-l="de" lang="de">Naadam Tour</span></a></h3>
-          <p><span data-l="en">Ulaanbaatar · Kharkhorin · Ikh Tamir · Tsetserleg · Orkhon Valley</span><span data-l="de" lang="de">Ulaanbaatar · Kharkhorin · Ikh Tamir · Tsetserleg · Orkhon-Tal</span></p>
+          <p class="tour-route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span><span data-l="en">Ulaanbaatar · Kharkhorin · Ikh Tamir · Tsetserleg</span><span data-l="de" lang="de">Ulaanbaatar · Kharkhorin · Ikh Tamir · Tsetserleg</span></span></p>
+          <ul class="tour-acts"><li>Naadam festival</li><li>City tour</li><li>Monastery visits</li><li class="n">+5</li></ul>
           <span hidden>Ulaanbaatar Kharkhorin Ikh Tamir Tsetserleg Orkhon Valley Tuvkhun Monastery Bat-Ulzii Khogno Khan Sand Dunes Ulaanbaatar Kharkhorin Ikh Tamir Tsetserleg Orkhon-Tal Kloster Tuvkhun Bat-Ulzii Sanddünen von Khogno Khan Naadam festival Naadam-Fest City tour Stadtrundfahrt Monastery visits Klosterbesuche Museum visits Museumsbesuche Hiking Wandern Camel riding Kamelreiten Horse riding Reiten Visiting nomadic families Besuch bei Nomadenfamilien</span>
           <div class="tour-foot">
             <span class="price">from<b>900 €</b></span>
@@ -235,7 +253,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.08s" data-cat="top north signature">
+      <article class="tour rv" style="--d:0.08s" data-cat="top north signature" data-price="1500" data-days="16" data-i="1">
         <a class="tour-img" href="/tours/land-of-the-tsaatans/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/IbJlr2RIz4NWvMsS4UBSrdBY65lW1e5HyNdjR5w8.jpg" alt="">
           <span class="tag">Top Tour</span>
@@ -243,7 +261,8 @@
         </a>
         <div class="tour-body">
           <h3><a href="/tours/land-of-the-tsaatans/"><span data-l="en">Excursion into the Land of the Tsaatans</span><span data-l="de" lang="de">Excursion into the Land of the Tsaatans</span></a></h3>
-          <p><span data-l="en">Ulaanbaatar · Murun · Khatgal · Lake Khuvsgul · Ulaan Uul</span><span data-l="de" lang="de">Ulaanbaatar · Murun · Khatgal · Khuvsgul-See · Ulaan Uul</span></p>
+          <p class="tour-route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span><span data-l="en">Ulaanbaatar · Murun · Khatgal · Lake Khuvsgul</span><span data-l="de" lang="de">Ulaanbaatar · Murun · Khatgal · Khuvsgul-See</span></span></p>
+          <ul class="tour-acts"><li>Visiting reindeer herders</li><li>Horse riding</li><li>City tour</li><li class="n">+2</li></ul>
           <span hidden>Ulaanbaatar Murun Khatgal Lake Khuvsgul Ulaan Uul Darkhad Depression Tsagaan Nuur Ulaanbaatar Murun Khatgal Khuvsgul-See Ulaan Uul Darkhad-Senke Tsagaan Nuur Visiting reindeer herders Besuch bei Rentierzüchtern Horse riding Reiten City tour Stadtrundfahrt Folklore performance Folklore-Aufführung Visiting nomadic families Besuch bei Nomadenfamilien</span>
           <div class="tour-foot">
             <span class="price">from<b>1500 €</b></span>
@@ -251,7 +270,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.16s" data-cat="central north">
+      <article class="tour rv" style="--d:0.16s" data-cat="central north" data-price="1200" data-days="21" data-i="2">
         <a class="tour-img" href="/tours/grand-mongolia-eagle-festival-adventure/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/5uobQEGPK9Xn3vcVe9GA1F10AJs9dyIQvvYdQ0tz.jpg" alt="">
           <span class="tag">Central Mongolia</span>
@@ -259,7 +278,8 @@
         </a>
         <div class="tour-body">
           <h3><a href="/tours/grand-mongolia-eagle-festival-adventure/"><span data-l="en">Grand Mongolia &amp; Eagle Festival Adventure</span><span data-l="de" lang="de">Tägiges großes Mongolei-Abenteuer &amp; Adlerfestival</span></a></h3>
-          <p><span data-l="en">Ulaanbaatar · Amarbayasgalant Monastery · Urantogoo · Murun · Lake Khovsgol</span><span data-l="de" lang="de">Ulaanbaatar · Kloster Amarbayasgalant · Urantogoo · Murun · Chöwsgölsee</span></p>
+          <p class="tour-route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span><span data-l="en">Ulaanbaatar · Amarbayasgalant Monastery · Urantogoo · Murun</span><span data-l="de" lang="de">Ulaanbaatar · Kloster Amarbayasgalant · Urantogoo · Murun</span></span></p>
+          <ul class="tour-acts"><li>Eagle Festival</li><li>Monastery visits</li><li>Folklore performance</li><li class="n">+5</li></ul>
           <span hidden>Ulaanbaatar Amarbayasgalant Monastery Urantogoo Murun Lake Khovsgol Shine-Ider Khorgo Volcano Tsenkher Hot Springs Kharkhorin Elsen Tasarkhai Ulgii Sagsai Altai Tavan Bogd National Park Potanin Glacier Ulaanbaatar Kloster Amarbayasgalant Urantogoo Murun Chöwsgölsee Shine-Ider Khorgo-Vulkan Heiße Quellen von Tsenkher Kharkhorin Elsen Tasarkhai Ulgii Sagsai Nationalpark Altai Tavan Bogd Potanin-Gletscher Eagle Festival Adlerfest Monastery visits Klosterbesuche Folklore performance Folklore-Aufführung Museum visits Museumsbesuche Horse riding Reiten Hiking Wandern Hot springs Heiße Quellen Photography Fotografie</span>
           <div class="tour-foot">
             <span class="price">from<b>1200 €</b></span>
@@ -267,7 +287,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0s" data-cat="top">
+      <article class="tour rv" style="--d:0s" data-cat="top" data-price="900" data-days="12" data-i="3">
         <a class="tour-img" href="/tours/heart-of-mongolia-adventure/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/oz2EEz0aiKMy0jSH5fYIQ57X2IOHmZHcWZBBgafV.jpg" alt="">
           <span class="tag">Top Tour</span>
@@ -275,7 +295,8 @@
         </a>
         <div class="tour-body">
           <h3><a href="/tours/heart-of-mongolia-adventure/"><span data-l="en">Heart of Mongolia Adventure</span><span data-l="de" lang="de">Heart of Mongolia Adventure</span></a></h3>
-          <p><span data-l="en">Ulaanbaatar · Baga Gazariin Chuluu · Tsagaan Suvarga · Vulture Gorge · Khongoriin Els</span><span data-l="de" lang="de">Ulaanbaatar · Baga Gazariin Chuluu · Tsagaan Suvarga · Geierschlucht · Khongoriin Els</span></p>
+          <p class="tour-route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span><span data-l="en">Ulaanbaatar · Baga Gazariin Chuluu · Tsagaan Suvarga · Vulture Gorge</span><span data-l="de" lang="de">Ulaanbaatar · Baga Gazariin Chuluu · Tsagaan Suvarga · Geierschlucht</span></span></p>
+          <ul class="tour-acts"><li>City tour</li><li>Monastery visits</li><li>Museum visits</li><li class="n">+4</li></ul>
           <span hidden>Ulaanbaatar Baga Gazariin Chuluu Tsagaan Suvarga Vulture Gorge Khongoriin Els Bayanzag Ongii Monastery Orkhon Waterfall Tuvkhun Monastery Kharkhorin Khustai National Park Ulaanbaatar Baga Gazariin Chuluu Tsagaan Suvarga Geierschlucht Khongoriin Els Bayanzag Kloster Ongii Orchon-Wasserfall Kloster Tuvkhun Kharkhorin Khustai-Nationalpark City tour Stadtrundfahrt Monastery visits Klosterbesuche Museum visits Museumsbesuche Hiking Wandern Camel riding Kamelreiten Visiting nomadic families Besuch bei Nomadenfamilien Wildlife watching Tierbeobachtung</span>
           <div class="tour-foot">
             <span class="price">from<b>900 €</b></span>
@@ -283,7 +304,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.08s" data-cat="east">
+      <article class="tour rv" style="--d:0.08s" data-cat="east" data-price="1000" data-days="14" data-i="4">
         <a class="tour-img" href="/tours/journey-through-eastern-mongolia/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/xwXXsh6VMfAlMy2GTO9ow2KfXrEV5z2OQ6KCz25u.jpg" alt="">
           <span class="tag">Eastern Mongolia</span>
@@ -291,7 +312,8 @@
         </a>
         <div class="tour-body">
           <h3><a href="/tours/journey-through-eastern-mongolia/"><span data-l="en">Journey Through Eastern Mongolia</span><span data-l="de" lang="de">Journey Through Eastern Mongolia</span></a></h3>
-          <p><span data-l="en">Ulaanbaatar · Chinggis City · Binder · Batshireet · Ömnödelger</span><span data-l="de" lang="de">Ulaanbaatar · Chinggis City · Binder · Batshireet · Ömnödelger</span></p>
+          <p class="tour-route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span><span data-l="en">Ulaanbaatar · Chinggis City · Binder · Batshireet</span><span data-l="de" lang="de">Ulaanbaatar · Chinggis City · Binder · Batshireet</span></span></p>
+          <ul class="tour-acts"><li>Hiking</li><li>Visiting nomadic families</li><li>Wildlife watching</li><li class="n">+4</li></ul>
           <span hidden>Ulaanbaatar Chinggis City Binder Batshireet Ömnödelger Dadal Choibalsan Khalkhin Gol Buir Lake Matad Dariganga Ulaanbaatar Chinggis City Binder Batshireet Ömnödelger Dadal Choibalsan Khalkhin Gol Buir-See Matad Dariganga Hiking Wandern Visiting nomadic families Besuch bei Nomadenfamilien Wildlife watching Tierbeobachtung Museum visits Museumsbesuche Swimming Schwimmen Birdwatching Vogelbeobachtung Photography Fotografie</span>
           <div class="tour-foot">
             <span class="price">from<b>1000 €</b></span>
@@ -299,7 +321,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.16s" data-cat="central">
+      <article class="tour rv" style="--d:0.16s" data-cat="central" data-price="2000" data-days="25" data-i="5">
         <a class="tour-img" href="/tours/grand-adventure-nature-experience-journey/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/o4mUUDGQoG7oB1k0xV4AJjkTEU1y6gRYHU2qZlRZ.jpg" alt="">
           <span class="tag">Central Mongolia</span>
@@ -307,7 +329,8 @@
         </a>
         <div class="tour-body">
           <h3><a href="/tours/grand-adventure-nature-experience-journey/"><span data-l="en">Grand Adventure – Nature &amp; Experience Journey</span><span data-l="de" lang="de">Grand Adventure – Nature &amp; Experience Journey</span></a></h3>
-          <p><span data-l="en">Ulaanbaatar · Terelj National Park · Uvs Lake · Khyargas Lake · Khetsuu Khad</span><span data-l="de" lang="de">Ulaanbaatar · Terelj-Nationalpark · Uvs-See · Khyargas-See · Khetsuu Khad</span></p>
+          <p class="tour-route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span><span data-l="en">Ulaanbaatar · Terelj National Park · Uvs Lake · Khyargas Lake</span><span data-l="de" lang="de">Ulaanbaatar · Terelj-Nationalpark · Uvs-See · Khyargas-See</span></span></p>
+          <ul class="tour-acts"><li>Hiking</li><li>Birdwatching</li><li>Visiting nomadic families</li><li class="n">+3</li></ul>
           <span hidden>Ulaanbaatar Terelj National Park Uvs Lake Khyargas Lake Khetsuu Khad Ulaagchiin Khar Nuur Bor Khayariin Els Otgontenger Khorgo Volcano Terkhiin Tsagaan Lake Shine Ider Khuvsgul Lake Uran Togoo Volcano Amarbayasgalant Monastery Dugan Khad Ulaanbaatar Terelj-Nationalpark Uvs-See Khyargas-See Khetsuu Khad Ulaagchiin Khar Nuur Bor Khayariin Els Otgontenger Khorgo-Vulkan Terkhiin-Tsagaan-See Shine Ider Khuvsgul-See Vulkan Uran Togoo Kloster Amarbayasgalant Dugan Khad Hiking Wandern Birdwatching Vogelbeobachtung Visiting nomadic families Besuch bei Nomadenfamilien Boat trips Bootsfahrten Monastery visits Klosterbesuche Photography Fotografie</span>
           <div class="tour-foot">
             <span class="price">from<b>2000 €</b></span>
@@ -315,7 +338,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0s" data-cat="south">
+      <article class="tour rv" style="--d:0s" data-cat="south" data-price="1000" data-days="10" data-i="6">
         <a class="tour-img" href="/tours/gobi-desert-highlights/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/1ctCk2CBTp0wHMslI1IZ3K47N4VZwTjTcnImWqtS.jpg" alt="">
           <span class="tag">Southern Mongolia &amp; Gobi</span>
@@ -323,7 +346,8 @@
         </a>
         <div class="tour-body">
           <h3><a href="/tours/gobi-desert-highlights/"><span data-l="en">Gobi Desert Highlights</span><span data-l="de" lang="de">Gobi Desert Highlights</span></a></h3>
-          <p><span data-l="en">Ulaanbaatar · Khustai National Park · Baga Gazriin Chuluu · Tsagaan Suvarga · Eagle Gorge</span><span data-l="de" lang="de">Ulaanbaatar · Khustai-Nationalpark · Baga Gazriin Chuluu · Tsagaan Suvarga · Adlerschlucht</span></p>
+          <p class="tour-route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span><span data-l="en">Ulaanbaatar · Khustai National Park · Baga Gazriin Chuluu · Tsagaan Suvarga</span><span data-l="de" lang="de">Ulaanbaatar · Khustai-Nationalpark · Baga Gazriin Chuluu · Tsagaan Suvarga</span></span></p>
+          <ul class="tour-acts"><li>City tour</li><li>Wildlife watching</li><li>Hiking</li><li class="n">+5</li></ul>
           <span hidden>Ulaanbaatar Khustai National Park Baga Gazriin Chuluu Tsagaan Suvarga Eagle Gorge Khongor Sand Dunes Bayanzag Ongi Monastery Kharkhorin Ulaanbaatar Khustai-Nationalpark Baga Gazriin Chuluu Tsagaan Suvarga Adlerschlucht Khongor-Sanddünen Bayanzag Kloster Ongi Kharkhorin City tour Stadtrundfahrt Wildlife watching Tierbeobachtung Hiking Wandern Camel riding Kamelreiten Visiting nomadic families Besuch bei Nomadenfamilien Monastery visits Klosterbesuche Museum visits Museumsbesuche Photography Fotografie</span>
           <div class="tour-foot">
             <span class="price">from<b>1000 €</b></span>
@@ -331,7 +355,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.08s" data-cat="south">
+      <article class="tour rv" style="--d:0.08s" data-cat="south" data-price="1500" data-days="12" data-i="7">
         <a class="tour-img" href="/tours/nomadic-tour/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/4zQCiXYs9HmY1EnSzqnSC2mJ0wZgzbLT6hWJdsXC.jpg" alt="">
           <span class="tag">Southern Mongolia &amp; Gobi</span>
@@ -339,7 +363,8 @@
         </a>
         <div class="tour-body">
           <h3><a href="/tours/nomadic-tour/"><span data-l="en">Nomadic Tour</span><span data-l="de" lang="de">Nomaden Reise</span></a></h3>
-          <p><span data-l="en">Ulaanbaatar · Baga Gazariin Chuluu · Tsagaan Suvarga · Eagle Gorge · Khongoriin Els</span><span data-l="de" lang="de">Ulaanbaatar · Baga Gazariin Chuluu · Tsagaan Suvarga · Adlerschlucht · Khongoriin Els</span></p>
+          <p class="tour-route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span><span data-l="en">Ulaanbaatar · Baga Gazariin Chuluu · Tsagaan Suvarga · Eagle Gorge</span><span data-l="de" lang="de">Ulaanbaatar · Baga Gazariin Chuluu · Tsagaan Suvarga · Adlerschlucht</span></span></p>
+          <ul class="tour-acts"><li>City tour</li><li>Monastery visits</li><li>Museum visits</li><li class="n">+4</li></ul>
           <span hidden>Ulaanbaatar Baga Gazariin Chuluu Tsagaan Suvarga Eagle Gorge Khongoriin Els Bayanzag Ongi Monastery Orkhon Waterfall Tuvkhun Monastery Orkhon Valley Kharkhorin Khustai National Park Ulaanbaatar Baga Gazariin Chuluu Tsagaan Suvarga Adlerschlucht Khongoriin Els Bayanzag Kloster Ongi Orchon-Wasserfall Kloster Tuvkhun Orkhon-Tal Kharkhorin Khustai-Nationalpark City tour Stadtrundfahrt Monastery visits Klosterbesuche Museum visits Museumsbesuche Hiking Wandern Camel riding Kamelreiten Visiting nomadic families Besuch bei Nomadenfamilien Wildlife watching Tierbeobachtung</span>
           <div class="tour-foot">
             <span class="price">from<b>1500 €</b></span>
@@ -347,7 +372,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.16s" data-cat="north">
+      <article class="tour rv" style="--d:0.16s" data-cat="north" data-price="1500" data-days="20" data-i="8">
         <a class="tour-img" href="/tours/grand-journey-eastern-northern-mongolia/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/zLutCsqp4587LmIjAnkLREqeftTlx7AMXba0q5V5.jpg" alt="">
           <span class="tag">Northern Mongolia</span>
@@ -355,7 +380,8 @@
         </a>
         <div class="tour-body">
           <h3><a href="/tours/grand-journey-eastern-northern-mongolia/"><span data-l="en">Grand Journey Through Eastern &amp; Northern Mongolia</span><span data-l="de" lang="de">Grand Journey Through Eastern &amp; Northern Mongolia</span></a></h3>
-          <p><span data-l="en">Ulaanbaatar · Undurkhaan · Choibalsan · Buir Lake · Khalkh Gol Sum</span><span data-l="de" lang="de">Ulaanbaatar · Undurkhaan · Choibalsan · Buir-See · Khalkh Gol Sum</span></p>
+          <p class="tour-route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span><span data-l="en">Ulaanbaatar · Undurkhaan · Choibalsan · Buir Lake</span><span data-l="de" lang="de">Ulaanbaatar · Undurkhaan · Choibalsan · Buir-See</span></span></p>
+          <ul class="tour-acts"><li>Swimming</li><li>Birdwatching</li><li>Boat trips</li><li class="n">+5</li></ul>
           <span hidden>Ulaanbaatar Undurkhaan Choibalsan Buir Lake Khalkh Gol Sum Dadal Sum Batshireet Sum Khokh Lake Amarbayasgalant Monastery Uran Togoo Volcano Khovsgol Lake Khutag-Undur Bulgan Ulaanbaatar Undurkhaan Choibalsan Buir-See Khalkh Gol Sum Dadal Sum Batshireet Sum Khokh-See Kloster Amarbayasgalant Vulkan Uran Togoo Khovsgol-See Khutag-Undur Bulgan Swimming Schwimmen Birdwatching Vogelbeobachtung Boat trips Bootsfahrten Hiking Wandern Monastery visits Klosterbesuche Museum visits Museumsbesuche Visiting nomadic families Besuch bei Nomadenfamilien Photography Fotografie</span>
           <div class="tour-foot">
             <span class="price">from<b>1500 €</b></span>
@@ -363,7 +389,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0s" data-cat="west">
+      <article class="tour rv" style="--d:0s" data-cat="west" data-price="1000" data-days="21" data-i="9">
         <a class="tour-img" href="/tours/majestic-eagle-adventure/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/utoXQ7heRpgS6dxdV5fPUmaZznBAOofKJkV3vbhF.jpg" alt="">
           <span class="tag">Western Mongolia</span>
@@ -371,7 +397,8 @@
         </a>
         <div class="tour-body">
           <h3><a href="/tours/majestic-eagle-adventure/"><span data-l="en">The Majestic Eagle Adventure</span><span data-l="de" lang="de">Das Majestätische Adler-Abenteuer</span></a></h3>
-          <p><span data-l="en">Ulaanbaatar · Amarbayasgalant Monastery · Urantogoo · Murun · Khovsgol Lake</span><span data-l="de" lang="de">Ulaanbaatar · Kloster Amarbayasgalant · Urantogoo · Murun · Khovsgol-See</span></p>
+          <p class="tour-route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span><span data-l="en">Ulaanbaatar · Amarbayasgalant Monastery · Urantogoo · Murun</span><span data-l="de" lang="de">Ulaanbaatar · Kloster Amarbayasgalant · Urantogoo · Murun</span></span></p>
+          <ul class="tour-acts"><li>Eagle Festival</li><li>Monastery visits</li><li>Folklore performance</li><li class="n">+4</li></ul>
           <span hidden>Ulaanbaatar Amarbayasgalant Monastery Urantogoo Murun Khovsgol Lake Shine-Ider Khorgo Volcano Tsenkher Hot Springs Kharkhorin Elsen Tasarkhai Ulgii Sagsai Altai Tavan Bogd National Park Potanin Glacier Ulaanbaatar Kloster Amarbayasgalant Urantogoo Murun Khovsgol-See Shine-Ider Khorgo-Vulkan Heiße Quellen von Tsenkher Kharkhorin Elsen Tasarkhai Ulgii Sagsai Nationalpark Altai Tavan Bogd Potanin-Gletscher Eagle Festival Adlerfest Monastery visits Klosterbesuche Folklore performance Folklore-Aufführung Museum visits Museumsbesuche Boat trips Bootsfahrten Hiking Wandern Hot springs Heiße Quellen</span>
           <div class="tour-foot">
             <span class="price">from<b>1000 €</b></span>
@@ -379,7 +406,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.08s" data-cat="west">
+      <article class="tour rv" style="--d:0.08s" data-cat="west" data-price="2000" data-days="14" data-i="10">
         <a class="tour-img" href="/tours/saiga-antelope-wildlife-adventure/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/ZCjCYicmCzRgo78bzqRWFSjI55DBZsmeIdhoa4WZ.jpg" alt="">
           <span class="tag">Western Mongolia</span>
@@ -387,7 +414,8 @@
         </a>
         <div class="tour-body">
           <h3><a href="/tours/saiga-antelope-wildlife-adventure/"><span data-l="en">Saiga Antelope Wildlife Adventure</span><span data-l="de" lang="de">Saiga-Antilopen Wildlife-Abenteuer</span></a></h3>
-          <p><span data-l="en">Ulaanbaatar · Khovd Province · Gobi-Altai · Shargiin Gobi · Zavkhan Province</span><span data-l="de" lang="de">Ulaanbaatar · Provinz Khovd · Gobi-Altai · Shargiin Gobi · Provinz Zavkhan</span></p>
+          <p class="tour-route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span><span data-l="en">Ulaanbaatar · Khovd Province · Gobi-Altai · Shargiin Gobi</span><span data-l="de" lang="de">Ulaanbaatar · Provinz Khovd · Gobi-Altai · Shargiin Gobi</span></span></p>
+          <ul class="tour-acts"><li>Wildlife watching</li><li>Birdwatching</li><li>Photography</li><li class="n">+3</li></ul>
           <span hidden>Ulaanbaatar Khovd Province Gobi-Altai Shargiin Gobi Zavkhan Province Ulaanbaatar Provinz Khovd Gobi-Altai Shargiin Gobi Provinz Zavkhan Wildlife watching Tierbeobachtung Birdwatching Vogelbeobachtung Photography Fotografie Visiting nomadic families Besuch bei Nomadenfamilien Hiking Wandern City tour Stadtrundfahrt</span>
           <div class="tour-foot">
             <span class="price">from<b>2000 €</b></span>
@@ -395,7 +423,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.16s" data-cat="north signature">
+      <article class="tour rv" style="--d:0.16s" data-cat="north signature" data-price="1500" data-days="8" data-i="11">
         <a class="tour-img" href="/tours/ice-festival-trip/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/dPh5OEhb47LmWmvXTVND5FCR7OfUfl00KvG8MCqu.jpg" alt="">
           <span class="tag">Northern Mongolia</span>
@@ -403,7 +431,8 @@
         </a>
         <div class="tour-body">
           <h3><a href="/tours/ice-festival-trip/"><span data-l="en">Ice Festival Trip in Mongolia</span><span data-l="de" lang="de">Ice Festival Reise in der Mongolei</span></a></h3>
-          <p><span data-l="en">Ulaanbaatar · Murun · Khövsgöl Lake · Terelj National Park</span><span data-l="de" lang="de">Ulaanbaatar · Murun · Khövsgöl-See · Terelj-Nationalpark</span></p>
+          <p class="tour-route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span><span data-l="en">Ulaanbaatar · Murun · Khövsgöl Lake · Terelj National Park</span><span data-l="de" lang="de">Ulaanbaatar · Murun · Khövsgöl-See · Terelj-Nationalpark</span></span></p>
+          <ul class="tour-acts"><li>Ice Festival</li><li>City tour</li><li>Monastery visits</li><li class="n">+6</li></ul>
           <span hidden>Ulaanbaatar Murun Khövsgöl Lake Terelj National Park Ulaanbaatar Murun Khövsgöl-See Terelj-Nationalpark Ice Festival Eisfestival City tour Stadtrundfahrt Monastery visits Klosterbesuche Ice skating Eislaufen Dog sledding Hundeschlittenfahren Horse riding Reiten Visiting reindeer herders Besuch bei Rentierzüchtern Visiting nomadic families Besuch bei Nomadenfamilien Hiking Wandern</span>
           <div class="tour-foot">
             <span class="price">from<b>1500 €</b></span>
@@ -411,7 +440,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0s" data-cat="signature">
+      <article class="tour rv" style="--d:0s" data-cat="signature" data-price="1500" data-days="21" data-i="12">
         <a class="tour-img" href="/tours/eagle-festival-trip/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/brandtour/AVjaKLU4aYjLqrkCNQNGS9c6ktwr2KHXR2lfqiXq.jpg" alt="">
           <span class="tag">Signature Tours</span>
@@ -419,7 +448,8 @@
         </a>
         <div class="tour-body">
           <h3><a href="/tours/eagle-festival-trip/"><span data-l="en">Eagle Festival Trip</span><span data-l="de" lang="de">Eagle Festival Trip</span></a></h3>
-          <p><span data-l="en">Ulaanbaatar · Amarbayasgalant Monastery · Urantogoo · Murun · Lake Khövsgöl</span><span data-l="de" lang="de">Ulaanbaatar · Kloster Amarbayasgalant · Urantogoo · Murun · Khövsgöl-See</span></p>
+          <p class="tour-route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span><span data-l="en">Ulaanbaatar · Amarbayasgalant Monastery · Urantogoo · Murun</span><span data-l="de" lang="de">Ulaanbaatar · Kloster Amarbayasgalant · Urantogoo · Murun</span></span></p>
+          <ul class="tour-acts"><li>Eagle Festival</li><li>Monastery visits</li><li>Folklore performance</li><li class="n">+4</li></ul>
           <span hidden>Ulaanbaatar Amarbayasgalant Monastery Urantogoo Murun Lake Khövsgöl Shine-Ider Khorgo Volcano Tsenkher Hot Springs Kharkhorin Altai Tavan Bogd National Park Ulaanbaatar Kloster Amarbayasgalant Urantogoo Murun Khövsgöl-See Shine-Ider Khorgo-Vulkan Heiße Quellen von Tsenkher Kharkhorin Nationalpark Altai Tavan Bogd Eagle Festival Adlerfest Monastery visits Klosterbesuche Folklore performance Folklore-Aufführung Museum visits Museumsbesuche Boat trips Bootsfahrten Hiking Wandern Hot springs Heiße Quellen</span>
           <div class="tour-foot">
             <span class="price">from<b>1500 €</b></span>
@@ -427,7 +457,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.08s" data-cat="signature">
+      <article class="tour rv" style="--d:0.08s" data-cat="signature" data-price="700" data-days="10" data-i="13">
         <a class="tour-img" href="/tours/bayan-khangai-eco-tour/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/brandtour/QX5CGjcy67xJ7DMJg5JNy7AOdYU9QcGdsiiEUH1a.jpg" alt="">
           <span class="tag">Signature Tours</span>
@@ -435,7 +465,8 @@
         </a>
         <div class="tour-body">
           <h3><a href="/tours/bayan-khangai-eco-tour/"><span data-l="en">Bayan Khangai Eco Tour</span><span data-l="de" lang="de">Bayan Khangai Eco Tour</span></a></h3>
-          <p><span data-l="en">Terelj National Park · Khongoriin Els · Orkhon Valley · Khan Khentii Mountains</span><span data-l="de" lang="de">Terelj-Nationalpark · Khongoriin Els · Orchon-Tal · Khan-Khentii-Gebirge</span></p>
+          <p class="tour-route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span><span data-l="en">Terelj National Park · Khongoriin Els · Orkhon Valley · Khan Khentii Mountains</span><span data-l="de" lang="de">Terelj-Nationalpark · Khongoriin Els · Orchon-Tal · Khan-Khentii-Gebirge</span></span></p>
+          <ul class="tour-acts"><li>Visiting nomadic families</li><li>Wildlife watching</li></ul>
           <span hidden>Terelj National Park Khongoriin Els Orkhon Valley Khan Khentii Mountains Terelj-Nationalpark Khongoriin Els Orchon-Tal Khan-Khentii-Gebirge Visiting nomadic families Besuch bei Nomadenfamilien Wildlife watching Tierbeobachtung</span>
           <div class="tour-foot">
             <span class="price">from<b>700 €</b></span>

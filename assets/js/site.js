@@ -90,6 +90,26 @@
     if(!hasGrid){ location.href = '/tours/' + (tourQuery.trim() ? '?q=' + encodeURIComponent(tourQuery.trim()) : ''); return; }
     applyTours(); document.getElementById('tours').scrollIntoView();
   }
+  // all tours: sort order
+  var tSort = document.getElementById('tSort'), tGrid = document.getElementById('tourGrid');
+  if(tSort && tGrid) tSort.addEventListener('change', function(){
+    var key = {price:'price', short:'days', long:'days'}[tSort.value] || 'i', dir = tSort.value === 'long' ? -1 : 1;
+    Array.prototype.slice.call(tGrid.children).sort(function(a, b){
+      return dir * (a.dataset[key] - b.dataset[key]) || a.dataset.i - b.dataset.i;
+    }).forEach(function(el){ tGrid.appendChild(el); });
+  });
+  // long pages: mark the section being read in the contents list
+  var tocLinks = document.querySelectorAll('.toc a');
+  if(tocLinks.length && 'IntersectionObserver' in window){
+    var tocIO = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        tocLinks.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, {rootMargin:'-20% 0px -70% 0px'});
+    tocLinks.forEach(function(a){ var h = document.getElementById(a.getAttribute('href').slice(1)); if(h) tocIO.observe(h); });
+  }
+
   var tsClear = document.getElementById('tsClear');
   if(tsClear) tsClear.addEventListener('click', function(){
     tourQuery = ''; chips[0].click();
@@ -412,6 +432,16 @@
 
     // inner pages
     "Home":["Startseite","홈"],
+    "Regions":["Regionen","지역"],
+    "Days":["Tage","일"],
+    "Region":["Region","지역"],
+    "Accommodation":["Unterkunft","숙소"],
+    "Sort by":["Sortieren nach","정렬"],
+    "Recommended":["Empfohlen","추천순"],
+    "Price: low to high":["Preis: aufsteigend","가격 낮은순"],
+    "Shortest first":["Kürzeste zuerst","짧은 일정순"],
+    "Longest first":["Längste zuerst","긴 일정순"],
+    "On this page":["Auf dieser Seite","이 페이지에서"],
     "Destinations":["Reiseziele","여행지"],
     "Activities":["Aktivitäten","액티비티"],
     "Book this tour":["Diese Tour anfragen","이 투어 문의하기"],
