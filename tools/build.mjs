@@ -84,9 +84,9 @@ function days(html) {
   });
   return { pre: html.slice(0, at[0]), days: out, post, n };
 }
-// "Included / Not included" paragraphs become two cards side by side (markup only)
+// the "Included / Not included" lists are left out of the tour pages (they stay in content/site.json)
 function incl(html) {
-  return html.replace(/(<p><strong>[^<]*(?:ncluded|enthalten)[^<]*<\/strong><\/p>)((?:\s*<p>(?!<strong>)[^<]*<\/p>)+)\s*(<p><strong>[^<]*<\/strong><\/p>)((?:\s*<p>(?!<strong>)[^<]*<\/p>)+)/, (m, h1, a, h2, b) => `<div class="incl"><div class="incl-c yes">${h1}${a}</div><div class="incl-c no">${h2}${b}</div></div>`);
+  return html.replace(/(<p><strong>[^<]*(?:ncluded|enthalten)[^<]*<\/strong><\/p>)((?:\s*<p>(?!<strong>)[^<]*<\/p>)+)\s*(<p><strong>[^<]*<\/strong><\/p>)((?:\s*<p>(?!<strong>)[^<]*<\/p>)+)/, '');
 }
 // headings get ids so a contents list can link to them
 function toc(html, l) {
