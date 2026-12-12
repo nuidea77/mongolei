@@ -1942,3 +1942,15 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 /* Home 2: search card removed, hero foot spacing back to normal */
 .h2-hero-in{padding-bottom:clamp(28px,4.5vh,44px)}
 @media (max-width:760px){.h2-hero-in{padding-bottom:96px}}
+
+/* Tours mega menu: pick by activity and by duration */
+.mega-col{display:grid;gap:16px;align-content:start;min-width:0}
+.mega-pick{display:grid;grid-template-columns:1.9fr 1fr;gap:22px;padding:0 16px}
+.mega-pick b{display:block;margin-bottom:9px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.mega-pick p{display:flex;flex-wrap:wrap;gap:7px;margin:0}
+.mega-pick a,.m-chips a{padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;font-weight:500;line-height:1.2;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.mega-pick a:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.mobile details .m-cap{display:block;margin:14px 0 8px 4px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.mobile details .m-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 0 4px}
+.mobile details .m-chips a{display:inline-block;padding:7px 13px;font-size:14px;opacity:1;border-color:currentColor}
+.hdr-w .mobile details .m-chips a{border-color:var(--line)}

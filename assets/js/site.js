@@ -202,6 +202,11 @@
     tourQuery = ''; clearFilters(); chips[0].click();
   });
   var qs = new URLSearchParams(location.search);
+  if(hasGrid && (qs.get('act') || qs.get('dur') || qs.get('dest'))){
+    ['act','dur','dest'].forEach(function(k){ (qs.get(k) || '').split(',').forEach(function(v){ var b = v && document.querySelector('.tf[data-f="' + k + '"][data-v="' + v.replace(/[^\w-]/g, '') + '"]'); if(b){ F[k].push(b.dataset.v); var d = b.closest('details'); if(d) d.open = true; } }); });
+    if(fBox && (F.act.length || F.dur.length || F.dest.length)) fBox.open = true;
+    applyTours();
+  }
   if(hasGrid && (qs.get('cat') || qs.get('q'))){
     tourQuery = qs.get('q') || '';
     chips.forEach(function(c){ if(c.dataset.filter === qs.get('cat')){ region = c.dataset.filter; chips.forEach(function(x){ x.setAttribute('aria-pressed', x === c); }); } });
