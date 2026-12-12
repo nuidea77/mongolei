@@ -706,3 +706,20 @@ document.addEventListener('click', function(e){
   var a = e.target.closest && e.target.closest('a[href="#"]');
   if(a) e.preventDefault();
 });
+
+// white-header pages (home, Home 2): language and currency as two dropdowns in the phone menu
+(function(){
+  if(!document.body.classList.contains('hdr-w')) return;
+  var groups = [].slice.call(document.querySelectorAll('#mobile .m-lang')), box = document.createElement('div');
+  box.className = 'm-sel';
+  groups.forEach(function(g){
+    var btns = [].slice.call(g.querySelectorAll('button')), lab = document.createElement('label'), sel = document.createElement('select');
+    sel.setAttribute('aria-label', g.getAttribute('aria-label'));
+    btns.forEach(function(b, i){ var o = document.createElement('option'); o.value = i; o.textContent = b.textContent; sel.appendChild(o); });
+    function sync(){ btns.forEach(function(b, i){ if(b.getAttribute('aria-pressed') === 'true') sel.value = i; }); }
+    sel.addEventListener('change', function(){ btns[sel.value].click(); });
+    if(window.MutationObserver) btns.forEach(function(b){ new MutationObserver(sync).observe(b, {attributes:true, attributeFilter:['aria-pressed']}); });
+    sync(); lab.appendChild(sel); box.appendChild(lab);
+  });
+  if(groups[0]) groups[0].parentNode.insertBefore(box, groups[0]);
+})();
