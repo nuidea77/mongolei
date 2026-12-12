@@ -1600,3 +1600,45 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 @media (prefers-reduced-motion:reduce){.h2-scroll{animation:none}}
 .h2-hero .dots{display:none !important}
 @media (max-width:760px){.h2-photo .h2-pill{top:auto;right:auto;left:16px;bottom:16px}}
+
+/* ---------- /home-2/ : the home sections in the same language + its own footer ---------- */
+.home2 main > section.signature,.home2 main > section.seasons,.home2 main > section#stay,.home2 main > section.gallery{background:#fafafa;color:var(--ink);padding-block:0 clamp(56px,8vw,112px)}
+.home2 .sec-head{grid-template-columns:1fr auto;align-items:end;gap:14px 48px;margin-bottom:clamp(26px,3.5vw,48px)}
+.home2 .sec-head .eyebrow{display:none}
+.home2 main .sec-head h2{margin:0;font-size:clamp(30px,3.9vw,50px);line-height:1.08;letter-spacing:-.04em;color:var(--h2-ink)}
+.home2 .sec-head p,.home2 .seasons .sec-head p{max-width:40ch;font-size:15px;line-height:1.55;color:var(--ink-soft)}
+.home2 .sig,.home2 .season,.home2 .stay{border-radius:18px}
+.home2 .sig-num{top:14px;left:14px;padding:5px 11px;border-radius:7px;background:#fff;color:var(--h2-ink);font-family:var(--sans);font-style:normal;font-size:12px;font-weight:600;opacity:1}
+.home2 main .sig h3,.home2 main .season h3,.home2 main .stay h3{font-size:clamp(21px,1.9vw,27px);line-height:1.15;letter-spacing:-.03em}
+.home2 .sig .go{color:#fff}
+.home2 .season small{display:inline-block;align-self:flex-start;margin-bottom:8px;padding:5px 12px;border:1.5px solid rgba(255,255,255,.8);border-radius:999px;font-size:11.5px;letter-spacing:.06em;color:#fff}
+.home2 .stay-list{margin-top:22px}
+.home2 main .stay-row h3{font-size:20px;letter-spacing:-.02em;color:var(--h2-ink)}
+.home2 .stay-row svg{color:var(--h2-ink)}
+.home2 .gal button{border-radius:18px}
+
+.ft2{background:#fafafa;color:var(--ink-soft);padding-top:0}
+.ft2 .ft-top{align-items:center;margin-top:0;padding:clamp(30px,4.5vw,60px);border:0;border-radius:22px;background:var(--h2-ink,#06293b)}
+.ft2 .ft-top .eyebrow{display:none}
+.ft2 .ft-top h2,html:not(:lang(ko)) .ft2 .ft-top h2 em{margin:0;font-family:var(--sans);font-style:normal;font-weight:500;letter-spacing:-.04em;color:#fff}
+.ft2 .ft-top h2{max-width:14ch;font-size:clamp(32px,4.4vw,58px);line-height:1.04}
+.ft2 .btn{border-radius:10px}
+.ft2 .btn-sun,.ft2 .btn-sun:hover{background:#fff;border-color:#fff;color:#06293b}
+.ft2 .ft-grid{border-top:0}
+.ft2 .brand,.ft2 .brand b,.ft2 h4{color:#06293b}
+.ft2 .brand small{color:var(--ink-soft)}
+.ft2 .brand img{padding:0;border-radius:0;background:none}
+.ft2 h4{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.01em;text-transform:none}
+.ft2 .ft-links a,.ft2 .ft-contact a,.ft2 .ft-contact address,.ft2 .ft-about,.ft2 .social span{color:var(--ink-soft)}
+.ft2 .ft-links a:hover,.ft2 .ft-contact a:hover{color:#06293b}
+.ft2 .ft-contact .ic{border:1px solid var(--line);background:#fff;color:#06293b}
+.ft2 .social a{border-color:var(--line);background:#fff;color:#06293b}
+.ft2 .social a:hover{background:#06293b;border-color:#06293b;color:#fff}
+.ft2 .ft-bottom{border-color:var(--line);color:var(--ink-soft)}
+.home2 .news{padding-bottom:clamp(40px,6vw,72px)}
+@media (max-width:760px){.home2 .sec-head{grid-template-columns:1fr}}
+.home2 .ft.ft2{background:#fafafa !important;background-image:none !important;color:var(--ink-soft)}
+.home2 .ft2::before,.home2 .ft2::after{display:none}
+.home2 .season,.home2 main .season h3{color:#fff}
+.home2 .news h2,html:not(:lang(ko)) .home2 .news h2 em{font-family:var(--sans);font-style:normal;font-weight:500;letter-spacing:-.04em}
+.home2 .news .eyebrow{display:none}

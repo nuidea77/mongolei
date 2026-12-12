@@ -499,6 +499,7 @@ ${biBlock(info('en'), info('de'))}
     ['<circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.2 3-5 6-5s5.4 1.8 6 5"/>', 'Travel with a local team', 'Guide, driver and stays — all arranged for you.'],
     ['<path d="m10 3 2.1 4.6 4.9.600-3.6 3.4.900 4.900L10 14.1 5.7 16.500l.900-4.900L3 8.200l4.9-.600L10 3z"/>', 'Book a tour', 'We usually answer within one working day.'],
   ];
+  const SEC = id => (home.match(new RegExp('<section[^>]*id="' + id + '"[\\s\\S]*?</section>')) || [''])[0];
   const gobi = tours.find(t => t.slug === 'gobi-desert-highlights') || tours[0];
   write('home-2/index.html', `<!DOCTYPE html>
 <html lang="en" data-title-en="Mongolei Tour — Mongolian Tour Agency" data-title-de="Mongolei Tour — Mongolei-Reiseagentur">
@@ -516,7 +517,7 @@ ${HEADER}<main>
 <section class="h2-hero" style="padding:0">
   ${HERO_IMGS}
   <div class="wrap h2-hero-in">
-    <h1 class="h2-word" data-l>Mongolei</h1>
+    <h1 class="sr-only" data-l>Mongolei Tour — Mongolian Tour Agency</h1>
     <div class="h2-hero-foot">
       <div class="h2-hero-l">
         <div class="h2-tags">
@@ -560,6 +561,8 @@ ${HEADER}<main>
   </div>
 </section>
 
+${SEC('signature')}
+
 <section class="h2-sec h2-split">
   <div class="wrap h2-split-in">
     <div>
@@ -576,9 +579,15 @@ ${HEADER}<main>
     </a>
   </div>
 </section>
+
+${SEC('seasons')}
+
+${SEC('stay')}
+
+${SEC('gallery')}
 </main>
 
-${FOOTER.replace('</body>', '').replace(/<script src="\/assets\/js\/site\.js"><\/script>/, m => m + `
+${FOOTER.replace('<footer class="ft">', '<footer class="ft ft2">').replace('</body>', '').replace(/<script src="\/assets\/js\/site\.js"><\/script>/, m => m + `
 <script>
 (function(){
   var imgs = [].slice.call(document.querySelectorAll('#heroMedia img')), n = document.getElementById('h2n'), bar = document.getElementById('h2bar');
