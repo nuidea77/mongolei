@@ -1868,3 +1868,7 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
   .home2 .news-form .btn{padding-inline:22px}
   .home2 .news-form .btn svg{display:block}
 }
+
+/* Home 2 footer: no "Your journey starts with one message" card */
+.home2 .ft.ft2 .ft-top{display:none !important}
+.home2 .ft.ft2{padding-top:clamp(28px,4vw,48px)}
