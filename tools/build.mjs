@@ -550,11 +550,6 @@ ${HEADER}<main>
     <h1 class="sr-only" data-l>Mongolei Tour — Mongolian Tour Agency</h1>
     <div class="h2-hero-foot">
       <div class="h2-hero-l">
-        <div class="h2-tags">
-          <a href="/tours/?cat=top">Top Tours</a>
-          <a href="/tours/?cat=signature">Signature Tours</a>
-          <a href="/tours/?cat=south">Southern Mongolia &amp; Gobi</a>
-        </div>
         <div class="dots" id="heroDots" hidden></div>
       </div>
       <a class="h2-scroll" href="#h2-search" aria-label="Scroll down"><i></i><span>Scroll</span></a>
