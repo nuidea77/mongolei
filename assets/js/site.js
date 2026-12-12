@@ -187,14 +187,15 @@
   });
   // long pages: mark the section being read in the contents list
   var tocLinks = document.querySelectorAll('.toc a');
-  if(tocLinks.length && 'IntersectionObserver' in window){
-    var tocIO = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(!e.isIntersecting) return;
-        tocLinks.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
-      });
-    }, {rootMargin:'-20% 0px -70% 0px'});
-    tocLinks.forEach(function(a){ var h = document.getElementById(a.getAttribute('href').slice(1)); if(h) tocIO.observe(h); });
+  if(tocLinks.length){
+    var tocHs = [].map.call(tocLinks, function(a){ return [a, document.getElementById(a.getAttribute('href').slice(1))]; }), tocT = 0;
+    var tocSpy = function(){
+      tocT = 0; var cur = null, line = innerHeight * .3;
+      tocHs.forEach(function(p){ if(p[1] && p[1].offsetParent && p[1].getBoundingClientRect().top < line) cur = p[0]; });
+      tocLinks.forEach(function(a){ a.classList.toggle('on', a === cur); });
+    };
+    addEventListener('scroll', function(){ if(!tocT) tocT = requestAnimationFrame(tocSpy); }, {passive:true});
+    tocSpy();
   }
 
   var tsClear = document.getElementById('tsClear');

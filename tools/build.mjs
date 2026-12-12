@@ -97,8 +97,15 @@ function toc(html, l) {
 }
 const subnav = (items, cur) => `
 <nav class="subnav" aria-label="Section"><div class="wrap"><ul>${items.map(([t, u]) => `<li><a href="${u}"${u === cur ? ' aria-current="page"' : ''}>${esc(t)}</a></li>`).join('')}</ul></div></nav>`;
-function doc({ en, de, wide }) {
+/* About Mongolia: same words, richer markup (pull quote, even photo rows, fact tiles, paired cards) */
+const aboutMarkup = html => html
+  .replace(/<p>&gt;\s*([\s\S]*?)<\/p>/, '<blockquote class="pq"><p>$1</p></blockquote>')
+  .replace(/(?:<img[^>]*? style="width:\d+%">\s*){2,4}/g, m => { const im = m.match(/<img[^>]*>/g).map(x => x.replace(/ style="width:\d+%"/, '')); return '<figure class="pics n' + im.length + '">' + im.join('') + '</figure>\n'; })
+  .replace(/<ul>((?:\s*<li>[^<:]{2,24}: [^<]+<\/li>)+\s*)<\/ul>/g, (m, li) => '<ul class="facts">' + li.replace(/<li>([^<:]+): ([^<]+)<\/li>/g, '<li><span>$1</span><b>$2</b></li>') + '</ul>')
+  .replace(/(<div class="c c6">(?:(?!<div)[\s\S])*?<\/div>\s*<div class="c c6">(?:(?!<div)[\s\S])*?<\/div>)\s*$/, '<div class="r">\n$1\n</div>');
+function doc({ en, de, wide, post = x => x }) {
   const a = toc(body(en), 'en'), b = toc(body(de), 'de');
+  a.html = post(a.html); b.html = post(b.html);
   const has = a.list.length && b.list.length;
   const list = (r, l) => `<ol data-l="${l}"${l === 'de' ? ' lang="de"' : ''}>${r.list.map((t, i) => `<li><a href="#${l}-${i + 1}">${t}</a></li>`).join('')}</ol>`;
   return `
@@ -106,7 +113,7 @@ function doc({ en, de, wide }) {
   <div class="wrap${has ? ' doc-grid' : ''}">${has ? `
     <aside class="toc"><h2>On this page</h2>${list(a, 'en')}${list(b, 'de')}</aside>` : ''}
     <article class="prose${has || wide ? '' : ' narrow'}">
-${biBlock(has ? a.html : body(en), has ? b.html : body(de))}
+${biBlock(has ? a.html : post(body(en)), has ? b.html : post(body(de)))}
     </article>
   </div>
 </section>`;
@@ -461,8 +468,13 @@ for (const [dir, src, eyebrow] of DOCS) {
     title: { en: p.en.title, de: p.de.title },
     desc: firstText(p.en.html),
     hero: img,
+    cls: src === 'about_list' ? 'p-about' : '',
     main: `${hero({ img, eyebrow, crumbs: eyebrow ? [['Seasons', '/#seasons']] : [], h1: bi(p.en.title, p.de.title) })}${eyebrow ? subnav(SEASONS, `/${dir}/`) : ''}
-${doc({ en: p.en.html, de: p.de.html, wide: src !== 'reservations_terms' })}`
+${doc({ en: p.en.html, de: p.de.html, wide: src !== 'reservations_terms', post: src === 'about_list' ? aboutMarkup : undefined })}${src === 'about_list' ? `
+<section class="ab-cta"><div class="wrap ab-cta-in">
+  <h2 data-h="book">Tell us your dates. <em>We’ll do the rest.</em></h2>
+  <p><a class="btn btn-sun" href="/#booking">Plan my trip ${ARROW}</a><a class="btn btn-ghost" href="/tours/">See all tours ${ARROW}</a></p>
+</div></section>` : ''}`
   });
 }
 
