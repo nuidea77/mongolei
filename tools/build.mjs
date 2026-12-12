@@ -525,7 +525,6 @@ ${HEADER}<main>
           <a href="/tours/?cat=signature">Signature Tours</a>
           <a href="/tours/?cat=south">Southern Mongolia &amp; Gobi</a>
         </div>
-        <div class="h2-count" aria-hidden="true"><span><b id="h2n">1</b>/${nImgs}</span><i><u id="h2bar" style="width:${100 / nImgs}%"></u></i></div>
         <div class="dots" id="heroDots" hidden></div>
       </div>
       <a class="h2-scroll" href="#h2-search" aria-label="Scroll down">${ic('<rect x="6" y="2.5" width="8" height="15" rx="4"/><path d="M10 6v3"/>')}</a>
@@ -590,8 +589,6 @@ ${SEC('gallery')}
 ${FOOTER.replace('<footer class="ft">', '<footer class="ft ft2">').replace('</body>', '').replace(/<script src="\/assets\/js\/site\.js"><\/script>/, m => m + `
 <script>
 (function(){
-  var imgs = [].slice.call(document.querySelectorAll('#heroMedia img')), n = document.getElementById('h2n'), bar = document.getElementById('h2bar');
-  if(window.MutationObserver) imgs.forEach(function(im, i){ new MutationObserver(function(){ if(im.classList.contains('on')){ n.textContent = i + 1; bar.style.width = ((i + 1) / imgs.length * 100) + '%'; } }).observe(im, {attributes:true, attributeFilter:['class']}); });
   var f = document.getElementById('h2Form'), go = document.getElementById('h2Go');
   f.elements.start.min = new Date().toISOString().slice(0, 10);
   function href(){ var q = new URLSearchParams(); ['tour','start','pax'].forEach(function(k){ if(f.elements[k].value) q.set(k, f.elements[k].value); }); go.href = '?' + q.toString() + '#booking'; }
