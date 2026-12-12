@@ -1768,21 +1768,21 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 .home2 .news{padding-block:clamp(24px,3vw,40px)}
 
 /* newsletter: photo on the left, country next to the address */
-.news-in{grid-template-columns:clamp(150px,17vw,230px) 1.05fr 1fr;padding:0;overflow:hidden}
-.news-pic{position:relative;margin:0;align-self:stretch;min-height:150px}
-.news-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.news-in > div{padding-block:clamp(24px,3vw,40px)}
-.news-in > .news-form{padding:clamp(24px,3vw,40px) clamp(22px,3vw,40px) clamp(24px,3vw,40px) 0}
-.news-form{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
-.news-form select{min-width:0;height:56px;padding:0 40px 0 20px;border:1.5px solid var(--line);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2306293b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") right 16px center/16px no-repeat;-webkit-appearance:none;appearance:none;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;text-overflow:ellipsis;transition:border-color .2s,box-shadow .2s}
-.news-form select:invalid{color:var(--ink-soft)}
-.news-form select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(66,158,189,.12)}
-.news-form .btn{grid-column:1 / -1;justify-content:center}
+.home2 .news-in{grid-template-columns:clamp(150px,17vw,230px) 1.05fr 1fr;padding:0;overflow:hidden}
+.home2 .news-pic{position:relative;margin:0;align-self:stretch;min-height:150px}
+.home2 .news-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.home2 .news-in > div{padding-block:clamp(24px,3vw,40px)}
+.home2 .news-in > .news-form{padding:clamp(24px,3vw,40px) clamp(22px,3vw,40px) clamp(24px,3vw,40px) 0}
+.home2 .news-form{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.home2 .news-form select{min-width:0;height:56px;padding:0 40px 0 20px;border:1.5px solid var(--line);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2306293b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") right 16px center/16px no-repeat;-webkit-appearance:none;appearance:none;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;text-overflow:ellipsis;transition:border-color .2s,box-shadow .2s}
+.home2 .news-form select:invalid{color:var(--ink-soft)}
+.home2 .news-form select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(66,158,189,.12)}
+.home2 .news-form .btn{grid-column:1 / -1;justify-content:center}
 @media (max-width:860px){
-  .news-in{grid-template-columns:1fr}
-  .news-pic{height:150px;min-height:0}
-  .news-in > div{padding:22px 22px 0}
-  .news-in > .news-form{padding:0 22px 24px}
+  .home2 .news-in{grid-template-columns:1fr}
+  .home2 .news-pic{height:150px;min-height:0}
+  .home2 .news-in > div{padding:22px 22px 0}
+  .home2 .news-in > .news-form{padding:0 22px 24px}
 }
 @media (max-width:520px){.news-form{grid-template-columns:1fr}}
 
@@ -1807,6 +1807,5 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
   .home2 .news-in > .news-form{margin:16px 0 0;max-width:none;padding:0 22px 24px}
   .home2 .news-form .note{position:static;margin-top:2px}
 }
-/* outside Home 2 the form column is narrow: address and country on their own rows */
-body:not(.home2) .news-form{grid-template-columns:1fr}
-body:not(.home2) .news-form input,body:not(.home2) .news-form select,body:not(.home2) .news-form .btn{height:50px}
+.home2 .news-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:520px){.home2 .news-form{grid-template-columns:1fr}}
