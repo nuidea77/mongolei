@@ -1857,3 +1857,14 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
   .home2 .news-form .btn svg{display:none}
   .home2 .news-in > .news-form{padding-right:28px}
 }
+
+/* Home 2 newsletter: text 4 of 12, form 8 of 12 */
+@media (min-width:1000px){
+  .home2 .news-in{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 40px;padding:0 0 0 40px}
+  .home2 .news-in > div{padding-block:36px}
+  .home2 .news-in > .news-form{padding:36px 32px 36px 0}
+  .home2 .news-form{grid-template-columns:minmax(0,1.4fr) minmax(178px,1fr) auto;gap:8px}
+  .home2 .news-form input,.home2 .news-form select,.home2 .news-form .btn{font-size:15px}
+  .home2 .news-form .btn{padding-inline:22px}
+  .home2 .news-form .btn svg{display:block}
+}
