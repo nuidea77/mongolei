@@ -500,6 +500,8 @@ ${biBlock(info('en'), info('de'))}
     ['<path d="m10 3 2.1 4.6 4.9.600-3.6 3.4.900 4.900L10 14.1 5.7 16.500l.900-4.900L3 8.200l4.9-.600L10 3z"/>', 'Book a tour', 'We usually answer within one working day.'],
   ];
   const SEC = id => (home.match(new RegExp('<section[^>]*id="' + id + '"[\\s\\S]*?</section>')) || [''])[0];
+  const MORE = (sec, href, label) => { const i = sec.lastIndexOf("</div>"); return i < 0 ? sec : sec.slice(0, i) + `  <p class="h2-all"><a class="h2-btn" href="${href}">${label} ${ARROW}</a></p>
+  ` + sec.slice(i); };
   const gobi = tours.find(t => t.slug === 'gobi-desert-highlights') || tours[0];
   write('home-2/index.html', `<!DOCTYPE html>
 <html lang="en" data-title-en="Mongolei Tour — Mongolian Tour Agency" data-title-de="Mongolei Tour — Mongolei-Reiseagentur">
@@ -557,10 +559,11 @@ ${HEADER}<main>
     </div>
     <div class="h2-row" id="h2Row">${tours.map(h2card).join('')}
     </div>
+    <p class="h2-all"><a class="h2-btn" href="/tours/">See all tours ${ARROW}</a></p>
   </div>
 </section>
 
-${SEC('signature')}
+${MORE(SEC('signature'), '/tours/?cat=signature', 'All signature tours')}
 
 <section class="h2-sec h2-split">
   <div class="wrap h2-split-in">
@@ -581,7 +584,7 @@ ${SEC('signature')}
 
 ${SEC('seasons')}
 
-${SEC('stay')}
+${MORE(SEC('stay'), '/stay/', 'All accommodation')}
 
 ${SEC('gallery')}
 </main>
