@@ -570,7 +570,7 @@ ${HEADER}<main>
       <input name="start" type="date"></label>
     <label class="h2-f">${ic('<circle cx="7.5" cy="7" r="2.8"/><path d="M2 16.500c.500-2.8 2.7-4.5 5.5-4.500s5 1.7 5.5 4.500M13.5 4.500a2.8 2.8 0 0 1 0 5.400M15.5 12.400c1.4.700 2.3 2 2.6 4"/>')}<span>Travellers</span>
       <input name="pax" type="number" min="1" max="40" value="2"></label>
-    <a class="h2-go" id="h2Go" href="#booking" aria-label="Plan my trip">${ARROW}</a>
+    <a class="h2-go" id="h2Go" href="#booking"><span>Plan my trip</span>${ARROW}</a>
   </form>
 </section>
 
