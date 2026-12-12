@@ -476,4 +476,125 @@ ${biBlock(info('en'), info('de'))}
   });
 }
 
+/* ---------- /home-2/ : alternative home layout (large wordmark hero, search strip, tour carousel, feature split) ---------- */
+{
+  const HERO_IMGS = (home.match(/<div class="hero-media" id="heroMedia"[\s\S]*?<\/div>/) || [''])[0];
+  const nImgs = (HERO_IMGS.match(/<img/g) || []).length;
+  const ic = d => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const CH = d => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+  const h2card = t => `
+        <article class="h2-card">
+          <a class="h2-card-img" href="${t.url}" tabindex="-1" aria-hidden="true">
+            <img loading="lazy" src="${t.hero}" alt="">
+            <span class="h2-badge">${esc(CAT[t.cats[0]])}</span>
+            <span class="h2-dur">${CLOCK}${t.dur.en}</span>
+          </a>
+          <h3><a href="${t.url}">${bi(t.en.title, t.de.title)}</a></h3>
+          <p>${bi(t.placeEn.slice(0, 4).join(' · '), t.placeDe.slice(0, 4).join(' · '))}</p>
+          <div class="h2-card-foot"><span class="price">from<b>${t.amount} €</b></span><a class="h2-more" href="${t.url}">View tour ${ARROW}</a></div>
+        </article>`;
+  const feats = [
+    ['<path d="M3 10 17 4l-4 13-3-5-7-2z"/>', 'Send your request', 'Pick a tour, or simply tell us what you’d like to see.'],
+    ['<path d="M4 5h12M4 10h12M4 15h7"/>', 'Get a personal plan', 'We reply with a route, dates and a clear price.'],
+    ['<circle cx="10" cy="7" r="3"/><path d="M4 17c.6-3.2 3-5 6-5s5.4 1.8 6 5"/>', 'Travel with a local team', 'Guide, driver and stays — all arranged for you.'],
+    ['<path d="m10 3 2.1 4.6 4.9.600-3.6 3.4.900 4.900L10 14.1 5.7 16.500l.900-4.900L3 8.200l4.9-.600L10 3z"/>', 'Book a tour', 'We usually answer within one working day.'],
+  ];
+  const gobi = tours.find(t => t.slug === 'gobi-desert-highlights') || tours[0];
+  write('home-2/index.html', `<!DOCTYPE html>
+<html lang="en" data-title-en="Mongolei Tour — Mongolian Tour Agency" data-title-de="Mongolei Tour — Mongolei-Reiseagentur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mongolei Tour — Mongolian Tour Agency</title>
+<meta name="description" content="Tours across Mongolia, planned and guided by our local team in Ulaanbaatar.">
+<meta name="robots" content="noindex">
+${HEAD_LINKS}<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body class="home2">
+
+${HEADER}<main>
+<section class="h2-hero" style="padding:0">
+  ${HERO_IMGS}
+  <div class="wrap h2-hero-in">
+    <h1 class="h2-word" data-l>Mongolei</h1>
+    <div class="h2-hero-foot">
+      <div class="h2-hero-l">
+        <div class="h2-tags">
+          <a href="/tours/?cat=top">Top Tours</a>
+          <a href="/tours/?cat=signature">Signature Tours</a>
+          <a href="/tours/?cat=south">Southern Mongolia &amp; Gobi</a>
+        </div>
+        <div class="h2-count" aria-hidden="true"><span><b id="h2n">1</b>/${nImgs}</span><i><u id="h2bar" style="width:${100 / nImgs}%"></u></i></div>
+        <div class="dots" id="heroDots" hidden></div>
+      </div>
+      <a class="h2-scroll" href="#h2-search" aria-label="Scroll down">${ic('<rect x="6" y="2.5" width="8" height="15" rx="4"/><path d="M10 6v3"/>')}</a>
+      <div class="h2-hero-r">
+        <h2 data-h="hero">The land of the <em>endless</em> sky.</h2>
+        <p>Ride across open steppe, sleep in a nomad’s ger, stand in the roar of Naadam. Every journey is planned and guided by our local team in Ulaanbaatar.</p>
+        <a class="h2-btn" href="#h2-tours">Explore tours ${ARROW}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="h2-search" id="h2-search">
+  <form class="wrap h2-search-in" id="h2Form" onsubmit="return false">
+    <label class="h2-f">${ic('<path d="M10 18s6-5.3 6-10A6 6 0 0 0 4 8c0 4.7 6 10 6 10z"/><circle cx="10" cy="8" r="2.2"/>')}<span>Tour</span>
+      <select name="tour"><option value="">Not sure yet — help me choose</option>${tours.map(t => '<option>' + esc(t.en.title) + '</option>').join('')}</select></label>
+    <label class="h2-f">${ic('<rect x="3" y="4.5" width="14" height="12.5" rx="2"/><path d="M3 8.500h14M7 2.500v4M13 2.500v4"/>')}<span>Start date</span>
+      <input name="start" type="date"></label>
+    <label class="h2-f">${ic('<circle cx="7.5" cy="7" r="2.8"/><path d="M2 16.500c.500-2.8 2.7-4.5 5.5-4.500s5 1.7 5.5 4.500M13.5 4.500a2.8 2.8 0 0 1 0 5.400M15.5 12.400c1.4.700 2.3 2 2.6 4"/>')}<span>Travellers</span>
+      <input name="pax" type="number" min="1" max="40" value="2"></label>
+    <a class="h2-go" id="h2Go" href="#booking" aria-label="Plan my trip">${ARROW}</a>
+  </form>
+</section>
+
+<section class="h2-sec" id="h2-tours">
+  <div class="wrap">
+    <div class="h2-head">
+      <h2>Popular tours</h2>
+      <div class="h2-nav"><button type="button" id="h2Prev" aria-label="Previous">${CH('M12.5 4 6.5 10l6 6')}</button><button type="button" id="h2Next" aria-label="Next">${CH('M7.5 4l6 6-6 6')}</button></div>
+    </div>
+    <div class="h2-row" id="h2Row">${tours.map(h2card).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="h2-sec h2-split">
+  <div class="wrap h2-split-in">
+    <div>
+      <h2 data-h="book">Tell us your dates. <em>We’ll do the rest.</em></h2>
+      <p class="h2-lead">Whether you need help planning an itinerary or just have a question, our team is here for every step of your journey to Mongolia.</p>
+      <ul class="h2-feats">${feats.map(f => '\n        <li><i>' + ic(f[0]) + '</i><b>' + f[1] + '</b><span>' + f[2] + '</span></li>').join('')}
+      </ul>
+      <a class="h2-btn" href="#booking">Plan my trip ${ARROW}</a>
+    </div>
+    <a class="h2-photo" href="${gobi.url}">
+      <img loading="lazy" src="${gobi.hero}" alt="">
+      <span class="h2-badge">${esc(CAT[gobi.cats[0]])}</span>
+      <span class="h2-pill">${bi(gobi.en.title, gobi.de.title)}</span>
+    </a>
+  </div>
+</section>
+</main>
+
+${FOOTER.replace('</body>', '').replace(/<script src="\/assets\/js\/site\.js"><\/script>/, m => m + `
+<script>
+(function(){
+  var imgs = [].slice.call(document.querySelectorAll('#heroMedia img')), n = document.getElementById('h2n'), bar = document.getElementById('h2bar');
+  if(window.MutationObserver) imgs.forEach(function(im, i){ new MutationObserver(function(){ if(im.classList.contains('on')){ n.textContent = i + 1; bar.style.width = ((i + 1) / imgs.length * 100) + '%'; } }).observe(im, {attributes:true, attributeFilter:['class']}); });
+  var f = document.getElementById('h2Form'), go = document.getElementById('h2Go');
+  f.elements.start.min = new Date().toISOString().slice(0, 10);
+  function href(){ var q = new URLSearchParams(); ['tour','start','pax'].forEach(function(k){ if(f.elements[k].value) q.set(k, f.elements[k].value); }); go.href = '?' + q.toString() + '#booking'; }
+  f.addEventListener('input', href); f.addEventListener('change', href); href();
+  var row = document.getElementById('h2Row');
+  function step(d){ var c = row.querySelector('.h2-card'); row.scrollBy({left: d * (c.offsetWidth + 16) * 2, behavior:'smooth'}); }
+  document.getElementById('h2Prev').addEventListener('click', function(){ step(-1); });
+  document.getElementById('h2Next').addEventListener('click', function(){ step(1); });
+})();
+</script>`)}</body>
+</html>
+`);
+}
+
 console.log(`built ${tours.length} tour pages, tours/, stay/ (${Object.keys(STAY).length}), ${DOCS.length} content pages, contact/`);
