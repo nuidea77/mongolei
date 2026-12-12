@@ -159,6 +159,9 @@ const ACT = {
   birds: ['Birdwatching', 'Vogelbeobachtung'], hotsprings: ['Hot springs', 'Heiße Quellen'], swim: ['Swimming', 'Schwimmen'],
   boat: ['Boat trips', 'Bootsfahrten'], photo: ['Photography', 'Fotografie'], skate: ['Ice skating', 'Eislaufen'], sled: ['Dog sledding', 'Hundeschlittenfahren']
 };
+// one name for places the tours spell in more than one way (used by the destination filter only)
+const PLACE_AS = { 'Lake Khuvsgul': 'Khovsgol Lake', 'Lake Khovsgol': 'Khovsgol Lake', 'Khuvsgul Lake': 'Khovsgol Lake', 'Khövsgöl Lake': 'Khovsgol Lake', 'Lake Khövsgöl': 'Khovsgol Lake', 'Khongor Sand Dunes': 'Khongoriin Els', 'Ongii Monastery': 'Ongi Monastery', 'Baga Gazriin Chuluu': 'Baga Gazariin Chuluu', 'Shine Ider': 'Shine-Ider', 'Urantogoo': 'Uran Togoo Volcano', 'Dadal Sum': 'Dadal', 'Batshireet Sum': 'Batshireet', 'Khalkh Gol Sum': 'Khalkhin Gol' };
+const key = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
 const STAY = {
   ger: { slug: 'ger-camp', src: 'destinations_2', name: 'Ger Camp', blurb: 'Traditional felt gers in the middle of the landscape' },
   nomadic: { slug: 'nomadic-family-stay', src: 'destinations_bei', name: 'Nomadic Family Stay', blurb: 'Live with a herder family and share their everyday life.' },
@@ -179,10 +182,11 @@ for (const t of tours) {
   if (!t.region.length) t.region = [CAT[t.cats[0]]];
   t.placeEn = t.places.map(p => Array.isArray(p) ? p[0] : p);
   t.placeDe = t.places.map(p => Array.isArray(p) ? p[1] : p);
+  t.dest = [...new Set(t.placeEn.map(p => PLACE_AS[p] || p))];
 }
 
 const card = (t, i = 0) => `
-      <article class="tour rv"${i ? ` style="--d:${(i % 3) * .08}s"` : ''} data-cat="${t.cats.join(' ')}" data-price="${t.amount}" data-days="${t.days}" data-i="${tours.indexOf(t)}">
+      <article class="tour rv"${i ? ` style="--d:${(i % 3) * .08}s"` : ''} data-cat="${t.cats.join(' ')}" data-price="${t.amount}" data-days="${t.days}" data-acts="${t.acts.join(' ')}" data-dest="${t.dest.map(key).join(' ')}" data-i="${tours.indexOf(t)}">
         <a class="tour-img" href="${t.url}" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="${t.hero}" alt="">
           <span class="tag">${esc(CAT[t.cats[0]])}</span>
@@ -343,6 +347,29 @@ page({
       <div class="chips" role="group" aria-label="Filter tours by region">
         ${CHIPS.map(([k, l], i) => `<button class="chip" aria-pressed="${!i}" data-filter="${k}">${esc(l)} <i>${k === 'all' ? tours.length : tours.filter(t => t.cats.includes(k)).length}</i></button>`).join('\n        ')}
       </div>
+    </div>
+    <div class="wrap tfil">
+      <label><span>Activity</span>
+        <select id="tAct">
+          <option value="">All activities</option>
+          ${Object.keys(ACT).filter(a => tours.some(t => t.acts.includes(a))).sort((x, y) => ACT[x][0].localeCompare(ACT[y][0])).map(a => `<option value="${a}">${esc(ACT[a][0])}</option>`).join('')}
+        </select>
+      </label>
+      <label><span>Duration</span>
+        <select id="tDur">
+          <option value="">Any duration</option>
+          <option value="1-10">Up to 10 days</option>
+          <option value="11-15">11–15 days</option>
+          <option value="16-99">16 days or more</option>
+        </select>
+      </label>
+      <label><span>Destination</span>
+        <select id="tDest">
+          <option value="">All destinations</option>
+          ${[...new Set(tours.flatMap(t => t.dest))].filter(p => tours.filter(t => t.dest.includes(p)).length > 1).sort((x, y) => x.localeCompare(y)).map(p => `<option value="${key(p)}">${esc(p)}</option>`).join('')}
+        </select>
+      </label>
+      <button class="tfil-clear" type="button" id="tFilClear" hidden>Clear filters</button>
       <label class="tsort"><span>Sort by</span>
         <select id="tSort">
           <option value="rec">Recommended</option>

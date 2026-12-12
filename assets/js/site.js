@@ -62,6 +62,8 @@
   var chips = document.querySelectorAll('.chip'), tours = document.querySelectorAll('.tour');
   var tourQuery = '';
   var tsStatus = document.getElementById('tsStatus'), tsEmpty = document.getElementById('tsEmpty'), region = 'all';
+  var fAct = document.getElementById('tAct'), fDur = document.getElementById('tDur'), fDest = document.getElementById('tDest'), fClear = document.getElementById('tFilClear');
+  function has(list, v){ return (' ' + (list || '') + ' ').indexOf(' ' + v + ' ') > -1; }
   var COUNT = {
     en:function(n){ return n === 1 ? '1 tour found' : n + ' tours found'; },
     de:function(n){ return n === 1 ? '1 Tour gefunden' : n + ' Touren gefunden'; },
@@ -70,13 +72,17 @@
   function fold(v){ return v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function applyTours(){
     var q = fold(tourQuery.trim()).split(/\s+/).filter(Boolean), shown = 0;
+    var act = fAct ? fAct.value : '', dest = fDest ? fDest.value : '', dur = fDur && fDur.value ? fDur.value.split('-').map(Number) : null;
     tours.forEach(function(t){
       var text = fold(t.textContent);
       var ok = (region === 'all' || (' ' + t.dataset.cat + ' ').indexOf(' ' + region + ' ') > -1)
-        && q.every(function(w){ return text.indexOf(w) > -1; });
+        && q.every(function(w){ return text.indexOf(w) > -1; })
+        && (!act || has(t.dataset.acts, act)) && (!dest || has(t.dataset.dest, dest))
+        && (!dur || (+t.dataset.days >= dur[0] && +t.dataset.days <= dur[1]));
       t.hidden = !ok; t.classList.add('in'); if(ok) shown++;
     });
-    var active = q.length;
+    var active = q.length || act || dest || dur;
+    if(fClear) fClear.hidden = !(act || dest || dur);
     if(tsEmpty) tsEmpty.hidden = shown > 0;
     if(tsStatus){ tsStatus.hidden = !active || shown === 0; tsStatus.textContent = (COUNT[document.documentElement.lang] || COUNT.en)(shown); }
     var tg = document.getElementById('tourGrid'); if(tg) tg.scrollLeft = 0; if(typeof swipeRefresh === 'function') swipeRefresh();
@@ -87,6 +93,9 @@
       region = c.dataset.filter; applyTours();
     });
   });
+  function clearFilters(){ [fAct, fDur, fDest].forEach(function(s){ if(s) s.value = ''; }); }
+  [fAct, fDur, fDest].forEach(function(s){ if(s) s.addEventListener('change', applyTours); });
+  if(fClear) fClear.addEventListener('click', function(){ clearFilters(); applyTours(); });
   var hasGrid = !!document.getElementById('tourGrid');
   function goTours(){
     if(!hasGrid){ location.href = '/tours/' + (tourQuery.trim() ? '?q=' + encodeURIComponent(tourQuery.trim()) : ''); return; }
@@ -186,7 +195,7 @@
 
   var tsClear = document.getElementById('tsClear');
   if(tsClear) tsClear.addEventListener('click', function(){
-    tourQuery = ''; chips[0].click();
+    tourQuery = ''; clearFilters(); chips[0].click();
   });
   var qs = new URLSearchParams(location.search);
   if(hasGrid && (qs.get('cat') || qs.get('q'))){
@@ -558,6 +567,15 @@
     "Accommodation":["Unterkunft","숙소"],
     "Sort by":["Sortieren nach","정렬"],
     "Recommended":["Empfohlen","추천순"],
+    "Activity":["Aktivität","액티비티"],
+    "Destination":["Reiseziel","여행지"],
+    "All activities":["Alle Aktivitäten","모든 액티비티"],
+    "Any duration":["Beliebige Dauer","모든 기간"],
+    "All destinations":["Alle Reiseziele","모든 여행지"],
+    "Up to 10 days":["Bis 10 Tage","10일 이하"],
+    "11–15 days":["11–15 Tage","11–15일"],
+    "16 days or more":["16 Tage und mehr","16일 이상"],
+    "Clear filters":["Filter zurücksetzen","필터 초기화"],
     "Price: low to high":["Preis: aufsteigend","가격 낮은순"],
     "Shortest first":["Kürzeste zuerst","짧은 일정순"],
     "Longest first":["Längste zuerst","긴 일정순"],

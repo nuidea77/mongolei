@@ -242,6 +242,29 @@
         <button class="chip" aria-pressed="false" data-filter="west">Western Mongolia <i>2</i></button>
         <button class="chip" aria-pressed="false" data-filter="city">City VIP Tour <i>0</i></button>
       </div>
+    </div>
+    <div class="wrap tfil">
+      <label><span>Activity</span>
+        <select id="tAct">
+          <option value="">All activities</option>
+          <option value="birds">Birdwatching</option><option value="boat">Boat trips</option><option value="camel">Camel riding</option><option value="city">City tour</option><option value="sled">Dog sledding</option><option value="eagle">Eagle Festival</option><option value="folklore">Folklore performance</option><option value="hiking">Hiking</option><option value="horse">Horse riding</option><option value="hotsprings">Hot springs</option><option value="ice">Ice Festival</option><option value="skate">Ice skating</option><option value="monastery">Monastery visits</option><option value="museum">Museum visits</option><option value="naadam">Naadam festival</option><option value="photo">Photography</option><option value="swim">Swimming</option><option value="nomads">Visiting nomadic families</option><option value="reindeer">Visiting reindeer herders</option><option value="wildlife">Wildlife watching</option>
+        </select>
+      </label>
+      <label><span>Duration</span>
+        <select id="tDur">
+          <option value="">Any duration</option>
+          <option value="1-10">Up to 10 days</option>
+          <option value="11-15">11–15 days</option>
+          <option value="16-99">16 days or more</option>
+        </select>
+      </label>
+      <label><span>Destination</span>
+        <select id="tDest">
+          <option value="">All destinations</option>
+          <option value="altai-tavan-bogd-national-park">Altai Tavan Bogd National Park</option><option value="amarbayasgalant-monastery">Amarbayasgalant Monastery</option><option value="baga-gazariin-chuluu">Baga Gazariin Chuluu</option><option value="batshireet">Batshireet</option><option value="bayanzag">Bayanzag</option><option value="buir-lake">Buir Lake</option><option value="choibalsan">Choibalsan</option><option value="dadal">Dadal</option><option value="eagle-gorge">Eagle Gorge</option><option value="elsen-tasarkhai">Elsen Tasarkhai</option><option value="khalkhin-gol">Khalkhin Gol</option><option value="kharkhorin">Kharkhorin</option><option value="khongoriin-els">Khongoriin Els</option><option value="khorgo-volcano">Khorgo Volcano</option><option value="khovsgol-lake">Khovsgol Lake</option><option value="khustai-national-park">Khustai National Park</option><option value="murun">Murun</option><option value="ongi-monastery">Ongi Monastery</option><option value="orkhon-valley">Orkhon Valley</option><option value="orkhon-waterfall">Orkhon Waterfall</option><option value="potanin-glacier">Potanin Glacier</option><option value="sagsai">Sagsai</option><option value="shine-ider">Shine-Ider</option><option value="terelj-national-park">Terelj National Park</option><option value="tsagaan-suvarga">Tsagaan Suvarga</option><option value="tsenkher-hot-springs">Tsenkher Hot Springs</option><option value="tuvkhun-monastery">Tuvkhun Monastery</option><option value="ulaanbaatar">Ulaanbaatar</option><option value="ulgii">Ulgii</option><option value="uran-togoo-volcano">Uran Togoo Volcano</option>
+        </select>
+      </label>
+      <button class="tfil-clear" type="button" id="tFilClear" hidden>Clear filters</button>
       <label class="tsort"><span>Sort by</span>
         <select id="tSort">
           <option value="rec">Recommended</option>
@@ -255,7 +278,7 @@
   <div class="wrap">
     <p class="ts-status" id="tsStatus" aria-live="polite" hidden></p>
     <div class="tour-list" id="tourGrid">
-      <article class="tour rv" data-cat="top" data-price="900" data-days="14" data-i="0">
+      <article class="tour rv" data-cat="top" data-price="900" data-days="14" data-acts="naadam city monastery museum hiking camel horse nomads" data-dest="ulaanbaatar kharkhorin ikh-tamir tsetserleg orkhon-valley tuvkhun-monastery bat-ulzii khogno-khan-sand-dunes" data-i="0">
         <a class="tour-img" href="/tours/naadam-tour/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/hYrpABlFXhpfXdtPH7rsaTskcpdiqIBz7r8ACGLK.jpg" alt="">
           <span class="tag">Top Tour</span>
@@ -272,7 +295,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.08s" data-cat="top north signature" data-price="1500" data-days="16" data-i="1">
+      <article class="tour rv" style="--d:0.08s" data-cat="top north signature" data-price="1500" data-days="16" data-acts="reindeer horse city folklore nomads" data-dest="ulaanbaatar murun khatgal khovsgol-lake ulaan-uul darkhad-depression tsagaan-nuur" data-i="1">
         <a class="tour-img" href="/tours/land-of-the-tsaatans/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/IbJlr2RIz4NWvMsS4UBSrdBY65lW1e5HyNdjR5w8.jpg" alt="">
           <span class="tag">Top Tour</span>
@@ -289,7 +312,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.16s" data-cat="central north" data-price="1200" data-days="21" data-i="2">
+      <article class="tour rv" style="--d:0.16s" data-cat="central north" data-price="1200" data-days="21" data-acts="eagle monastery folklore museum horse hiking hotsprings photo" data-dest="ulaanbaatar amarbayasgalant-monastery uran-togoo-volcano murun khovsgol-lake shine-ider khorgo-volcano tsenkher-hot-springs kharkhorin elsen-tasarkhai ulgii sagsai altai-tavan-bogd-national-park potanin-glacier" data-i="2">
         <a class="tour-img" href="/tours/grand-mongolia-eagle-festival-adventure/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/5uobQEGPK9Xn3vcVe9GA1F10AJs9dyIQvvYdQ0tz.jpg" alt="">
           <span class="tag">Central Mongolia</span>
@@ -306,7 +329,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0s" data-cat="top" data-price="900" data-days="12" data-i="3">
+      <article class="tour rv" style="--d:0s" data-cat="top" data-price="900" data-days="12" data-acts="city monastery museum hiking camel nomads wildlife" data-dest="ulaanbaatar baga-gazariin-chuluu tsagaan-suvarga vulture-gorge khongoriin-els bayanzag ongi-monastery orkhon-waterfall tuvkhun-monastery kharkhorin khustai-national-park" data-i="3">
         <a class="tour-img" href="/tours/heart-of-mongolia-adventure/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/oz2EEz0aiKMy0jSH5fYIQ57X2IOHmZHcWZBBgafV.jpg" alt="">
           <span class="tag">Top Tour</span>
@@ -323,7 +346,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.08s" data-cat="east" data-price="1000" data-days="14" data-i="4">
+      <article class="tour rv" style="--d:0.08s" data-cat="east" data-price="1000" data-days="14" data-acts="hiking nomads wildlife museum swim birds photo" data-dest="ulaanbaatar chinggis-city binder batshireet omnodelger dadal choibalsan khalkhin-gol buir-lake matad dariganga" data-i="4">
         <a class="tour-img" href="/tours/journey-through-eastern-mongolia/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/xwXXsh6VMfAlMy2GTO9ow2KfXrEV5z2OQ6KCz25u.jpg" alt="">
           <span class="tag">Eastern Mongolia</span>
@@ -340,7 +363,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.16s" data-cat="central" data-price="2000" data-days="25" data-i="5">
+      <article class="tour rv" style="--d:0.16s" data-cat="central" data-price="2000" data-days="25" data-acts="hiking birds nomads boat monastery photo" data-dest="ulaanbaatar terelj-national-park uvs-lake khyargas-lake khetsuu-khad ulaagchiin-khar-nuur bor-khayariin-els otgontenger khorgo-volcano terkhiin-tsagaan-lake shine-ider khovsgol-lake uran-togoo-volcano amarbayasgalant-monastery dugan-khad" data-i="5">
         <a class="tour-img" href="/tours/grand-adventure-nature-experience-journey/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/o4mUUDGQoG7oB1k0xV4AJjkTEU1y6gRYHU2qZlRZ.jpg" alt="">
           <span class="tag">Central Mongolia</span>
@@ -357,7 +380,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0s" data-cat="south" data-price="1000" data-days="10" data-i="6">
+      <article class="tour rv" style="--d:0s" data-cat="south" data-price="1000" data-days="10" data-acts="city wildlife hiking camel nomads monastery museum photo" data-dest="ulaanbaatar khustai-national-park baga-gazariin-chuluu tsagaan-suvarga eagle-gorge khongoriin-els bayanzag ongi-monastery kharkhorin" data-i="6">
         <a class="tour-img" href="/tours/gobi-desert-highlights/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/1ctCk2CBTp0wHMslI1IZ3K47N4VZwTjTcnImWqtS.jpg" alt="">
           <span class="tag">Southern Mongolia &amp; Gobi</span>
@@ -374,7 +397,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.08s" data-cat="south" data-price="1500" data-days="12" data-i="7">
+      <article class="tour rv" style="--d:0.08s" data-cat="south" data-price="1500" data-days="12" data-acts="city monastery museum hiking camel nomads wildlife" data-dest="ulaanbaatar baga-gazariin-chuluu tsagaan-suvarga eagle-gorge khongoriin-els bayanzag ongi-monastery orkhon-waterfall tuvkhun-monastery orkhon-valley kharkhorin khustai-national-park" data-i="7">
         <a class="tour-img" href="/tours/nomadic-tour/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/4zQCiXYs9HmY1EnSzqnSC2mJ0wZgzbLT6hWJdsXC.jpg" alt="">
           <span class="tag">Southern Mongolia &amp; Gobi</span>
@@ -391,7 +414,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.16s" data-cat="north" data-price="1500" data-days="20" data-i="8">
+      <article class="tour rv" style="--d:0.16s" data-cat="north" data-price="1500" data-days="20" data-acts="swim birds boat hiking monastery museum nomads photo" data-dest="ulaanbaatar undurkhaan choibalsan buir-lake khalkhin-gol dadal batshireet khokh-lake amarbayasgalant-monastery uran-togoo-volcano khovsgol-lake khutag-undur bulgan" data-i="8">
         <a class="tour-img" href="/tours/grand-journey-eastern-northern-mongolia/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/zLutCsqp4587LmIjAnkLREqeftTlx7AMXba0q5V5.jpg" alt="">
           <span class="tag">Northern Mongolia</span>
@@ -408,7 +431,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0s" data-cat="west" data-price="1000" data-days="21" data-i="9">
+      <article class="tour rv" style="--d:0s" data-cat="west" data-price="1000" data-days="21" data-acts="eagle monastery folklore museum boat hiking hotsprings" data-dest="ulaanbaatar amarbayasgalant-monastery uran-togoo-volcano murun khovsgol-lake shine-ider khorgo-volcano tsenkher-hot-springs kharkhorin elsen-tasarkhai ulgii sagsai altai-tavan-bogd-national-park potanin-glacier" data-i="9">
         <a class="tour-img" href="/tours/majestic-eagle-adventure/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/utoXQ7heRpgS6dxdV5fPUmaZznBAOofKJkV3vbhF.jpg" alt="">
           <span class="tag">Western Mongolia</span>
@@ -425,7 +448,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.08s" data-cat="west" data-price="2000" data-days="14" data-i="10">
+      <article class="tour rv" style="--d:0.08s" data-cat="west" data-price="2000" data-days="14" data-acts="wildlife birds photo nomads hiking city" data-dest="ulaanbaatar khovd-province gobi-altai shargiin-gobi zavkhan-province" data-i="10">
         <a class="tour-img" href="/tours/saiga-antelope-wildlife-adventure/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/ZCjCYicmCzRgo78bzqRWFSjI55DBZsmeIdhoa4WZ.jpg" alt="">
           <span class="tag">Western Mongolia</span>
@@ -442,7 +465,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.16s" data-cat="north signature" data-price="1500" data-days="8" data-i="11">
+      <article class="tour rv" style="--d:0.16s" data-cat="north signature" data-price="1500" data-days="8" data-acts="ice city monastery skate sled horse reindeer nomads hiking" data-dest="ulaanbaatar murun khovsgol-lake terelj-national-park" data-i="11">
         <a class="tour-img" href="/tours/ice-festival-trip/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/travels/dPh5OEhb47LmWmvXTVND5FCR7OfUfl00KvG8MCqu.jpg" alt="">
           <span class="tag">Northern Mongolia</span>
@@ -459,7 +482,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0s" data-cat="signature" data-price="1500" data-days="21" data-i="12">
+      <article class="tour rv" style="--d:0s" data-cat="signature" data-price="1500" data-days="21" data-acts="eagle monastery folklore museum boat hiking hotsprings" data-dest="ulaanbaatar amarbayasgalant-monastery uran-togoo-volcano murun khovsgol-lake shine-ider khorgo-volcano tsenkher-hot-springs kharkhorin altai-tavan-bogd-national-park" data-i="12">
         <a class="tour-img" href="/tours/eagle-festival-trip/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/brandtour/AVjaKLU4aYjLqrkCNQNGS9c6ktwr2KHXR2lfqiXq.jpg" alt="">
           <span class="tag">Signature Tours</span>
@@ -476,7 +499,7 @@
           </div>
         </div>
       </article>
-      <article class="tour rv" style="--d:0.08s" data-cat="signature" data-price="700" data-days="10" data-i="13">
+      <article class="tour rv" style="--d:0.08s" data-cat="signature" data-price="700" data-days="10" data-acts="nomads wildlife" data-dest="terelj-national-park khongoriin-els orkhon-valley khan-khentii-mountains" data-i="13">
         <a class="tour-img" href="/tours/bayan-khangai-eco-tour/" tabindex="-1" aria-hidden="true">
           <img loading="lazy" src="/assets/img/brandtour/QX5CGjcy67xJ7DMJg5JNy7AOdYU9QcGdsiiEUH1a.jpg" alt="">
           <span class="tag">Signature Tours</span>
