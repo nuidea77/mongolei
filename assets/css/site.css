@@ -1809,3 +1809,24 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 }
 .home2 .news-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media (max-width:520px){.home2 .news-form{grid-template-columns:1fr}}
+
+/* Home 2 newsletter: the photo fills the card as a background, under a dark overlay */
+.home2 .news-in{border:0;background:var(--h2-ink)}
+.home2 .news-pic{position:absolute;inset:0;z-index:-1;height:auto;min-height:0}
+.home2 .news-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,41,59,.82),rgba(6,41,59,.45) 55%,rgba(6,41,59,.3))}
+.home2 .news h2{color:#fff}
+.home2 .news-in > div > p{color:rgba(255,255,255,.84)}
+.home2 .news-form input,.home2 .news-form select{border-color:transparent;background-color:rgba(255,255,255,.95)}
+.home2 .news-form input:focus,.home2 .news-form select:focus{border-color:var(--sun);background-color:#fff;box-shadow:0 0 0 4px rgba(247,173,25,.25)}
+.home2 .news-form .btn,.home2 .news-form .btn:hover{background:var(--sun);border-color:var(--sun);color:var(--blue-deep)}
+.home2 .news-form .btn:hover{filter:brightness(1.06)}
+.home2 .news-form .note{color:rgba(255,255,255,.75)}
+@media (min-width:861px){
+  .home2 .news-in{grid-template-columns:1fr minmax(0,460px);gap:0 40px;padding:0 0 0 40px}
+  .home2 .news-in > div{padding-block:44px}
+  .home2 .news-in > .news-form{padding:36px 36px 36px 0}
+}
+@media (max-width:860px){
+  .home2 .news-pic::after{background:rgba(6,41,59,.6)}
+  .home2 .news-in > div{padding:28px 22px 0}
+}
