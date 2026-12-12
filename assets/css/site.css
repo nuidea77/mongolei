@@ -1954,3 +1954,4 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 .mobile details .m-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 0 4px}
 .mobile details .m-chips a{display:inline-block;padding:7px 13px;font-size:14px;opacity:1;border-color:currentColor}
 .hdr-w .mobile details .m-chips a{border-color:var(--line)}
+.mega-pick{grid-template-columns:1fr;gap:14px}
