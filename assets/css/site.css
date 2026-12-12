@@ -2072,3 +2072,27 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 /* booking card sits below the tab bar while scrolling */
 .t2 .tside{top:calc(var(--hh) + 74px)}
 .t2.inner.hdr-hidden .tside{top:74px}
+
+/* ---------- Tour page itinerary: day rows as cards ---------- */
+.t2 .tpage .prose.days [data-l]::before{display:none}
+.t2 .prose details.day,.t2 .prose details.day:hover{margin:0 0 8px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:none;transition:border-color .2s,box-shadow .25s}
+.t2 .prose details.day:not([open]):hover{border-color:rgba(6,41,59,.3)}
+.t2 .prose details.day[open],.t2 .prose details.day[open]:hover{margin:0 0 8px;border-color:rgba(6,41,59,.3);box-shadow:0 18px 36px -28px rgba(6,41,59,.5)}
+.t2 .prose details.day::before,.t2 .prose details.day:first-child::before{left:14px;top:14px;width:36px;height:36px;border:0;border-radius:10px;background:#f1f4f6;color:var(--h2-ink);font-size:13.5px;font-weight:700;box-shadow:none;transition:background .2s,color .2s}
+.t2 .prose details.day[open]::before{background:var(--h2-ink);color:#fff;box-shadow:none}
+.t2 .prose details.day > summary,.t2 .prose details.day[open] > summary{padding:13px 60px 13px 64px;border-radius:14px;font-size:1rem}
+.t2 .day .dn{margin-bottom:1px;font-size:10.5px;letter-spacing:.14em;color:var(--ink-soft)}
+.t2 .day .dt,.t2 .day.solo .dn{color:var(--h2-ink);letter-spacing:-.01em}
+.t2 .prose details.day:not([open]) > summary:hover .dt,.t2 .prose details.day.solo:not([open]) > summary:hover .dn{color:var(--h2-ink)}
+.t2 .prose details.day > summary::before,.t2 .prose details.day[open] > summary::before{content:"";position:absolute;right:14px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:#f1f4f6;transition:background .2s}
+.t2 .prose details.day > summary:hover::before{background:#e6ebee}
+.t2 .prose details.day > summary::after{right:26px;border-color:var(--h2-ink)}
+.t2 .prose .day-b{padding:2px 22px 14px 64px}
+.t2 .day-all{color:var(--h2-ink);text-decoration-color:rgba(6,41,59,.3)}
+@media (max-width:700px){
+  .t2 .prose details.day::before,.t2 .prose details.day:first-child::before{left:10px;top:12px;width:32px;height:32px;font-size:12.5px}
+  .t2 .prose details.day > summary,.t2 .prose details.day[open] > summary{padding:12px 50px 12px 52px;font-size:.96rem}
+  .t2 .prose details.day > summary::before,.t2 .prose details.day[open] > summary::before{right:10px;width:28px;height:28px;margin-top:-14px}
+  .t2 .prose details.day > summary::after{right:20px}
+  .t2 .prose .day-b{padding:0 14px 10px 14px}
+}
