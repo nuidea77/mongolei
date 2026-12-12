@@ -600,6 +600,19 @@ ${FOOTER.replace('<footer class="ft">', '<footer class="ft ft2">').replace('</bo
   function step(d){ var c = row.querySelector('.h2-card'); row.scrollBy({left: d * (c.offsetWidth + 16) * 2, behavior:'smooth'}); }
   document.getElementById('h2Prev').addEventListener('click', function(){ step(-1); });
   document.getElementById('h2Next').addEventListener('click', function(){ step(1); });
+  // phone menu: language and currency as two dropdowns instead of button rows
+  var groups = [].slice.call(document.querySelectorAll('#mobile .m-lang')), box = document.createElement('div');
+  box.className = 'm-sel';
+  groups.forEach(function(g){
+    var btns = [].slice.call(g.querySelectorAll('button')), lab = document.createElement('label'), sel = document.createElement('select');
+    sel.setAttribute('aria-label', g.getAttribute('aria-label'));
+    btns.forEach(function(b, i){ var o = document.createElement('option'); o.value = i; o.textContent = b.textContent; sel.appendChild(o); });
+    function sync(){ btns.forEach(function(b, i){ if(b.getAttribute('aria-pressed') === 'true') sel.value = i; }); }
+    sel.addEventListener('change', function(){ btns[sel.value].click(); });
+    if(window.MutationObserver) btns.forEach(function(b){ new MutationObserver(sync).observe(b, {attributes:true, attributeFilter:['aria-pressed']}); });
+    sync(); lab.appendChild(sel); box.appendChild(lab);
+  });
+  if(groups[0]) groups[0].parentNode.insertBefore(box, groups[0]);
 })();
 </script>`)}</body>
 </html>
