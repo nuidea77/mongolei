@@ -527,7 +527,8 @@ ${biBlock(info('en'), info('de'))}
   const SEC = id => (home.match(new RegExp('<section[^>]*id="' + id + '"[\\s\\S]*?</section>')) || [''])[0];
   const MORE = (sec, href, label) => { const i = sec.lastIndexOf("</div>"); return i < 0 ? sec : sec.slice(0, i) + `  <p class="h2-all"><a class="h2-btn" href="${href}">${label} ${ARROW}</a></p>
   ` + sec.slice(i); };
-  const gobi = tours.find(t => t.slug === 'gobi-desert-highlights') || tours[0];
+  // photo beside "Tell us your dates": a sharp, full-size picture (the Gobi tour's own photo is too small for this size)
+  const gobi = { ...(tours.find(t => t.slug === 'eagle-festival-trip') || tours[0]), hero: '/assets/img/imageupload/mh1OnPCdsczT3M5MsaRD6dvIJyhAwszm0dPw4Ron.jpg' };
   write('home-2/index.html', `<!DOCTYPE html>
 <html lang="en" data-title-en="Mongolei Tour — Mongolian Tour Agency" data-title-de="Mongolei Tour — Mongolei-Reiseagentur">
 <head>
