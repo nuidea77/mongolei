@@ -1830,3 +1830,6 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
   .home2 .news-pic::after{background:rgba(6,41,59,.6)}
   .home2 .news-in > div{padding:28px 22px 0}
 }
+
+/* Home 2 newsletter: text and form in two equal halves */
+@media (min-width:861px){.home2 .news-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
