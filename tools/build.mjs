@@ -552,7 +552,7 @@ ${HEADER}<main>
       <div class="h2-hero-l">
         <div class="dots" id="heroDots" hidden></div>
       </div>
-      <a class="h2-scroll" href="#h2-search" aria-label="Scroll down"><i></i><span>Scroll</span></a>
+      <a class="h2-scroll" href="#h2-tours" aria-label="Scroll down"><i></i><span>Scroll</span></a>
       <div class="h2-hero-r">
         <h2 data-h="hero">The land of the <em>endless</em> sky.</h2>
         <p>Ride across open steppe, sleep in a nomad’s ger, stand in the roar of Naadam. Every journey is planned and guided by our local team in Ulaanbaatar.</p>
@@ -560,18 +560,6 @@ ${HEADER}<main>
       </div>
     </div>
   </div>
-</section>
-
-<section class="h2-search" id="h2-search">
-  <form class="wrap h2-search-in" id="h2Form" onsubmit="return false">
-    <label class="h2-f">${ic('<path d="M10 18s6-5.3 6-10A6 6 0 0 0 4 8c0 4.7 6 10 6 10z"/><circle cx="10" cy="8" r="2.2"/>')}<span>Tour</span>
-      <select name="tour"><option value="">Not sure yet — help me choose</option>${tours.map(t => '<option>' + esc(t.en.title) + '</option>').join('')}</select></label>
-    <label class="h2-f">${ic('<rect x="3" y="4.5" width="14" height="12.5" rx="2"/><path d="M3 8.500h14M7 2.500v4M13 2.500v4"/>')}<span>Start date</span>
-      <input name="start" type="date"></label>
-    <label class="h2-f">${ic('<circle cx="7.5" cy="7" r="2.8"/><path d="M2 16.500c.500-2.8 2.7-4.5 5.5-4.500s5 1.7 5.5 4.500M13.5 4.500a2.8 2.8 0 0 1 0 5.400M15.5 12.400c1.4.700 2.3 2 2.6 4"/>')}<span>Travellers</span>
-      <input name="pax" type="number" min="1" max="40" value="2"></label>
-    <a class="h2-go" id="h2Go" href="#booking"><span>Plan my trip</span>${ARROW}</a>
-  </form>
 </section>
 
 <section class="h2-sec" id="h2-tours">
@@ -617,10 +605,6 @@ ${FOOTER.replace('<footer class="ft">', '<footer class="ft ft2">')
   .replace(/( placeholder="Enter your email address" required>)/, m => m + "\n        <label class=\"sr-only\" for=\"n-country\">Country / Region</label>\n        <select id=\"n-country\" name=\"country\" autocomplete=\"country-name\" required>\n          <option value=\"\" selected disabled>Country / Region</option>\n          <option>Mongolia</option>\n          <option>United States</option>\n          <option>United Kingdom</option>\n          <option>Germany</option>\n          <option>France</option>\n          <option>South Korea</option>\n          <option>Japan</option>\n          <option>China</option>\n          <option>Australia</option>\n          <option>Canada</option>\n          <option>Russia</option>\n          <option>Other</option>\n        </select>").replace('</body>', '').replace(/<script src="\/assets\/js\/site\.js"><\/script>/, m => m + `
 <script>
 (function(){
-  var f = document.getElementById('h2Form'), go = document.getElementById('h2Go');
-  f.elements.start.min = new Date().toISOString().slice(0, 10);
-  function href(){ var q = new URLSearchParams(); ['tour','start','pax'].forEach(function(k){ if(f.elements[k].value) q.set(k, f.elements[k].value); }); go.href = '?' + q.toString() + '#booking'; }
-  f.addEventListener('input', href); f.addEventListener('change', href); href();
   var row = document.getElementById('h2Row');
   function step(d){ var c = row.querySelector('.h2-card'); row.scrollBy({left: d * (c.offsetWidth + 16) * 2, behavior:'smooth'}); }
   document.getElementById('h2Prev').addEventListener('click', function(){ step(-1); });
