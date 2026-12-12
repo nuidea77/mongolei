@@ -1833,3 +1833,27 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 
 /* Home 2 newsletter: text and form in two equal halves */
 @media (min-width:861px){.home2 .news-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* Home 2 newsletter: address, country and button on one row */
+@media (min-width:861px){
+  .home2 .news-form{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto}
+  .home2 .news-form .btn{grid-column:auto;padding-inline:20px}
+}
+@media (min-width:861px){
+  .home2 .news-form{grid-template-columns:minmax(0,1fr) 164px auto}
+  .home2 .news-form input{padding-inline:16px}
+  .home2 .news-form select{padding-left:16px;padding-right:32px;background-position:right 12px center}
+  .home2 .news-form .btn{padding-inline:18px;gap:8px}
+}
+/* between tablet and wide screens one row does not fit beside the text: form goes under it */
+@media (min-width:861px) and (max-width:1239px){
+  .home2 .news-in{grid-template-columns:1fr;padding:0 32px}
+  .home2 .news-in > div{padding-block:30px 0}
+  .home2 .news-in > .news-form{padding:18px 0 30px}
+}
+@media (min-width:861px){
+  .home2 .news-form{grid-template-columns:minmax(0,1fr) 182px auto;gap:6px}
+  .home2 .news-form input,.home2 .news-form select,.home2 .news-form .btn{font-size:14.5px}
+  .home2 .news-form .btn svg{display:none}
+  .home2 .news-in > .news-form{padding-right:28px}
+}
