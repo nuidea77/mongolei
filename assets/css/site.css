@@ -1888,3 +1888,6 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 @keyframes h2wheel{0%{transform:translateY(0);opacity:0}25%{opacity:1}70%{transform:translateY(14px);opacity:0}100%{transform:translateY(14px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.h2-scroll i::before{animation:none}}
 @media (max-width:1000px){.h2-scroll{display:none}}
+
+/* Home 2: e-mail and WhatsApp contact lines in lower case (top bar and footer) */
+.home2 .ht-contact a[href^="mailto:"],.home2 .ht-contact a[href*="wa.me"],.home2 .ft2 a[href^="mailto:"],.home2 .ft2 li a[href*="wa.me"]{text-transform:lowercase}
