@@ -1740,3 +1740,29 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
   .home2 .news-form .note{position:static;margin-top:4px}
   .home2 .news-form{margin-bottom:0}
 }
+
+/* Home 2 newsletter: lower and smaller - text on the left, form on the right */
+@media (min-width:861px){
+  .home2 .news-in{display:grid;grid-template-columns:1fr minmax(0,460px);gap:40px;align-items:center;padding:30px 40px;text-align:left;border-radius:22px}
+  .home2 .news-in > div{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center}
+  .home2 .news-in > div::before{grid-row:1 / span 2;width:48px;height:48px;margin:0;border-radius:14px;background-size:24px}
+  .home2 .news-in > div > .eyebrow{display:none}
+  .home2 .news h2{margin:0;max-width:none;font-size:clamp(1.3rem,1.9vw,1.6rem);line-height:1.15}
+  .home2 .news-in > div > p{grid-column:2;margin:4px 0 0;max-width:none;font-size:14.5px}
+  .home2 .news-form{margin:0;max-width:none;padding:5px}
+  .home2 .news-form input{height:44px;font-size:15px}
+  .home2 .news-form .btn{height:44px;padding:0 20px;font-size:15px}
+  .home2 .news-form .note{display:none}
+  .home2 .news-in::before,.home2 .news-in::after{width:300px}
+  .home2 .news-in::before{left:-150px;top:-150px}
+  .home2 .news-in::after{right:-150px;bottom:-150px}
+}
+@media (max-width:860px){
+  .home2 .news-in{padding:26px 20px}
+  .home2 .news-in > div::before{width:46px;height:46px;margin-bottom:14px;border-radius:14px;background-size:24px}
+  .home2 .news h2{font-size:1.45rem}
+  .home2 .news-in > div > p{margin-top:8px;font-size:14.5px}
+  .home2 .news-form{margin-top:18px}
+  .home2 .news-form input,.home2 .news-form .btn{height:48px}
+}
+.home2 .news{padding-block:clamp(24px,3vw,40px)}
