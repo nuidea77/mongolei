@@ -1670,13 +1670,13 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 .tfil-g{padding:16px 0 12px;border-top:1px solid var(--line);margin-top:14px}
 .tfil-g h3{margin:0 0 8px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
 .tfil-g ul{list-style:none;margin:0;padding:0}
-.tf{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;margin-inline:-8px;width:calc(100% + 16px);border:0;border-radius:9px;background:none;font-size:14.5px;color:var(--ink);text-align:left;cursor:pointer;transition:background .2s}
-.tf::before{content:"";flex:none;width:17px;height:17px;border:1.5px solid rgba(16,26,44,.3);border-radius:5px;background:#fff center/11px no-repeat;transition:background-color .2s,border-color .2s}
+.tfil .tf{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;margin-inline:-8px;width:calc(100% + 16px);border:0;border-radius:9px;background:none;font-size:14.5px;color:var(--ink);text-align:left;cursor:pointer;transition:background .2s}
+.tfil .tf::before{content:"";flex:none;width:17px;height:17px;border:1.5px solid rgba(16,26,44,.3);border-radius:5px;background:#fff center/11px no-repeat;transition:background-color .2s,border-color .2s}
 .tfil .tf span{flex:1;min-width:0;font-size:14.5px;line-height:1.35;color:var(--ink);letter-spacing:0;text-transform:none}
-.tf i{font-style:normal;font-size:12px;font-weight:600;color:var(--ink-soft);font-variant-numeric:tabular-nums}
-.tf:hover{background:var(--sand)}
-.tf[aria-pressed="true"]{font-weight:600}
-.tf[aria-pressed="true"]::before{border-color:var(--ink);background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 6.2 2.4 2.4 4.6-5'/%3E%3C/svg%3E")}
+.tfil .tf i{font-style:normal;font-size:12px;font-weight:600;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.tfil .tf:hover{background:var(--sand)}
+.tfil .tf[aria-pressed="true"]{font-weight:600}
+.tfil .tf[aria-pressed="true"]::before{border-color:var(--ink);background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 6.2 2.4 2.4 4.6-5'/%3E%3C/svg%3E")}
 @media (max-width:1000px){
   .tlay{grid-template-columns:1fr;gap:18px}
   .tfil{position:static;max-height:none;padding:0;overflow:visible}
@@ -2035,3 +2035,31 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 .t2.inner .tour-acts{margin-bottom:16px}
 .t2.inner .tour .tour-body > .tour-foot.tour-foot{margin-top:auto}
 .t2.inner .tour .tour-acts + span + .tour-foot,.t2.inner .tour .tour-acts + .tour-foot{margin-top:auto}
+
+/* ---------- Tour page booking card ---------- */
+.t2 .tpage .tcard{border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -44px rgba(6,41,59,.55)}
+.t2 .tcard-top{padding:22px 24px 24px;background:var(--h2-ink)}
+.t2 .tcard-top > span{font-size:11px;letter-spacing:.14em;opacity:.65}
+.t2 .tpage .tcard-price{margin-top:10px;font-size:1.9rem;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.t2 .tcard-body{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:22px 24px 24px}
+.t2 .tcard-body > .tf{margin:0;min-width:0}
+.t2 .tcard-body > .tf > span{margin-bottom:7px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.t2 .tcard-body .tf input[type=date],.t2 .tcard-body .tstep{height:50px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14.5px;font-weight:600;color:var(--h2-ink);transition:border-color .2s,box-shadow .2s}
+.t2 .tcard-body .tf input[type=date]{padding:0 12px}
+.t2 .tcard-body .tf input[type=date]:hover,.t2 .tcard-body .tstep:hover{border-color:rgba(6,41,59,.35)}
+.t2 .tcard-body .tf input[type=date]:focus{outline:0;border-color:var(--h2-ink);box-shadow:0 0 0 3px rgba(6,41,59,.12)}
+.t2 .tstep{padding:0 6px}
+.t2 .tstep button{width:36px;height:36px;border:0;border-radius:9px;background:#f1f4f6;color:var(--h2-ink);font-size:18px}
+.t2 .tstep button:hover{background:var(--h2-ink);color:#fff}
+.t2 .tstep output{font-size:16px;font-weight:700;color:var(--h2-ink)}
+.t2 .tcard-body > .trow{grid-column:1 / -1;padding:0 0 14px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.t2 .tcard-body > .trow span{font-size:13.5px}
+.t2 .tcard-body > .trow b{font-size:15px;font-weight:600;color:var(--h2-ink)}
+.t2 .tpage .tcard-body > .btn{grid-column:1 / -1;padding:17px;border-radius:12px;background:var(--sun);border-color:var(--sun);color:var(--h2-ink);font-size:15.5px;font-weight:700;box-shadow:none}
+.t2 .tpage .tcard-body > .btn:hover{background:#ffbb33;border-color:#ffbb33;transform:translateY(-1px)}
+.t2 .tfoot{gap:8px 20px;flex-wrap:wrap;padding:14px 16px;background:#fafafa}
+.t2 .tfoot li{font-size:12.5px}
+.t2 .tcustom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 22px;border:1px solid var(--line);border-radius:18px;box-shadow:none;text-align:left}
+.t2 .tcustom p{margin:0;font-size:14px}
+.t2 .tcustom a{margin:0;color:var(--h2-ink)}
+@media (max-width:1180px) and (min-width:1001px){.t2 .tcard-body{grid-template-columns:1fr}}
