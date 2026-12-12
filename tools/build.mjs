@@ -119,7 +119,11 @@ ${biBlock(has ? a.html : post(body(en)), has ? b.html : post(body(de)))}
 </section>`;
 }
 
-function page({ file, title, desc, hero, main, cls = '' }) {
+const FOOTER2 = FOOTER.replace('<footer class="ft">', '<footer class="ft ft2">')
+  .replace('<div class="news-in">', m => m + "\n      <figure class=\"news-pic\"><img loading=\"lazy\" src=\"/assets/img/header/H4SRna6UglnuzWLivsELKOoxqFcuaWSNpfNHFKzX.jpg\" alt=\"\"></figure>")
+  .replace(/( placeholder="Enter your email address" required>)/, m => m + "\n        <label class=\"sr-only\" for=\"n-country\">Country / Region</label>\n        <select id=\"n-country\" name=\"country\" autocomplete=\"country-name\" required>\n          <option value=\"\" selected disabled>Country / Region</option>\n          <option>Mongolia</option>\n          <option>United States</option>\n          <option>United Kingdom</option>\n          <option>Germany</option>\n          <option>France</option>\n          <option>South Korea</option>\n          <option>Japan</option>\n          <option>China</option>\n          <option>Australia</option>\n          <option>Canada</option>\n          <option>Russia</option>\n          <option>Other</option>\n        </select>");
+function page({ file, title, desc, hero, main, cls = '', v2 = false }) {
+  if (v2) cls = (cls ? cls + ' ' : '') + 'home2 hdr-w t2';
   const t = l => esc(`${title[l] ?? title.en} — Mongolei Tour`);
   write(file, `<!DOCTYPE html>
 <html lang="en" data-title-en="${t('en')}" data-title-de="${t('de')}">
@@ -137,7 +141,7 @@ ${/no-hero/.test(cls || '') ? HEADER.replace('class="header"', 'class="header so
 ${main}
 </main>
 
-${FOOTER}</body>
+${v2 ? FOOTER2 : FOOTER}</body>
 </html>
 `);
 }
@@ -223,6 +227,7 @@ for (const t of tours) {
     desc: firstText(t.en.html),
     hero: t.hero,
     cls: 'has-bookbar no-hero',
+    v2: true,
     main: (() => {
       const en = days(body(t.en.html)), de = days(body(t.de.html));
       const pics = [...new Set([t.hero, ...[...t.en.html.matchAll(/<img[^>]*? src="([^"]+)"/g)].map(m => m[1])])];
@@ -334,6 +339,7 @@ ${block(incl(en.post), incl(de.post))}
 // all tours, with the category filter
 page({
   file: 'tours/index.html',
+  v2: true,
   title: { en: 'Tours', de: 'Touren' },
   desc: 'All tours across Mongolia: festivals, the Gobi, the northern taiga, the Altai and the eastern steppe.',
   hero: '/assets/img/header/H4SRna6UglnuzWLivsELKOoxqFcuaWSNpfNHFKzX.jpg',
@@ -612,9 +618,7 @@ ${MORE(SEC('stay'), '/stay/', 'All accommodation')}
 ${SEC('gallery')}
 </main>
 
-${FOOTER.replace('<footer class="ft">', '<footer class="ft ft2">')
-  .replace('<div class="news-in">', m => m + "\n      <figure class=\"news-pic\"><img loading=\"lazy\" src=\"/assets/img/header/H4SRna6UglnuzWLivsELKOoxqFcuaWSNpfNHFKzX.jpg\" alt=\"\"></figure>")
-  .replace(/( placeholder="Enter your email address" required>)/, m => m + "\n        <label class=\"sr-only\" for=\"n-country\">Country / Region</label>\n        <select id=\"n-country\" name=\"country\" autocomplete=\"country-name\" required>\n          <option value=\"\" selected disabled>Country / Region</option>\n          <option>Mongolia</option>\n          <option>United States</option>\n          <option>United Kingdom</option>\n          <option>Germany</option>\n          <option>France</option>\n          <option>South Korea</option>\n          <option>Japan</option>\n          <option>China</option>\n          <option>Australia</option>\n          <option>Canada</option>\n          <option>Russia</option>\n          <option>Other</option>\n        </select>").replace('</body>', '').replace(/<script src="\/assets\/js\/site\.js"><\/script>/, m => m + `
+${FOOTER2.replace('</body>', '').replace(/<script src="\/assets\/js\/site\.js"><\/script>/, m => m + `
 <script>
 (function(){
   var row = document.getElementById('h2Row');

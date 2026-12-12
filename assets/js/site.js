@@ -62,7 +62,7 @@
   var chips = document.querySelectorAll('.chip'), tours = document.querySelectorAll('.tour');
   var tourQuery = '';
   var tsStatus = document.getElementById('tsStatus'), tsEmpty = document.getElementById('tsEmpty'), region = 'all';
-  var F = {act:[], dur:[], dest:[]}, fNs = document.querySelectorAll('.tdd [data-n]'), fBtns = document.querySelectorAll('.tf'), fClear = document.getElementById('tFilClear'), fBox = document.getElementById('tFil'), fN = document.getElementById('tFilN');
+  var F = {act:[], dur:[], dest:[]}, fNs = document.querySelectorAll('.tdd [data-n]'), fBtns = document.querySelectorAll('.tf[data-f]'), fClear = document.getElementById('tFilClear'), fBox = document.getElementById('tFil'), fN = document.getElementById('tFilN');
   function has(list, v){ return (' ' + (list || '') + ' ').indexOf(' ' + v + ' ') > -1; }
   var COUNT = {
     en:function(n){ return n === 1 ? '1 tour found' : n + ' tours found'; },
