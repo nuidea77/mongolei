@@ -2069,11 +2069,6 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 .t2 .ttabs{background:#fafafa;border-bottom:1px solid var(--line)}
 .t2 .ttabs a.on{color:var(--h2-ink)}
 .t2 .ttabs a.on::after{background:var(--h2-ink)}
-.t2 .ttabs{top:calc(var(--hh) + 16px);border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 14px 28px -24px rgba(6,41,59,.5)}
-.t2.hdr-hidden .ttabs{top:20px}
-.t2 .ttabs::before{content:"";position:absolute;left:-1px;right:-1px;bottom:100%;height:22px;background:#fafafa}
-.t2 .ttabs ul{gap:4px;padding:6px}
-.t2 .ttabs a{padding:9px 16px;border-radius:9px;font-size:14px;font-weight:500;transition:background .2s,color .2s}
-.t2 .ttabs a:hover{background:#f1f4f6}
-.t2 .ttabs a.on,.t2 .ttabs a.on:hover{background:var(--h2-ink);color:#fff;font-weight:600}
-.t2 .ttabs a.on::after{display:none}
+/* booking card sits below the tab bar while scrolling */
+.t2 .tside{top:calc(var(--hh) + 74px)}
+.t2.inner.hdr-hidden .tside{top:74px}
