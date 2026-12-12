@@ -1681,9 +1681,35 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
   .tlay{grid-template-columns:1fr;gap:18px}
   .tfil{position:static;max-height:none;padding:0;overflow:visible}
   .tfil summary{pointer-events:auto;cursor:pointer;padding:14px 18px;font-size:16px}
-  .tfil summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);transform:rotate(45deg);margin-top:-5px;transition:transform .3s var(--ease)}
-  .tfil details[open] summary::after{transform:rotate(-135deg);margin-top:5px}
+  .tfil > details > summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);transform:rotate(45deg);margin-top:-5px;transition:transform .3s var(--ease)}
+  .tfil > details[open] > summary::after{transform:rotate(-135deg);margin-top:5px}
   .tfil-in{padding:0 18px 8px}
   .tfil-g:first-of-type{margin-top:6px}
 }
 @media (max-width:680px){.tlay .tour-list{grid-template-columns:1fr}}
+
+/* tours page: everything in the sidebar - sort, category and multi-select dropdowns */
+.tlist{padding-top:clamp(28px,4vw,48px)}
+.tfil{top:calc(var(--hh) + 20px);max-height:calc(100vh - var(--hh) - 40px)}
+.inner.hdr-hidden .tfil{top:20px;max-height:calc(100vh - 40px)}
+.tfil .tsort{display:block;margin-top:14px}
+.tfil .tsort > span{display:block;margin-bottom:6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.tfil .tsort select{width:100%;border-radius:12px;padding-block:10px}
+.tdd{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.tdd[open]{border-color:rgba(16,26,44,.3)}
+.tfil .tdd > summary{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:14.5px;font-weight:600;cursor:pointer;pointer-events:auto}
+.tfil .tdd > summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);transform:rotate(45deg);margin-top:-4px;transition:transform .3s var(--ease)}
+.tfil .tdd[open] > summary::after{transform:rotate(-135deg);margin-top:4px}
+.tfil .tdd > summary i{background:var(--ink)}
+.tdd ul,.tfil .tdd .chips{display:block;list-style:none;margin:0;padding:2px 14px 8px;max-height:264px;overflow:auto;scrollbar-width:thin;border-top:1px solid var(--line);flex-wrap:wrap;-webkit-mask-image:none}
+.tfil .chip{display:flex;align-items:center;gap:10px;width:calc(100% + 16px);margin-inline:-8px;padding:7px 8px;border:0;border-radius:9px;background:none;color:var(--ink);font-size:14.5px;font-weight:400;text-align:left;white-space:normal}
+.tfil .chip::before{content:"";flex:none;width:17px;height:17px;border:1.5px solid rgba(16,26,44,.3);border-radius:50%;background:#fff;box-sizing:border-box;transition:border .2s}
+.tfil .chip i{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;color:var(--ink-soft);background:none;padding:0;min-width:0}
+.tfil .chip:hover{background:var(--sand)}
+.tfil .chip[aria-pressed="true"]{background:none;color:var(--ink);font-weight:600}
+.tfil .chip[aria-pressed="true"]::before{border:5px solid var(--ink)}
+@media (max-width:1000px){
+  .tfil .tdd > summary{padding:11px 14px;font-size:15px}
+  .tfil-in{padding-bottom:16px}
+}
+.tfil .tdd .chips{max-height:none}

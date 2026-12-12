@@ -342,39 +342,38 @@ page({
   })}
 
 <section id="tours" class="tlist">
-  <div class="tbar">
-    <div class="wrap tbar-in">
-      <div class="chips" role="group" aria-label="Filter tours by region">
-        ${CHIPS.map(([k, l], i) => `<button class="chip" aria-pressed="${!i}" data-filter="${k}">${esc(l)} <i>${k === 'all' ? tours.length : tours.filter(t => t.cats.includes(k)).length}</i></button>`).join('\n        ')}
-      </div>
-      <label class="tsort"><span>Sort by</span>
-        <select id="tSort">
-          <option value="rec">Recommended</option>
-          <option value="price">Price: low to high</option>
-          <option value="short">Shortest first</option>
-          <option value="long">Longest first</option>
-        </select>
-      </label>
-    </div>
-  </div>
   <div class="wrap tlay">
     <aside class="tfil" aria-label="Filter tours">
       <details id="tFil" open>
         <summary><b>Filters</b><i id="tFilN" hidden></i></summary>
         <div class="tfil-in">
           <button class="tfil-clear" type="button" id="tFilClear" hidden>Clear filters</button>
-          <div class="tfil-g">
-            <h3>Duration</h3>
+          <label class="tsort"><span>Sort by</span>
+            <select id="tSort">
+              <option value="rec">Recommended</option>
+              <option value="price">Price: low to high</option>
+              <option value="short">Shortest first</option>
+              <option value="long">Longest first</option>
+            </select>
+          </label>
+          <details class="tdd" open>
+            <summary><span>Category</span></summary>
+            <div class="chips" role="group" aria-label="Filter tours by region">
+              ${CHIPS.map(([k, l], i) => `<button class="chip" aria-pressed="${!i}" data-filter="${k}">${esc(l)} <i>${k === 'all' ? tours.length : tours.filter(t => t.cats.includes(k)).length}</i></button>`).join('\n              ')}
+            </div>
+          </details>
+          <details class="tdd">
+            <summary><span>Duration</span><i data-n="dur" hidden></i></summary>
             <ul>${[['1-10', 'Up to 10 days'], ['11-15', '11–15 days'], ['16-99', '16 days or more']].map(([v, l]) => `<li><button type="button" class="tf" data-f="dur" data-v="${v}" aria-pressed="false"><span>${l}</span><i>${tours.filter(t => t.days >= +v.split('-')[0] && t.days <= +v.split('-')[1]).length}</i></button></li>`).join('')}</ul>
-          </div>
-          <div class="tfil-g">
-            <h3>Activity</h3>
+          </details>
+          <details class="tdd">
+            <summary><span>Activity</span><i data-n="act" hidden></i></summary>
             <ul>${Object.keys(ACT).filter(a => tours.some(t => t.acts.includes(a))).sort((x, y) => ACT[x][0].localeCompare(ACT[y][0])).map(a => `<li><button type="button" class="tf" data-f="act" data-v="${a}" aria-pressed="false"><span>${esc(ACT[a][0])}</span><i>${tours.filter(t => t.acts.includes(a)).length}</i></button></li>`).join('')}</ul>
-          </div>
-          <div class="tfil-g">
-            <h3>Destination</h3>
+          </details>
+          <details class="tdd">
+            <summary><span>Destination</span><i data-n="dest" hidden></i></summary>
             <ul>${[...new Set(tours.flatMap(t => t.dest))].filter(p => tours.filter(t => t.dest.includes(p)).length > 1).sort((x, y) => x.localeCompare(y)).map(p => `<li><button type="button" class="tf" data-f="dest" data-v="${key(p)}" aria-pressed="false"><span>${esc(p)}</span><i>${tours.filter(t => t.dest.includes(p)).length}</i></button></li>`).join('')}</ul>
-          </div>
+          </details>
         </div>
       </details>
     </aside>

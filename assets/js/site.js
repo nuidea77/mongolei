@@ -62,7 +62,7 @@
   var chips = document.querySelectorAll('.chip'), tours = document.querySelectorAll('.tour');
   var tourQuery = '';
   var tsStatus = document.getElementById('tsStatus'), tsEmpty = document.getElementById('tsEmpty'), region = 'all';
-  var F = {act:'', dur:'', dest:''}, fBtns = document.querySelectorAll('.tf'), fClear = document.getElementById('tFilClear'), fBox = document.getElementById('tFil'), fN = document.getElementById('tFilN');
+  var F = {act:[], dur:[], dest:[]}, fNs = document.querySelectorAll('.tdd [data-n]'), fBtns = document.querySelectorAll('.tf'), fClear = document.getElementById('tFilClear'), fBox = document.getElementById('tFil'), fN = document.getElementById('tFilN');
   function has(list, v){ return (' ' + (list || '') + ' ').indexOf(' ' + v + ' ') > -1; }
   var COUNT = {
     en:function(n){ return n === 1 ? '1 tour found' : n + ' tours found'; },
@@ -72,15 +72,16 @@
   function fold(v){ return v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function applyTours(){
     var q = fold(tourQuery.trim()).split(/\s+/).filter(Boolean), shown = 0;
-    var act = F.act, dest = F.dest, dur = F.dur ? F.dur.split('-').map(Number) : null, nF = (act ? 1 : 0) + (dest ? 1 : 0) + (dur ? 1 : 0);
-    fBtns.forEach(function(b){ b.setAttribute('aria-pressed', F[b.dataset.f] === b.dataset.v); });
+    var act = F.act.length, dest = F.dest.length, dur = F.dur.length, nF = act + dest + dur;
+    fBtns.forEach(function(b){ b.setAttribute('aria-pressed', F[b.dataset.f].indexOf(b.dataset.v) > -1); });
+    fNs.forEach(function(n){ var c = F[n.dataset.n].length; n.hidden = !c; n.textContent = c; });
     if(fN){ fN.hidden = !nF; fN.textContent = nF; }
     tours.forEach(function(t){
       var text = fold(t.textContent);
       var ok = (region === 'all' || (' ' + t.dataset.cat + ' ').indexOf(' ' + region + ' ') > -1)
         && q.every(function(w){ return text.indexOf(w) > -1; })
-        && (!act || has(t.dataset.acts, act)) && (!dest || has(t.dataset.dest, dest))
-        && (!dur || (+t.dataset.days >= dur[0] && +t.dataset.days <= dur[1]));
+        && (!act || F.act.some(function(v){ return has(t.dataset.acts, v); })) && (!dest || F.dest.some(function(v){ return has(t.dataset.dest, v); }))
+        && (!dur || F.dur.some(function(v){ var r = v.split('-'); return +t.dataset.days >= +r[0] && +t.dataset.days <= +r[1]; }));
       t.hidden = !ok; t.classList.add('in'); if(ok) shown++;
     });
     var active = q.length || act || dest || dur;
@@ -95,8 +96,8 @@
       region = c.dataset.filter; applyTours();
     });
   });
-  function clearFilters(){ F.act = F.dur = F.dest = ''; }
-  fBtns.forEach(function(b){ b.addEventListener('click', function(){ F[b.dataset.f] = F[b.dataset.f] === b.dataset.v ? '' : b.dataset.v; applyTours(); }); });
+  function clearFilters(){ F.act = []; F.dur = []; F.dest = []; }
+  fBtns.forEach(function(b){ b.addEventListener('click', function(){ var l = F[b.dataset.f], k = l.indexOf(b.dataset.v); if(k > -1) l.splice(k, 1); else l.push(b.dataset.v); applyTours(); }); });
   if(fBox && window.matchMedia('(max-width:1000px)').matches) fBox.open = false;
   if(fClear) fClear.addEventListener('click', function(){ clearFilters(); applyTours(); });
   var hasGrid = !!document.getElementById('tourGrid');
@@ -572,6 +573,7 @@
     "Recommended":["Empfohlen","추천순"],
     "Activity":["Aktivität","액티비티"],
     "Filters":["Filter","필터"],
+    "Category":["Kategorie","카테고리"],
     "Destination":["Reiseziel","여행지"],
     "All activities":["Alle Aktivitäten","모든 액티비티"],
     "Any duration":["Beliebige Dauer","모든 기간"],
