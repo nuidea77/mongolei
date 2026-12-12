@@ -2029,3 +2029,9 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 .t2 main .btn-blue{background:var(--h2-ink)}
 .t2 main .btn-blue:hover{background:#000}
 .t2 main > .more{background:#fafafa}
+.t2.inner .tour{display:flex;flex-direction:column;height:100%}
+.t2.inner .tour-body{display:flex;flex-direction:column;flex:1 1 auto}
+.t2.inner .tour-foot{margin-top:auto}
+.t2.inner .tour-acts{margin-bottom:16px}
+.t2.inner .tour .tour-body > .tour-foot.tour-foot{margin-top:auto}
+.t2.inner .tour .tour-acts + span + .tour-foot,.t2.inner .tour .tour-acts + .tour-foot{margin-top:auto}
