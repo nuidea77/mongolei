@@ -503,6 +503,7 @@
     "Waterfalls":["Wasserfälle","폭포"],
     "Sacred sites":["Heilige Stätten","성지"],
     "Ice Festival":["Eisfestival","얼음 축제"],
+    "Reindeer herders":["Rentierzüchter","순록 유목민"],
 
     "Booking":["Buchung","예약"],
     "Whether you need help planning an itinerary or just have a question, our team is here for every step of your journey to Mongolia.":
