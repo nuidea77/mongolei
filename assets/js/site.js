@@ -62,7 +62,7 @@
   var chips = document.querySelectorAll('.chip'), tours = document.querySelectorAll('.tour');
   var tourQuery = '';
   var tsStatus = document.getElementById('tsStatus'), tsEmpty = document.getElementById('tsEmpty'), region = 'all';
-  var fAct = document.getElementById('tAct'), fDur = document.getElementById('tDur'), fDest = document.getElementById('tDest'), fClear = document.getElementById('tFilClear');
+  var F = {act:'', dur:'', dest:''}, fBtns = document.querySelectorAll('.tf'), fClear = document.getElementById('tFilClear'), fBox = document.getElementById('tFil'), fN = document.getElementById('tFilN');
   function has(list, v){ return (' ' + (list || '') + ' ').indexOf(' ' + v + ' ') > -1; }
   var COUNT = {
     en:function(n){ return n === 1 ? '1 tour found' : n + ' tours found'; },
@@ -72,7 +72,9 @@
   function fold(v){ return v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function applyTours(){
     var q = fold(tourQuery.trim()).split(/\s+/).filter(Boolean), shown = 0;
-    var act = fAct ? fAct.value : '', dest = fDest ? fDest.value : '', dur = fDur && fDur.value ? fDur.value.split('-').map(Number) : null;
+    var act = F.act, dest = F.dest, dur = F.dur ? F.dur.split('-').map(Number) : null, nF = (act ? 1 : 0) + (dest ? 1 : 0) + (dur ? 1 : 0);
+    fBtns.forEach(function(b){ b.setAttribute('aria-pressed', F[b.dataset.f] === b.dataset.v); });
+    if(fN){ fN.hidden = !nF; fN.textContent = nF; }
     tours.forEach(function(t){
       var text = fold(t.textContent);
       var ok = (region === 'all' || (' ' + t.dataset.cat + ' ').indexOf(' ' + region + ' ') > -1)
@@ -93,8 +95,9 @@
       region = c.dataset.filter; applyTours();
     });
   });
-  function clearFilters(){ [fAct, fDur, fDest].forEach(function(s){ if(s) s.value = ''; }); }
-  [fAct, fDur, fDest].forEach(function(s){ if(s) s.addEventListener('change', applyTours); });
+  function clearFilters(){ F.act = F.dur = F.dest = ''; }
+  fBtns.forEach(function(b){ b.addEventListener('click', function(){ F[b.dataset.f] = F[b.dataset.f] === b.dataset.v ? '' : b.dataset.v; applyTours(); }); });
+  if(fBox && window.matchMedia('(max-width:1000px)').matches) fBox.open = false;
   if(fClear) fClear.addEventListener('click', function(){ clearFilters(); applyTours(); });
   var hasGrid = !!document.getElementById('tourGrid');
   function goTours(){
@@ -568,6 +571,7 @@
     "Sort by":["Sortieren nach","정렬"],
     "Recommended":["Empfohlen","추천순"],
     "Activity":["Aktivität","액티비티"],
+    "Filters":["Filter","필터"],
     "Destination":["Reiseziel","여행지"],
     "All activities":["Alle Aktivitäten","모든 액티비티"],
     "Any duration":["Beliebige Dauer","모든 기간"],

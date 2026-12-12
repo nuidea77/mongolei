@@ -347,29 +347,6 @@ page({
       <div class="chips" role="group" aria-label="Filter tours by region">
         ${CHIPS.map(([k, l], i) => `<button class="chip" aria-pressed="${!i}" data-filter="${k}">${esc(l)} <i>${k === 'all' ? tours.length : tours.filter(t => t.cats.includes(k)).length}</i></button>`).join('\n        ')}
       </div>
-    </div>
-    <div class="wrap tfil">
-      <label><span>Activity</span>
-        <select id="tAct">
-          <option value="">All activities</option>
-          ${Object.keys(ACT).filter(a => tours.some(t => t.acts.includes(a))).sort((x, y) => ACT[x][0].localeCompare(ACT[y][0])).map(a => `<option value="${a}">${esc(ACT[a][0])}</option>`).join('')}
-        </select>
-      </label>
-      <label><span>Duration</span>
-        <select id="tDur">
-          <option value="">Any duration</option>
-          <option value="1-10">Up to 10 days</option>
-          <option value="11-15">11–15 days</option>
-          <option value="16-99">16 days or more</option>
-        </select>
-      </label>
-      <label><span>Destination</span>
-        <select id="tDest">
-          <option value="">All destinations</option>
-          ${[...new Set(tours.flatMap(t => t.dest))].filter(p => tours.filter(t => t.dest.includes(p)).length > 1).sort((x, y) => x.localeCompare(y)).map(p => `<option value="${key(p)}">${esc(p)}</option>`).join('')}
-        </select>
-      </label>
-      <button class="tfil-clear" type="button" id="tFilClear" hidden>Clear filters</button>
       <label class="tsort"><span>Sort by</span>
         <select id="tSort">
           <option value="rec">Recommended</option>
@@ -380,7 +357,28 @@ page({
       </label>
     </div>
   </div>
-  <div class="wrap">
+  <div class="wrap tlay">
+    <aside class="tfil" aria-label="Filter tours">
+      <details id="tFil" open>
+        <summary><b>Filters</b><i id="tFilN" hidden></i></summary>
+        <div class="tfil-in">
+          <button class="tfil-clear" type="button" id="tFilClear" hidden>Clear filters</button>
+          <div class="tfil-g">
+            <h3>Duration</h3>
+            <ul>${[['1-10', 'Up to 10 days'], ['11-15', '11–15 days'], ['16-99', '16 days or more']].map(([v, l]) => `<li><button type="button" class="tf" data-f="dur" data-v="${v}" aria-pressed="false"><span>${l}</span><i>${tours.filter(t => t.days >= +v.split('-')[0] && t.days <= +v.split('-')[1]).length}</i></button></li>`).join('')}</ul>
+          </div>
+          <div class="tfil-g">
+            <h3>Activity</h3>
+            <ul>${Object.keys(ACT).filter(a => tours.some(t => t.acts.includes(a))).sort((x, y) => ACT[x][0].localeCompare(ACT[y][0])).map(a => `<li><button type="button" class="tf" data-f="act" data-v="${a}" aria-pressed="false"><span>${esc(ACT[a][0])}</span><i>${tours.filter(t => t.acts.includes(a)).length}</i></button></li>`).join('')}</ul>
+          </div>
+          <div class="tfil-g">
+            <h3>Destination</h3>
+            <ul>${[...new Set(tours.flatMap(t => t.dest))].filter(p => tours.filter(t => t.dest.includes(p)).length > 1).sort((x, y) => x.localeCompare(y)).map(p => `<li><button type="button" class="tf" data-f="dest" data-v="${key(p)}" aria-pressed="false"><span>${esc(p)}</span><i>${tours.filter(t => t.dest.includes(p)).length}</i></button></li>`).join('')}</ul>
+          </div>
+        </div>
+      </details>
+    </aside>
+    <div class="tlay-main">
     <p class="ts-status" id="tsStatus" aria-live="polite" hidden></p>
     <div class="tour-list" id="tourGrid">${tours.map(card).join('')}
     </div>
@@ -391,6 +389,7 @@ page({
         <button class="btn btn-ghost-dark" type="button" id="tsClear">Clear search</button>
         <a class="btn btn-blue" href="/#booking">Plan a custom trip</a>
       </div>
+    </div>
     </div>
   </div>
 </section>`

@@ -242,29 +242,6 @@
         <button class="chip" aria-pressed="false" data-filter="west">Western Mongolia <i>2</i></button>
         <button class="chip" aria-pressed="false" data-filter="city">City VIP Tour <i>0</i></button>
       </div>
-    </div>
-    <div class="wrap tfil">
-      <label><span>Activity</span>
-        <select id="tAct">
-          <option value="">All activities</option>
-          <option value="birds">Birdwatching</option><option value="boat">Boat trips</option><option value="camel">Camel riding</option><option value="city">City tour</option><option value="sled">Dog sledding</option><option value="eagle">Eagle Festival</option><option value="folklore">Folklore performance</option><option value="hiking">Hiking</option><option value="horse">Horse riding</option><option value="hotsprings">Hot springs</option><option value="ice">Ice Festival</option><option value="skate">Ice skating</option><option value="monastery">Monastery visits</option><option value="museum">Museum visits</option><option value="naadam">Naadam festival</option><option value="photo">Photography</option><option value="swim">Swimming</option><option value="nomads">Visiting nomadic families</option><option value="reindeer">Visiting reindeer herders</option><option value="wildlife">Wildlife watching</option>
-        </select>
-      </label>
-      <label><span>Duration</span>
-        <select id="tDur">
-          <option value="">Any duration</option>
-          <option value="1-10">Up to 10 days</option>
-          <option value="11-15">11–15 days</option>
-          <option value="16-99">16 days or more</option>
-        </select>
-      </label>
-      <label><span>Destination</span>
-        <select id="tDest">
-          <option value="">All destinations</option>
-          <option value="altai-tavan-bogd-national-park">Altai Tavan Bogd National Park</option><option value="amarbayasgalant-monastery">Amarbayasgalant Monastery</option><option value="baga-gazariin-chuluu">Baga Gazariin Chuluu</option><option value="batshireet">Batshireet</option><option value="bayanzag">Bayanzag</option><option value="buir-lake">Buir Lake</option><option value="choibalsan">Choibalsan</option><option value="dadal">Dadal</option><option value="eagle-gorge">Eagle Gorge</option><option value="elsen-tasarkhai">Elsen Tasarkhai</option><option value="khalkhin-gol">Khalkhin Gol</option><option value="kharkhorin">Kharkhorin</option><option value="khongoriin-els">Khongoriin Els</option><option value="khorgo-volcano">Khorgo Volcano</option><option value="khovsgol-lake">Khovsgol Lake</option><option value="khustai-national-park">Khustai National Park</option><option value="murun">Murun</option><option value="ongi-monastery">Ongi Monastery</option><option value="orkhon-valley">Orkhon Valley</option><option value="orkhon-waterfall">Orkhon Waterfall</option><option value="potanin-glacier">Potanin Glacier</option><option value="sagsai">Sagsai</option><option value="shine-ider">Shine-Ider</option><option value="terelj-national-park">Terelj National Park</option><option value="tsagaan-suvarga">Tsagaan Suvarga</option><option value="tsenkher-hot-springs">Tsenkher Hot Springs</option><option value="tuvkhun-monastery">Tuvkhun Monastery</option><option value="ulaanbaatar">Ulaanbaatar</option><option value="ulgii">Ulgii</option><option value="uran-togoo-volcano">Uran Togoo Volcano</option>
-        </select>
-      </label>
-      <button class="tfil-clear" type="button" id="tFilClear" hidden>Clear filters</button>
       <label class="tsort"><span>Sort by</span>
         <select id="tSort">
           <option value="rec">Recommended</option>
@@ -275,7 +252,28 @@
       </label>
     </div>
   </div>
-  <div class="wrap">
+  <div class="wrap tlay">
+    <aside class="tfil" aria-label="Filter tours">
+      <details id="tFil" open>
+        <summary><b>Filters</b><i id="tFilN" hidden></i></summary>
+        <div class="tfil-in">
+          <button class="tfil-clear" type="button" id="tFilClear" hidden>Clear filters</button>
+          <div class="tfil-g">
+            <h3>Duration</h3>
+            <ul><li><button type="button" class="tf" data-f="dur" data-v="1-10" aria-pressed="false"><span>Up to 10 days</span><i>3</i></button></li><li><button type="button" class="tf" data-f="dur" data-v="11-15" aria-pressed="false"><span>11–15 days</span><i>5</i></button></li><li><button type="button" class="tf" data-f="dur" data-v="16-99" aria-pressed="false"><span>16 days or more</span><i>6</i></button></li></ul>
+          </div>
+          <div class="tfil-g">
+            <h3>Activity</h3>
+            <ul><li><button type="button" class="tf" data-f="act" data-v="birds" aria-pressed="false"><span>Birdwatching</span><i>4</i></button></li><li><button type="button" class="tf" data-f="act" data-v="boat" aria-pressed="false"><span>Boat trips</span><i>4</i></button></li><li><button type="button" class="tf" data-f="act" data-v="camel" aria-pressed="false"><span>Camel riding</span><i>4</i></button></li><li><button type="button" class="tf" data-f="act" data-v="city" aria-pressed="false"><span>City tour</span><i>7</i></button></li><li><button type="button" class="tf" data-f="act" data-v="sled" aria-pressed="false"><span>Dog sledding</span><i>1</i></button></li><li><button type="button" class="tf" data-f="act" data-v="eagle" aria-pressed="false"><span>Eagle Festival</span><i>3</i></button></li><li><button type="button" class="tf" data-f="act" data-v="folklore" aria-pressed="false"><span>Folklore performance</span><i>4</i></button></li><li><button type="button" class="tf" data-f="act" data-v="hiking" aria-pressed="false"><span>Hiking</span><i>12</i></button></li><li><button type="button" class="tf" data-f="act" data-v="horse" aria-pressed="false"><span>Horse riding</span><i>4</i></button></li><li><button type="button" class="tf" data-f="act" data-v="hotsprings" aria-pressed="false"><span>Hot springs</span><i>3</i></button></li><li><button type="button" class="tf" data-f="act" data-v="ice" aria-pressed="false"><span>Ice Festival</span><i>1</i></button></li><li><button type="button" class="tf" data-f="act" data-v="skate" aria-pressed="false"><span>Ice skating</span><i>1</i></button></li><li><button type="button" class="tf" data-f="act" data-v="monastery" aria-pressed="false"><span>Monastery visits</span><i>10</i></button></li><li><button type="button" class="tf" data-f="act" data-v="museum" aria-pressed="false"><span>Museum visits</span><i>9</i></button></li><li><button type="button" class="tf" data-f="act" data-v="naadam" aria-pressed="false"><span>Naadam festival</span><i>1</i></button></li><li><button type="button" class="tf" data-f="act" data-v="photo" aria-pressed="false"><span>Photography</span><i>6</i></button></li><li><button type="button" class="tf" data-f="act" data-v="swim" aria-pressed="false"><span>Swimming</span><i>2</i></button></li><li><button type="button" class="tf" data-f="act" data-v="nomads" aria-pressed="false"><span>Visiting nomadic families</span><i>11</i></button></li><li><button type="button" class="tf" data-f="act" data-v="reindeer" aria-pressed="false"><span>Visiting reindeer herders</span><i>2</i></button></li><li><button type="button" class="tf" data-f="act" data-v="wildlife" aria-pressed="false"><span>Wildlife watching</span><i>6</i></button></li></ul>
+          </div>
+          <div class="tfil-g">
+            <h3>Destination</h3>
+            <ul><li><button type="button" class="tf" data-f="dest" data-v="altai-tavan-bogd-national-park" aria-pressed="false"><span>Altai Tavan Bogd National Park</span><i>3</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="amarbayasgalant-monastery" aria-pressed="false"><span>Amarbayasgalant Monastery</span><i>5</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="baga-gazariin-chuluu" aria-pressed="false"><span>Baga Gazariin Chuluu</span><i>3</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="batshireet" aria-pressed="false"><span>Batshireet</span><i>2</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="bayanzag" aria-pressed="false"><span>Bayanzag</span><i>3</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="buir-lake" aria-pressed="false"><span>Buir Lake</span><i>2</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="choibalsan" aria-pressed="false"><span>Choibalsan</span><i>2</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="dadal" aria-pressed="false"><span>Dadal</span><i>2</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="eagle-gorge" aria-pressed="false"><span>Eagle Gorge</span><i>2</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="elsen-tasarkhai" aria-pressed="false"><span>Elsen Tasarkhai</span><i>2</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="khalkhin-gol" aria-pressed="false"><span>Khalkhin Gol</span><i>2</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="kharkhorin" aria-pressed="false"><span>Kharkhorin</span><i>7</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="khongoriin-els" aria-pressed="false"><span>Khongoriin Els</span><i>4</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="khorgo-volcano" aria-pressed="false"><span>Khorgo Volcano</span><i>4</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="khovsgol-lake" aria-pressed="false"><span>Khovsgol Lake</span><i>7</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="khustai-national-park" aria-pressed="false"><span>Khustai National Park</span><i>3</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="murun" aria-pressed="false"><span>Murun</span><i>5</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="ongi-monastery" aria-pressed="false"><span>Ongi Monastery</span><i>3</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="orkhon-valley" aria-pressed="false"><span>Orkhon Valley</span><i>3</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="orkhon-waterfall" aria-pressed="false"><span>Orkhon Waterfall</span><i>2</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="potanin-glacier" aria-pressed="false"><span>Potanin Glacier</span><i>2</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="sagsai" aria-pressed="false"><span>Sagsai</span><i>2</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="shine-ider" aria-pressed="false"><span>Shine-Ider</span><i>4</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="terelj-national-park" aria-pressed="false"><span>Terelj National Park</span><i>3</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="tsagaan-suvarga" aria-pressed="false"><span>Tsagaan Suvarga</span><i>3</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="tsenkher-hot-springs" aria-pressed="false"><span>Tsenkher Hot Springs</span><i>3</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="tuvkhun-monastery" aria-pressed="false"><span>Tuvkhun Monastery</span><i>3</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="ulaanbaatar" aria-pressed="false"><span>Ulaanbaatar</span><i>13</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="ulgii" aria-pressed="false"><span>Ulgii</span><i>2</i></button></li><li><button type="button" class="tf" data-f="dest" data-v="uran-togoo-volcano" aria-pressed="false"><span>Uran Togoo Volcano</span><i>5</i></button></li></ul>
+          </div>
+        </div>
+      </details>
+    </aside>
+    <div class="tlay-main">
     <p class="ts-status" id="tsStatus" aria-live="polite" hidden></p>
     <div class="tour-list" id="tourGrid">
       <article class="tour rv" data-cat="top" data-price="900" data-days="14" data-acts="naadam city monastery museum hiking camel horse nomads" data-dest="ulaanbaatar kharkhorin ikh-tamir tsetserleg orkhon-valley tuvkhun-monastery bat-ulzii khogno-khan-sand-dunes" data-i="0">
@@ -524,6 +522,7 @@
         <button class="btn btn-ghost-dark" type="button" id="tsClear">Clear search</button>
         <a class="btn btn-blue" href="/#booking">Plan a custom trip</a>
       </div>
+    </div>
     </div>
   </div>
 </section>
