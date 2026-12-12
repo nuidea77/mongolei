@@ -1894,3 +1894,12 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 
 /* Home 2 scroll cue: no line under the label */
 .h2-scroll::after{display:none}
+
+/* Home 2 hero, desktop: headline block on the left, tour tags on the right */
+@media (min-width:761px){
+  .h2-hero-foot > .h2-hero-r{order:1;justify-self:start}
+  .h2-hero-foot > .h2-scroll{order:2}
+  .h2-hero-foot > .h2-hero-l{order:3;justify-self:end}
+  .h2-hero-l .h2-tags{justify-content:flex-end}
+}
+@media (min-width:761px){.h2-hero-foot > .h2-hero-l{padding-bottom:64px}}
