@@ -1872,3 +1872,19 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 /* Home 2 footer: no "Your journey starts with one message" card */
 .home2 .ft.ft2 .ft-top{display:none !important}
 .home2 .ft.ft2{padding-top:clamp(28px,4vw,48px)}
+
+/* Home 2 hero: every photo drifts (the first one too), quicker cross-fade for the 3 second pace */
+.h2-hero .hero-media img{transform:scale(1.1);transition:opacity 1.1s ease}
+.h2-hero .hero-media img.on{animation:h2zoom 3.2s linear both}
+@keyframes h2zoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.h2-hero .hero-media img,.h2-hero .hero-media img.on{animation:none;transform:none}}
+/* scroll cue: mouse outline with a moving wheel, label and a short line */
+.h2-scroll{display:flex;flex-direction:column;align-items:center;gap:10px;width:auto;height:auto;margin-bottom:0;opacity:1;animation:none;color:#fff;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.h2-scroll i{position:relative;display:block;width:26px;height:42px;border:1.5px solid rgba(255,255,255,.85);border-radius:14px;background:rgba(255,255,255,.08);backdrop-filter:blur(4px);transition:background .25s,border-color .25s}
+.h2-scroll i::before{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:h2wheel 1.8s ease-in-out infinite}
+.h2-scroll span{padding-left:.22em;opacity:.85}
+.h2-scroll::after{content:"";width:1px;height:26px;background:linear-gradient(#fff,transparent)}
+.h2-scroll:hover i{background:rgba(255,255,255,.2);border-color:#fff}
+@keyframes h2wheel{0%{transform:translateY(0);opacity:0}25%{opacity:1}70%{transform:translateY(14px);opacity:0}100%{transform:translateY(14px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.h2-scroll i::before{animation:none}}
+@media (max-width:1000px){.h2-scroll{display:none}}

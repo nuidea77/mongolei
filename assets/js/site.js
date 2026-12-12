@@ -46,7 +46,7 @@
     slides[cur].classList.add('on');
     [].forEach.call(dots.children, function(d, n){ d.setAttribute('aria-current', n === cur); });
   }
-  function start(){ clearInterval(timer); if(!reduce) timer = setInterval(function(){ show(cur + 1); }, 6500); }
+  function start(){ clearInterval(timer); if(!reduce) timer = setInterval(function(){ show(cur + 1); }, +(slides[0].parentNode.dataset.gap) || 6500); }
   if(slides.length && dots){ show(0); start(); }
 
   // reveal on scroll
@@ -573,6 +573,7 @@
     "Recommended":["Empfohlen","추천순"],
     "Activity":["Aktivität","액티비티"],
     "Filters":["Filter","필터"],
+    "Scroll":["Scrollen","스크롤"],
     "Country / Region":["Land / Region","국가 / 지역"],
     "Mongolia":["Mongolei","몽골"],
     "United States":["Vereinigte Staaten","미국"],

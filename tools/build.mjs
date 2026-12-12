@@ -503,7 +503,9 @@ ${biBlock(info('en'), info('de'))}
 
 /* ---------- /home-2/ : alternative home layout (large wordmark hero, search strip, tour carousel, feature split) ---------- */
 {
-  const HERO_IMGS = (home.match(/<div class="hero-media" id="heroMedia"[\s\S]*?<\/div>/) || [''])[0];
+  // Home 2 hero: the sharpest wide photos on the site (1920px and up), a new one every 3 seconds
+  const HERO_SRC = ['header/lnZd6CJf6GAo9To3mRhgKBO0DRZgpuVc6EyONVmB.jpg', 'header/H4SRna6UglnuzWLivsELKOoxqFcuaWSNpfNHFKzX.jpg', 'imageupload/Yr1lzOJXieIGy6ySJ6NJZOvIKtvmGJouFIcoICwX.jpg', 'header/s7ArhKRxbA756cL97Rg1uAtDZjEUoqRcQVMvee56.jpg', 'header/Ik3SotG8Naezb9xJQkTgPJe5AeH1TotWyGsAUbQG.jpg'];
+  const HERO_IMGS = '<div class="hero-media" id="heroMedia" data-gap="3000" aria-hidden="true">' + HERO_SRC.map((s, i) => '\n    <img' + (i ? ' loading="lazy"' : ' class="on"') + ' src="/assets/img/' + s + '" alt="">').join('') + '\n  </div>';
   const nImgs = (HERO_IMGS.match(/<img/g) || []).length;
   const ic = d => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   const CH = d => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
@@ -555,7 +557,7 @@ ${HEADER}<main>
         </div>
         <div class="dots" id="heroDots" hidden></div>
       </div>
-      <a class="h2-scroll" href="#h2-search" aria-label="Scroll down">${ic('<rect x="6" y="2.5" width="8" height="15" rx="4"/><path d="M10 6v3"/>')}</a>
+      <a class="h2-scroll" href="#h2-search" aria-label="Scroll down"><i></i><span>Scroll</span></a>
       <div class="h2-hero-r">
         <h2 data-h="hero">The land of the <em>endless</em> sky.</h2>
         <p>Ride across open steppe, sleep in a nomad’s ger, stand in the roar of Naadam. Every journey is planned and guided by our local team in Ulaanbaatar.</p>
