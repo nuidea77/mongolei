@@ -557,6 +557,7 @@ ${HEADER}<main>
         </div>
         <div class="dots" id="heroDots" hidden></div>
       </div>
+      <a class="h2-scroll" href="#h2-search" aria-label="Scroll down"><i></i><span>Scroll</span></a>
       <div class="h2-hero-r">
         <h2 data-h="hero">The land of the <em>endless</em> sky.</h2>
         <p>Ride across open steppe, sleep in a nomad’s ger, stand in the roar of Naadam. Every journey is planned and guided by our local team in Ulaanbaatar.</p>

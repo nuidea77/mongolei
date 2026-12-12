@@ -1892,6 +1892,5 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 /* Home 2: e-mail and WhatsApp contact lines in lower case (top bar and footer) */
 .home2 .ht-contact a[href^="mailto:"],.home2 .ht-contact a[href*="wa.me"],.home2 .ft2 a[href^="mailto:"],.home2 .ft2 li a[href*="wa.me"]{text-transform:lowercase}
 
-/* Home 2 hero: no scroll cue, two columns at the foot */
-.h2-hero-foot{grid-template-columns:1fr auto}
-@media (max-width:760px){.h2-hero-foot{grid-template-columns:1fr}}
+/* Home 2 scroll cue: no line under the label */
+.h2-scroll::after{display:none}
