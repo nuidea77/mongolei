@@ -338,7 +338,7 @@
   var nForm = document.getElementById('newsForm');
   if(nForm) nForm.addEventListener('submit', function(e){
     e.preventDefault();
-    location.href = 'mailto:Info@mongoleitour.com?subject=' + encodeURIComponent('Newsletter subscription') + '&body=' + encodeURIComponent('Please add me to the Mongolei Tour newsletter: ' + nForm.elements.email.value);
+    location.href = 'mailto:Info@mongoleitour.com?subject=' + encodeURIComponent('Newsletter subscription') + '&body=' + encodeURIComponent('Please add me to the Mongolei Tour newsletter: ' + nForm.elements.email.value + (nForm.elements.country && nForm.elements.country.value ? '\nCountry / Region: ' + nForm.elements.country.value : ''));
   });
 
   var cForm = document.querySelector('form[data-mailto]');
@@ -573,6 +573,19 @@
     "Recommended":["Empfohlen","추천순"],
     "Activity":["Aktivität","액티비티"],
     "Filters":["Filter","필터"],
+    "Country / Region":["Land / Region","국가 / 지역"],
+    "Mongolia":["Mongolei","몽골"],
+    "United States":["Vereinigte Staaten","미국"],
+    "United Kingdom":["Vereinigtes Königreich","영국"],
+    "Germany":["Deutschland","독일"],
+    "France":["Frankreich","프랑스"],
+    "South Korea":["Südkorea","대한민국"],
+    "Japan":["Japan","일본"],
+    "China":["China","중국"],
+    "Australia":["Australien","호주"],
+    "Canada":["Kanada","캐나다"],
+    "Russia":["Russland","러시아"],
+    "Other":["Andere","기타"],
     "Category":["Kategorie","카테고리"],
     "Destination":["Reiseziel","여행지"],
     "All activities":["Alle Aktivitäten","모든 액티비티"],
