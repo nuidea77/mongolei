@@ -542,11 +542,7 @@ for (const [dir, src, eyebrow] of DOCS) {
     hero: img,
     cls: src === 'about_list' ? 'p-about' : src === 'news_about' ? 'p-us' : '',
     main: `${hero({ img, eyebrow, crumbs: eyebrow ? [['Seasons', '/#seasons']] : [], h1: bi(p.en.title, p.de.title) })}${eyebrow ? subnav(SEASONS, `/${dir}/`) : ''}
-${src === 'news_about' ? aboutUs(p) : doc({ en: p.en.html, de: p.de.html, wide: src !== 'reservations_terms', post: src === 'about_list' ? aboutMarkup : undefined })}${['about_list', 'news_about'].includes(src) ? `
-<section class="ab-cta"><div class="wrap ab-cta-in">
-  <h2 data-h="book">Tell us your dates. <em>We’ll do the rest.</em></h2>
-  <p><a class="btn btn-sun" href="/#booking">Plan my trip ${ARROW}</a><a class="btn btn-ghost" href="/tours/">See all tours ${ARROW}</a></p>
-</div></section>` : ''}`
+${src === 'news_about' ? aboutUs(p) : doc({ en: p.en.html, de: p.de.html, wide: src !== 'reservations_terms', post: src === 'about_list' ? aboutMarkup : undefined })}`
   });
 }
 
@@ -647,7 +643,6 @@ ${biBlock(aboutMarkup(body(b.en.html)), aboutMarkup(body(b.de.html)))}
         <li><i>${ico('<path d="M3.500 20.500l1.300-4.200A8.500 8.500 0 1 1 8 19.500l-4.500 1z"/>')}</i><div><span>WhatsApp</span><p><a href="https://wa.me/97689848514">+976 8984 8514</a></p></div></li>
         <li><i>${ico('<path d="M3.5 6.500h17v11h-17zM3.5 7l8.5 6.500L20.5 7"/>')}</i><div><span>${bi(c.en.heads[3], c.de.heads[3])}</span><p><a href="mailto:${c.en.ps[3]}">${c.en.ps[3]}</a></p></div></li>
       </ul>
-      <button type="button" class="ct-chat" data-open-chat>${ico('<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/>')}<span>${bi('WhatsApp, Messenger, WeChat, KakaoTalk', 'WhatsApp, Messenger, WeChat, KakaoTalk')}</span>${ARROW}</button>
     </aside>
     <form class="form ct-form" id="contactForm" data-mailto="Info@mongoleitour.com">
       <h3>${bi(c.en.heads[4], c.de.heads[4])}</h3>
