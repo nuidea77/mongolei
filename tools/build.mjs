@@ -174,6 +174,12 @@ const ACT = {
 };
 // one name for places the tours spell in more than one way (used by the destination filter only)
 const PLACE_AS = { 'Lake Khuvsgul': 'Khovsgol Lake', 'Lake Khovsgol': 'Khovsgol Lake', 'Khuvsgul Lake': 'Khovsgol Lake', 'Khövsgöl Lake': 'Khovsgol Lake', 'Lake Khövsgöl': 'Khovsgol Lake', 'Khongor Sand Dunes': 'Khongoriin Els', 'Ongii Monastery': 'Ongi Monastery', 'Baga Gazriin Chuluu': 'Baga Gazariin Chuluu', 'Shine Ider': 'Shine-Ider', 'Urantogoo': 'Uran Togoo Volcano', 'Dadal Sum': 'Dadal', 'Batshireet Sum': 'Batshireet', 'Khalkh Gol Sum': 'Khalkhin Gol' };
+function priceTable(html) {
+  const m = html.match(/<h2>((?:Price per person|Preis pro Person):?)<\/h2>\s*<table>([\s\S]*?)<\/table>\s*/);
+  if (!m) return null;
+  const rows = [...m[2].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(r => [...r[1].matchAll(/<t[hd]>([\s\S]*?)<\/t[hd]>/g)].map(c => c[1].trim()));
+  return { title: m[1].replace(/:$/, ''), head: rows[0], rows: rows.slice(1), html: html.replace(m[0], '') };
+}
 const key = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
 const STAY = {
   ger: { slug: 'ger-camp', src: 'destinations_2', name: 'Ger Camp', blurb: 'Traditional felt gers in the middle of the landscape' },
@@ -187,6 +193,12 @@ for (const t of tours) {
   const s = site.tours[t.src];
   if (!s) throw new Error('content/site.json has no tour ' + t.src);
   t.en = s.en; t.de = s.de; t.hero = s.hero; t.url = `/tours/${t.slug}/`;
+  // a "Price per person" table (group size x comfort level) leaves the text and becomes the price picker
+  const pe = priceTable(s.en.html), pd = priceTable(s.de.html);
+  if (pe && pd) {
+    t.en = { ...s.en, html: pe.html }; t.de = { ...s.de, html: pd.html };
+    t.prices = { title: [pe.title, pd.title], opts: pe.head.slice(1).map((h, i) => ({ en: h, de: pd.head[i + 1], p: Object.fromEntries(pe.rows.map((r, j) => [parseInt(r[0]), [r[i + 1], pd.rows[j][i + 1]]])) })), sizes: pe.rows.map((r, j) => [parseInt(r[0]), r[0], pd.rows[j][0]]) };
+  }
   const n = (s.en.duration.match(/\d+/g) || []).map(Number);
   t.dur = { en: n[1] ? `${n[0]} days · ${n[1]} nights` : `${n[0]} days`, de: n[1] ? `${n[0]} Tage · ${n[1]} Nächte` : `${n[0]} Tage` };
   t.amount = (s.en.price.match(/\d+/) || [''])[0];
@@ -268,7 +280,16 @@ ${block(en.pre, de.pre)}
           <li>${I.price}<span>Price</span><b>${bi(t.en.price, t.de.price)}</b></li>
           <li>${I.pin}<span>Region</span><b class="sep">${t.region.map(r => `<i>${esc(r)}</i>`).join('')}</b></li>
           <li>${I.flag}<span>Destinations</span><b>${t.places.length}</b></li>
-        </ul>
+        </ul>${t.prices ? (() => { const P = t.prices, s0 = P.sizes[0][0]; return `
+        <div class="tprice" id="tprice" data-prices="${esc(JSON.stringify(P))}">
+          <div class="tprice-head">
+            <h3>${bi(P.title[0], P.title[1])}</h3>
+            <div class="tprice-size" role="group" aria-label="Group size">${P.sizes.map(([n, en, de]) => `<button type="button" data-n="${n}" aria-pressed="${n === s0}">${bi(en, de)}</button>`).join('')}</div>
+          </div>
+          <div class="tprice-opts" role="group" aria-label="Comfort level">${P.opts.map((o, i) => `
+            <button type="button" class="tpo" data-o="${i}" aria-pressed="${!i}"><span class="tpo-n">${bi(o.en, o.de)}</span><b>${bi(o.p[s0][0], o.p[s0][1])}</b><small><span data-l="en">per person</span><span data-l="de" lang="de">pro Person</span></small></button>`).join('')}
+          </div>
+        </div>`; })() : ''}
         <div class="tbox">
           <h3>Activities</h3>
           <ul class="acts">${t.acts.map(a => `<li>${I[ACT_ICON[a]]}<span>${ACT[a][0]}</span></li>`).join('')}</ul>
@@ -299,7 +320,8 @@ ${block(incl(en.post), incl(de.post))}
       <div class="tcard">
         <div class="tcard-top">
           <span>Booking details</span>
-          <p class="tcard-price">${bi(t.en.price, t.de.price)}</p>
+          <p class="tcard-price">${bi(t.en.price, t.de.price)}</p>${t.prices ? `
+          <p class="tcard-opt" id="tb-opt" hidden></p>` : ''}
         </div>
         <div class="tcard-body">
           <label class="tf"><span>Select date</span><input type="date" id="tb-date"></label>
@@ -486,6 +508,79 @@ ${doc({ en: p.en.html, de: p.de.html, wide: src !== 'reservations_terms', post: 
   });
 }
 
+/* ---------- blog: the About Mongolia articles, one page each (same words) ---------- */
+// split a text at its top-level <h2>s; a top-level <div> after some text ends a part
+function h2parts(html) {
+  const parts = []; let depth = 0, cur = null;
+  for (const m of html.matchAll(/<(\/?)(div|h2)\b[^>]*>/g)) {
+    if (m[2] === 'div') {
+      if (!m[1] && !depth && cur && html.slice(cur.from, m.index).replace(/<[^>]+>/g, '').trim()) { cur.to = m.index; cur = null; }
+      depth += m[1] ? -1 : 1;
+    } else if (!m[1] && !depth) {
+      if (cur) cur.to = m.index;
+      const end = html.indexOf('</h2>', m.index);
+      cur = { title: html.slice(m.index + m[0].length, end).replace(/<[^>]+>/g, '').trim(), from: end + 5, to: html.length };
+      parts.push(cur);
+    }
+  }
+  return parts.map(p => ({ title: p.title, html: html.slice(p.from, p.to).trim() }));
+}
+const BLOG = (() => {
+  const p = site.pages.about_list, en = h2parts(p.en.html), de = h2parts(p.de.html);
+  if (en.length !== de.length) throw new Error('About Mongolia: EN and DE have different sections');
+  // the first "Food and Drink" part says the same as "Dining Experience", so only the second is used
+  return [0, 2, 3, 4, 5].filter(i => en[i]).map(i => {
+    const img = (en[i].html.match(/<img[^>]*? src="([^"]+)"/) || [])[1] || p.sub;
+    return { en: en[i], de: de[i], img, slug: key(en[i].title).replace(/^-|-$/g, ''), url: `/blog/${key(en[i].title).replace(/^-|-$/g, '')}/` };
+  });
+})();
+const blogCard = b => `
+      <a class="bcard" href="${b.url}">
+        <span class="bcard-img"><img loading="lazy" src="${b.img}" alt=""><span class="h2-badge">About Mongolia</span></span>
+        <h3>${bi(b.en.title, b.de.title)}</h3>
+        <p>${bi(firstText(b.en.html).slice(0, 120) + '…', firstText(b.de.html).slice(0, 120) + '…')}</p>
+        <span class="bcard-more"><span data-l="en">Read more</span><span data-l="de" lang="de">Weiterlesen</span> ${ARROW}</span>
+      </a>`;
+const BLOG_HERO = '/assets/img/header/lnZd6CJf6GAo9To3mRhgKBO0DRZgpuVc6EyONVmB.jpg';
+page({
+  file: 'blog/index.html',
+  v2: true,
+  title: { en: 'Blog', de: 'Blog' },
+  desc: 'Stories and travel notes about Mongolia: food with nomad families, the weather, Tsagaan Sar and the Naadam festival.',
+  hero: BLOG_HERO,
+  main: `${hero({ img: BLOG_HERO, eyebrow: 'Blog', h1: 'Stories from Mongolia' })}
+<section class="h2-sec blog-list">
+  <div class="wrap">
+    <div class="bgrid">${BLOG.map(blogCard).join('')}
+    </div>
+  </div>
+</section>`
+});
+for (const b of BLOG) {
+  page({
+    file: `blog/${b.slug}/index.html`,
+    v2: true,
+    title: { en: b.en.title, de: b.de.title },
+    desc: firstText(b.en.html),
+    hero: b.img,
+    main: `${hero({ img: b.img, crumbs: [['Blog', '/blog/']], h1: bi(b.en.title, b.de.title) })}
+<section class="doc">
+  <div class="wrap">
+    <article class="prose narrow">
+${biBlock(aboutMarkup(body(b.en.html)), aboutMarkup(body(b.de.html)))}
+    </article>
+  </div>
+</section>
+<section class="h2-sec blog-more">
+  <div class="wrap">
+    <div class="h2-head"><h2>More stories</h2></div>
+    <div class="bgrid">${BLOG.filter(o => o !== b).slice(0, 3).map(blogCard).join('')}
+    </div>
+  </div>
+</section>`
+  });
+}
+
 /* ---------- contact ---------- */
 {
   const c = site.contact;
@@ -551,6 +646,14 @@ write('home-2/index.html', home.replace(/(<meta name="description"[^>]*>)/, '$1\
   const MORE = (sec, href, label) => { const i = sec.lastIndexOf("</div>"); return i < 0 ? sec : sec.slice(0, i) + `  <p class="h2-all"><a class="h2-btn" href="${href}">${label} ${ARROW}</a></p>
   ` + sec.slice(i); };
   // photo beside "Tell us your dates": a sharp, full-size picture (the Gobi tour's own photo is too small for this size)
+  // destinations: the five regions, each with its tour count, its most-visited places and a photo of one of its tours
+  const used = new Set();
+  const DEST = ['central', 'north', 'south', 'east', 'west'].map(k => {
+    const ts = tours.filter(t => t.cats.includes(k));
+    const count = (pick) => { const c = {}; ts.forEach(t => pick(t).forEach(p => { if (!/Ulaanbaatar/.test(p)) c[p] = (c[p] || 0) + 1; })); return Object.keys(c).sort((a, b) => c[b] - c[a]).slice(0, 3); };
+    const own = ts.find(t => !used.has(t.hero)) || ts[0]; if (own) used.add(own.hero);
+    return { k, n: ts.length, img: own ? own.hero : '', en: count(t => t.placeEn), de: count(t => t.placeDe) };
+  }).filter(d => d.n);
   const gobi = { ...(tours.find(t => t.slug === 'eagle-festival-trip') || tours[0]), hero: '/assets/img/imageupload/mh1OnPCdsczT3M5MsaRD6dvIJyhAwszm0dPw4Ron.jpg' };
   write('index.html', `<!DOCTYPE html>
 <html lang="en" data-title-en="Mongolei Tour — Mongolian Tour Agency" data-title-de="Mongolei Tour — Mongolei-Reiseagentur">
@@ -594,6 +697,23 @@ ${HEADER}<main>
   </div>
 </section>
 
+<section class="h2-sec h2-dest" id="destinations">
+  <div class="wrap">
+    <div class="h2-head">
+      <h2>Destinations</h2>
+      <a class="h2-link" href="/tours/">All tours ${ARROW}</a>
+    </div>
+    <div class="dgrid">${DEST.map(d => `
+      <a class="dcard" href="/tours/?cat=${d.k}">
+        <img loading="lazy" src="${d.img}" alt="">
+        <span class="dcard-n">${d.n} ${d.n === 1 ? 'tour' : 'tours'}</span>
+        <span class="dcard-txt"><b>${esc(CAT[d.k])}</b><small>${bi(d.en.join(' · '), d.de.join(' · '))}</small></span>
+        <i class="dcard-go">${ARROW}</i>
+      </a>`).join('')}
+    </div>
+  </div>
+</section>
+
 ${MORE(SEC('signature'), '/tours/?cat=signature', 'All signature tours')}
 
 <section class="h2-sec h2-split">
@@ -616,6 +736,17 @@ ${MORE(SEC('signature'), '/tours/?cat=signature', 'All signature tours')}
 ${SEC('seasons')}
 
 ${MORE(SEC('stay'), '/stay/', 'All accommodation')}
+
+<section class="h2-sec h2-blog" id="blog">
+  <div class="wrap">
+    <div class="h2-head">
+      <h2>From our blog</h2>
+      <a class="h2-link" href="/blog/">All stories ${ARROW}</a>
+    </div>
+    <div class="bgrid">${BLOG.slice(0, 3).map(blogCard).join('')}
+    </div>
+  </div>
+</section>
 
 ${SEC('gallery')}
 </main>

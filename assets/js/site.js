@@ -150,11 +150,40 @@
     tbDate.min = new Date().toISOString().slice(0,10);
     var tbSync = function(){
       var parts = tbBase.split('#');
-      tbGo.href = parts[0] + (tbDate.value ? '&start=' + tbDate.value : '') + '&pax=' + tbPax.value + '#' + parts[1];
+      tbGo.href = parts[0] + (tbDate.value ? '&start=' + tbDate.value : '') + '&pax=' + tbPax.value + (tbGo.dataset.opt ? '&opt=' + encodeURIComponent(tbGo.dataset.opt) : '') + '#' + parts[1];
       document.querySelectorAll('.bookbar a').forEach(function(a){ a.href = tbGo.href; });
     };
     document.querySelectorAll('.tstep button').forEach(function(b){ b.addEventListener('click', function(){ tbPax.value = Math.min(40, Math.max(1, (+tbPax.value || 2) + (+b.dataset.d))); tbSync(); }); });
     tbDate.addEventListener('change', tbSync);
+    // price per person: group size and comfort level pick the price shown on the booking card
+    var tp = document.getElementById('tprice');
+    if(tp){
+      var TP = JSON.parse(tp.dataset.prices), tpO = 0;
+      var tpPrice = document.querySelector('.tcard-price'), tpOpt = document.getElementById('tb-opt'), tpBar = document.querySelector('.bookbar b');
+      var tpOrig = tpPrice.innerHTML, tpBarOrig = tpBar ? tpBar.innerHTML : '';
+      var bi2 = function(en, de){ return '<span data-l="en">' + en + '</span><span data-l="de" lang="de">' + de + '</span>'; };
+      var tpRender = function(){
+        var n = +tbPax.value, sz = TP.sizes.filter(function(s){ return s[0] === n; })[0];
+        tp.querySelectorAll('.tprice-size button').forEach(function(b){ b.setAttribute('aria-pressed', +b.dataset.n === n); });
+        tp.querySelectorAll('.tpo').forEach(function(b, i){
+          b.setAttribute('aria-pressed', i === tpO);
+          var p = TP.opts[i].p[n];
+          b.querySelector('b').innerHTML = p ? bi2(p[0], p[1]) : bi2('on request', 'auf Anfrage');
+        });
+        if(sz){
+          var p = TP.opts[tpO].p[n];
+          tpPrice.innerHTML = bi2(p[0] + ' <small>/ person</small>', p[1] + ' <small>/ Person</small>');
+          tpOpt.innerHTML = bi2(TP.opts[tpO].en + ' · ' + sz[1], TP.opts[tpO].de + ' · ' + sz[2]);
+          tpOpt.hidden = false;
+          if(tpBar) tpBar.innerHTML = tpPrice.innerHTML;
+          tbGo.dataset.opt = TP.opts[tpO].en;
+        } else { delete tbGo.dataset.opt; tpPrice.innerHTML = tpOrig; tpOpt.hidden = true; if(tpBar) tpBar.innerHTML = tpBarOrig; }
+      };
+      tp.querySelectorAll('.tprice-size button').forEach(function(b){ b.addEventListener('click', function(){ tbPax.value = b.dataset.n; tpRender(); tbSync();}); });
+      tp.querySelectorAll('.tpo').forEach(function(b, i){ b.addEventListener('click', function(){ tpO = i; tpRender(); tbSync(); }); });
+      document.querySelectorAll('.tstep button').forEach(function(b){ b.addEventListener('click', function(){ tpRender(); tbSync(); }); });
+      tpRender(); tbSync();
+    }
   }
   // tour page: open or close every day at once
   var dayAll = document.querySelector('.day-all');
@@ -321,6 +350,7 @@
     if(+bq.get('pax') >= 1 && +bq.get('pax') <= 40) form.elements.pax.value = +bq.get('pax');
     var wantTour = bq.get('tour');
     if(wantTour) [].forEach.call(form.elements.tour.options, function(o){ if(o.value === wantTour || o.text === wantTour) form.elements.tour.value = o.value; });
+    if(bq.get('opt') && !form.elements.msg.value) form.elements.msg.value = 'Price option: ' + bq.get('opt').slice(0, 40);
   };
   // the form lives in a pop-up: every link to #booking opens it, with the tour, date and group size the link carries
   var bookModal = document.getElementById('bookModal');
