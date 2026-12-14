@@ -49,6 +49,13 @@
   function start(){ clearInterval(timer); if(!reduce) timer = setInterval(function(){ show(cur + 1); }, +(slides[0].parentNode.dataset.gap) || 6500); }
   if(slides.length && dots){ show(0); start(); }
 
+  // page heroes: the same turn-taking photos as the home hero
+  if(!reduce) [].forEach.call(document.querySelectorAll('.phero-media'), function(m){
+    var im = m.querySelectorAll('img'), c = 0;
+    [].forEach.call(im, function(i){ i.loading = 'eager'; });
+    setInterval(function(){ im[c].classList.remove('on'); c = (c + 1) % im.length; im[c].classList.add('on'); }, 4500);
+  });
+
   // reveal on scroll
   var rv = document.querySelectorAll('.rv');
   if('IntersectionObserver' in window && !reduce){

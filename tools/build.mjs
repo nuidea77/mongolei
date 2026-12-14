@@ -149,15 +149,17 @@ ${FOOTER2}</body>
 `);
 }
 
-const hero = ({ img, crumbs = [], eyebrow, h1, extra = '' }) => `
+// page hero: like the home page, up to four photos take turns, each slowly zooming in
+const picsOf = html => [...html.matchAll(/<img[^>]*? src="([^"]+)"/g)].map(m => m[1]).filter(s => !/\.(png|svg|gif)$/i.test(s));
+const hero = ({ img, imgs = [], crumbs = [], eyebrow, h1, extra = '' }) => { const list = [...new Set([img, ...imgs])].slice(0, 4); return `
 <section class="phero">
-  <img class="phero-bg" src="${img}" alt="">
+  ${list.length > 1 ? `<div class="phero-media" aria-hidden="true">${list.map((s, i) => `<img${i ? ' loading="lazy"' : ' class="on"'} src="${s}" alt="">`).join('')}</div>` : `<img class="phero-bg" src="${img}" alt="">`}
   <div class="wrap phero-in">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${crumbs.map(([t, u]) => `<i>/</i><a href="${u}">${t}</a>`).join('')}</nav>
     ${eyebrow ? `<span class="eyebrow">${eyebrow}</span>` : ''}
     <h1>${h1}</h1>${extra}
   </div>
-</section>`;
+</section>`; };
 
 const firstText = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155);
 
@@ -369,7 +371,7 @@ page({
   desc: 'All tours across Mongolia: festivals, the Gobi, the northern taiga, the Altai and the eastern steppe.',
   hero: '/assets/img/header/H4SRna6UglnuzWLivsELKOoxqFcuaWSNpfNHFKzX.jpg',
   main: `${hero({
-    img: '/assets/img/header/H4SRna6UglnuzWLivsELKOoxqFcuaWSNpfNHFKzX.jpg', eyebrow: 'Tours', h1: 'All tours',
+    img: '/assets/img/header/H4SRna6UglnuzWLivsELKOoxqFcuaWSNpfNHFKzX.jpg', imgs: tours.filter(t => t.pop).map(t => t.hero), eyebrow: 'Tours', h1: 'All tours',
     extra: `
     <p class="lead">Prices are per person. Every itinerary can be adjusted to your dates, pace and group size.</p>
     <ul class="pstats">
@@ -447,7 +449,7 @@ for (const [k, st] of Object.entries(STAY)) {
     title: { en: p.en.title, de: p.de.title },
     desc: firstText(p.en.html),
     hero: stayImg(k),
-    main: `${hero({ img: stayImg(k), crumbs: [['Where to Stay', '/stay/']], eyebrow: 'Where to Stay', h1: bi(p.en.title, p.de.title) })}
+    main: `${hero({ img: stayImg(k), imgs: picsOf(p.en.html), crumbs: [['Where to Stay', '/stay/']], eyebrow: 'Where to Stay', h1: bi(p.en.title, p.de.title) })}
 ${subnav(Object.values(STAY).map(x => [x.name, `/stay/${x.slug}/`]), `/stay/${st.slug}/`)}
 ${doc({ en: p.en.html, de: p.de.html })}
 ${with_.length ? `
@@ -467,7 +469,7 @@ page({
   title: { en: 'Where to Stay', de: 'Unterkünfte' },
   desc: 'Ger camps, nomadic family stays, tent camping, guest houses and hotels in Mongolia.',
   hero: '/assets/img/subheader/gpRihEFM5YaEutQk0dJ4lSVV2xixneDT7jSZJybs.jpg',
-  main: `${hero({ img: '/assets/img/subheader/gpRihEFM5YaEutQk0dJ4lSVV2xixneDT7jSZJybs.jpg', eyebrow: 'Where you’ll stay', h1: 'Where to Stay', extra: '\n    <p class="lead">Choose how close you want to be to nomadic life. Most tours combine several kinds of stay.</p>' })}
+  main: `${hero({ img: '/assets/img/subheader/gpRihEFM5YaEutQk0dJ4lSVV2xixneDT7jSZJybs.jpg', imgs: Object.keys(STAY).map(stayImg), eyebrow: 'Where you’ll stay', h1: 'Where to Stay', extra: '\n    <p class="lead">Choose how close you want to be to nomadic life. Most tours combine several kinds of stay.</p>' })}
 
 <section class="doc">
   <div class="wrap">
@@ -500,7 +502,7 @@ for (const [dir, src, eyebrow] of DOCS) {
     desc: firstText(p.en.html),
     hero: img,
     cls: src === 'about_list' ? 'p-about' : '',
-    main: `${hero({ img, eyebrow, crumbs: eyebrow ? [['Seasons', '/#seasons']] : [], h1: bi(p.en.title, p.de.title) })}${eyebrow ? subnav(SEASONS, `/${dir}/`) : ''}
+    main: `${hero({ img, imgs: picsOf(p.en.html), eyebrow, crumbs: eyebrow ? [['Seasons', '/#seasons']] : [], h1: bi(p.en.title, p.de.title) })}${eyebrow ? subnav(SEASONS, `/${dir}/`) : ''}
 ${doc({ en: p.en.html, de: p.de.html, wide: src !== 'reservations_terms', post: src === 'about_list' ? aboutMarkup : undefined })}${src === 'about_list' ? `
 <section class="ab-cta"><div class="wrap ab-cta-in">
   <h2 data-h="book">Tell us your dates. <em>We’ll do the rest.</em></h2>
@@ -549,7 +551,7 @@ page({
   title: { en: 'Blog', de: 'Blog' },
   desc: 'Stories and travel notes about Mongolia: food with nomad families, the weather, Tsagaan Sar and the Naadam festival.',
   hero: BLOG_HERO,
-  main: `${hero({ img: BLOG_HERO, eyebrow: 'Blog', h1: 'Stories from Mongolia' })}
+  main: `${hero({ img: BLOG_HERO, imgs: BLOG.map(x => x.img), eyebrow: 'Blog', h1: 'Stories from Mongolia' })}
 <section class="h2-sec blog-list">
   <div class="wrap">
     <div class="bgrid">${BLOG.map(blogCard).join('')}
@@ -564,7 +566,7 @@ for (const b of BLOG) {
     title: { en: b.en.title, de: b.de.title },
     desc: firstText(b.en.html),
     hero: b.img,
-    main: `${hero({ img: b.img, crumbs: [['Blog', '/blog/']], h1: bi(b.en.title, b.de.title) })}
+    main: `${hero({ img: b.img, imgs: picsOf(b.en.html), crumbs: [['Blog', '/blog/']], h1: bi(b.en.title, b.de.title) })}
 <section class="doc">
   <div class="wrap">
     <article class="prose narrow">
