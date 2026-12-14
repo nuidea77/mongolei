@@ -492,6 +492,47 @@ const DOCS = [
   ['seasons/winter', 'about_winter', 'Seasons']
 ];
 const SEASONS = [['Spring', '/seasons/spring/'], ['Summer', '/seasons/summer/'], ['Autumn', '/seasons/autumn/'], ['Winter', '/seasons/winter/']];
+/* About Us: the same words as the old page, laid out as an intro, three cards, a few numbers and the team card */
+function aboutUs(p) {
+  const part = l => { const h = p[l].html, ps = [...h.split('<h2>')[1].matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m => m[1].trim());
+    const info = (h.match(/<p><strong>[^<]*<\/strong><br>([\s\S]*?)<\/p>/) || [, ''])[1].split(/<br>\s*/).map(s => s.trim());
+    return { h2: (h.match(/<h2>([^<]*)<\/h2>/) || [, ''])[1], ps, img: (h.match(/<img src="([^"]+)"/) || [, ''])[1], name: (h.match(/<h3>([^<]*)<\/h3>/) || [, ''])[1], role: (h.match(/<p><strong>([^<]*)<\/strong><\/p>/) || [, ''])[1], company: (h.match(/<p><strong>([^<]*)<\/strong><br>/) || [, ''])[1], address: (info.find(s => /^(Address|Adresse):/.test(s)) || '').replace(/^[^:]+:\s*/, '') }; };
+  const e = part('en'), d = part('de');
+  const pics = ['nomadic-tour', 'land-of-the-tsaatans', 'gobi-desert-highlights'].map(s => (tours.find(t => t.slug === s) || tours[0]).hero);
+  const icons = [I.ger, I.mountain, I.temple];
+  const stats = [[tours.length, 'Tours', 'Touren'], [new Set(tours.flatMap(t => t.cats.filter(c => !['top', 'signature'].includes(c)))).size, 'Regions', 'Regionen'], [Object.keys(STAY).length, 'Ways to stay', 'Unterkunftsarten'], [Math.max(...tours.map(t => t.days)), 'Days, the longest tour', 'Tage, die längste Reise']];
+  const html = s => s;
+  return `
+<section class="au">
+  <div class="wrap au-intro">
+    <div class="au-lead">
+      <span class="eyebrow">${bi(e.h2, d.h2)}</span>
+      <p class="au-big"><span data-l="en">${html(e.ps[0])}</span><span data-l="de" lang="de">${html(d.ps[0])}</span></p>
+      <ul class="au-stats">${stats.map(s => `<li><b>${s[0]}</b><span>${bi(s[1], s[2])}</span></li>`).join('')}</ul>
+    </div>
+    <div class="au-pics">${pics.map(s => `<img loading="lazy" src="${s}" alt="">`).join('')}</div>
+  </div>
+  <div class="wrap au-cards">${e.ps.slice(1).map((t, i) => `
+    <article class="au-card"><i>${icons[i % 3]}</i><p><span data-l="en">${html(t)}</span><span data-l="de" lang="de">${html(d.ps[i + 1] || t)}</span></p></article>`).join('')}
+  </div>
+  <div class="wrap">
+    <div class="au-team">
+      <img class="au-photo" loading="lazy" src="${e.img}" alt="${esc(e.name)}">
+      <div class="au-who">
+        <h2>${esc(e.name)}</h2>
+        <p class="au-role">${bi(e.role, d.role)}</p>
+        <p class="au-co">${bi(e.company, d.company)}</p>
+        <p class="au-addr">${I.pin}<span>${bi(e.address, d.address)}</span></p>
+        <div class="au-acts">
+          <a class="au-btn" href="tel:+97689077667">${ico('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>')}<span>+976 8907 7667</span></a>
+          <a class="au-btn" href="https://wa.me/97689848514">${ico('<path d="M3.500 20.500l1.300-4.200A8.500 8.500 0 1 1 8 19.500l-4.500 1z"/>')}<span>WhatsApp</span></a>
+          <a class="au-btn" href="mailto:Info@mongoleitour.com">${ico('<path d="M3.5 6.500h17v11h-17zM3.5 7l8.5 6.500L20.5 7"/>')}<span>Info@mongoleitour.com</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+}
 for (const [dir, src, eyebrow] of DOCS) {
   const p = site.pages[src], img = p.sub || '/assets/img/header/lnZd6CJf6GAo9To3mRhgKBO0DRZgpuVc6EyONVmB.jpg';
   page({
@@ -499,9 +540,9 @@ for (const [dir, src, eyebrow] of DOCS) {
     title: { en: p.en.title, de: p.de.title },
     desc: firstText(p.en.html),
     hero: img,
-    cls: src === 'about_list' ? 'p-about' : '',
+    cls: src === 'about_list' ? 'p-about' : src === 'news_about' ? 'p-us' : '',
     main: `${hero({ img, eyebrow, crumbs: eyebrow ? [['Seasons', '/#seasons']] : [], h1: bi(p.en.title, p.de.title) })}${eyebrow ? subnav(SEASONS, `/${dir}/`) : ''}
-${doc({ en: p.en.html, de: p.de.html, wide: src !== 'reservations_terms', post: src === 'about_list' ? aboutMarkup : undefined })}${src === 'about_list' ? `
+${src === 'news_about' ? aboutUs(p) : doc({ en: p.en.html, de: p.de.html, wide: src !== 'reservations_terms', post: src === 'about_list' ? aboutMarkup : undefined })}${['about_list', 'news_about'].includes(src) ? `
 <section class="ab-cta"><div class="wrap ab-cta-in">
   <h2 data-h="book">Tell us your dates. <em>We’ll do the rest.</em></h2>
   <p><a class="btn btn-sun" href="/#booking">Plan my trip ${ARROW}</a><a class="btn btn-ghost" href="/tours/">See all tours ${ARROW}</a></p>
@@ -585,34 +626,41 @@ ${biBlock(aboutMarkup(body(b.en.html)), aboutMarkup(body(b.de.html)))}
 /* ---------- contact ---------- */
 {
   const c = site.contact;
-  const info = l => { const h = c[l].heads, p = c[l].ps; return `<div class="ccard">${I.pin}<div><p>${p[0]}</p></div></div>
-<div class="ccard">${I.clock.replace(/<circle.*$/, '<path d="M7 3.500h10a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1zM10.5 17.500h3"/></svg>')}<div><h3>${esc(h[2])}</h3><p><a href="tel:+97689077667">${p[1]}</a></p><p><a href="https://wa.me/97689848514">${p[2]}</a></p></div></div>
-<div class="ccard">${ico('<path d="M3.5 6.500h17v11h-17zM3.5 7l8.5 6.500L20.5 7"/>')}<div><h3>${esc(h[3])}</h3><p><a href="mailto:${p[3]}">${p[3]}</a></p></div></div>`; };
   const lab = i => bi(c.en.labels[i], c.de.labels[i]);
+  // the office is in Ulaanbaatar: a city photo instead of the old letters picture
+  const CONTACT_HERO = '/assets/img/header/3qrLE1y6zt8eUF0RsLX2GINxdt0QS2iEfm1N3XTN.jpg';
   page({
     file: 'contact/index.html',
     title: { en: c.en.title, de: c.de.title },
     desc: 'Contact Mongolei Tour in Ulaanbaatar: address, phone, WhatsApp and email.',
-    hero: c.sub,
-    main: `${hero({ img: c.sub, h1: bi(c.en.title, c.de.title) })}
+    hero: CONTACT_HERO,
+    main: `${hero({ img: CONTACT_HERO, h1: bi(c.en.title, c.de.title) })}
 
-<section class="doc">
-  <div class="wrap contact-grid">
-    <div class="ccards">
-${biBlock(info('en'), info('de'))}
-    </div>
-    <form class="form" id="contactForm" data-mailto="Info@mongoleitour.com">
+<section class="ct">
+  <div class="wrap ct-grid">
+    <aside class="ct-info">
+      <h2>${bi('Get in touch', 'Kontakt')}</h2>
+      <p class="ct-lead">${bi('We usually answer within one working day.', 'Wir antworten in der Regel innerhalb eines Werktages.')}</p>
+      <ul class="ct-rows">
+        <li><i>${I.pin}</i><div><span>${bi('Office', 'Büro')}</span><p><span data-l="en">${c.en.ps[0]}</span><span data-l="de" lang="de">${c.de.ps[0] || c.en.ps[0]}</span></p></div></li>
+        <li><i>${ico('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>')}</i><div><span>${bi(c.en.heads[2], c.de.heads[2])}</span><p><a href="tel:+97689077667">${c.en.ps[1]}</a></p></div></li>
+        <li><i>${ico('<path d="M3.500 20.500l1.300-4.200A8.500 8.500 0 1 1 8 19.500l-4.500 1z"/>')}</i><div><span>WhatsApp</span><p><a href="https://wa.me/97689848514">+976 8984 8514</a></p></div></li>
+        <li><i>${ico('<path d="M3.5 6.500h17v11h-17zM3.5 7l8.5 6.500L20.5 7"/>')}</i><div><span>${bi(c.en.heads[3], c.de.heads[3])}</span><p><a href="mailto:${c.en.ps[3]}">${c.en.ps[3]}</a></p></div></li>
+      </ul>
+      <button type="button" class="ct-chat" data-open-chat>${ico('<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/>')}<span>${bi('WhatsApp, Messenger, WeChat, KakaoTalk', 'WhatsApp, Messenger, WeChat, KakaoTalk')}</span>${ARROW}</button>
+    </aside>
+    <form class="form ct-form" id="contactForm" data-mailto="Info@mongoleitour.com">
       <h3>${bi(c.en.heads[4], c.de.heads[4])}</h3>
       <div class="fields">
         <div class="field"><label for="c-name">${lab(0)}</label><input id="c-name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="c-email">${lab(1)}</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field full"><label for="c-subject">${lab(2)}</label><input id="c-subject" name="subject"></div>
-        <div class="field full"><label for="c-message">${lab(3)}</label><textarea id="c-message" name="message" rows="5" required></textarea></div>
+        <div class="field full"><label for="c-message">${lab(3)}</label><textarea id="c-message" name="message" rows="6" required></textarea></div>
       </div>
       <button class="btn btn-blue" type="submit">${lab(4)} ${ARROW}</button>
     </form>
   </div>${c.en.map ? `
-  <div class="wrap"><iframe class="map" src="${esc(c.en.map)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe></div>` : ''}
+  <div class="wrap"><div class="ct-map"><iframe class="map" src="${esc(c.en.map)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe></div></div>` : ''}
 </section>`
   });
 }

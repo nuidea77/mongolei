@@ -284,6 +284,8 @@
     chatPanel.querySelector('.chat-x').addEventListener('click', function(){ chatSet(false); chatBtn.focus(); });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !chatPanel.hidden){ chatSet(false); chatBtn.focus(); } });
     document.addEventListener('click', function(e){ if(!chatPanel.hidden && !chatPanel.contains(e.target) && !chatBtn.contains(e.target)) chatSet(false); });
+    // other buttons on the page (contact page) open the same panel
+    [].forEach.call(document.querySelectorAll('[data-open-chat]'), function(b){ b.addEventListener('click', function(e){ e.stopPropagation(); chatSet(true); }); });
     // until the real Messenger link is filled in, the button does nothing
     [].forEach.call(chatPanel.querySelectorAll('a[href="#"]'), function(l){ l.addEventListener('click', function(e){ e.preventDefault(); }); });
   }
