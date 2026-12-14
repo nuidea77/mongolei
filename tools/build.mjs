@@ -1,10 +1,12 @@
-// Builds every page except the home page.
+// Builds every page of the site.
 //
 //   node tools/build.mjs
 //
-// index.html is written by hand and is the source of the shared header, mobile
-// menu and footer: this script copies them into each generated page, so run it
-// again after changing the navigation or footer there.
+// content/home.html is written by hand and is the source of the shared header,
+// mobile menu and footer: this script copies them into each generated page, so
+// run it again after changing the navigation or footer there.
+// The home page (/) is the "Home 2" layout built below; the hand-written page
+// itself is published unchanged at /home-2/.
 //
 // content/site.json   texts copied word for word from mongoleitour.com (EN + DE)
 // content/tours.json  category, places, activities and stays of each tour
@@ -18,10 +20,10 @@ const write = (f, s) => { const p = path.join(ROOT, f); fs.mkdirSync(path.dirnam
 
 const site = JSON.parse(read('content/site.json'));
 const tours = JSON.parse(read('content/tours.json')).tours;
-const home = read('index.html');
+const home = read('content/home.html');
 
-/* ---------- shared shell, taken from index.html ---------- */
-const cut = (from, to) => { const a = home.indexOf(from), b = home.indexOf(to, a); if (a < 0 || b < 0) throw new Error('index.html: cannot find ' + from); return home.slice(a, b); };
+/* ---------- shared shell, taken from content/home.html ---------- */
+const cut = (from, to) => { const a = home.indexOf(from), b = home.indexOf(to, a); if (a < 0 || b < 0) throw new Error('content/home.html: cannot find ' + from); return home.slice(a, b); };
 const onSubpage = s => s.replace(/href="#(booking|seasons|tours|stay|gallery|signature)"/g, 'href="/#$1"');
 const HEAD_LINKS = cut('<link rel="icon"', '<link rel="preload"');
 const HEADER = onSubpage(cut('<!-- =============== HEADER', '<main>'));
@@ -519,7 +521,8 @@ ${biBlock(info('en'), info('de'))}
   });
 }
 
-/* ---------- /home-2/ : alternative home layout (large wordmark hero, search strip, tour carousel, feature split) ---------- */
+/* ---------- / : home page (photo hero, tour carousel, feature split); the hand-written layout moves to /home-2/ ---------- */
+write('home-2/index.html', home.replace(/(<meta name="description"[^>]*>)/, '$1\n<meta name="robots" content="noindex">'));
 {
   // Home 2 hero: the sharpest wide photos on the site (1920px and up), a new one every 3 seconds
   const HERO_SRC = ['header/lnZd6CJf6GAo9To3mRhgKBO0DRZgpuVc6EyONVmB.jpg', 'header/H4SRna6UglnuzWLivsELKOoxqFcuaWSNpfNHFKzX.jpg', 'imageupload/Yr1lzOJXieIGy6ySJ6NJZOvIKtvmGJouFIcoICwX.jpg', 'header/s7ArhKRxbA756cL97Rg1uAtDZjEUoqRcQVMvee56.jpg', 'header/Ik3SotG8Naezb9xJQkTgPJe5AeH1TotWyGsAUbQG.jpg'];
@@ -549,15 +552,14 @@ ${biBlock(info('en'), info('de'))}
   ` + sec.slice(i); };
   // photo beside "Tell us your dates": a sharp, full-size picture (the Gobi tour's own photo is too small for this size)
   const gobi = { ...(tours.find(t => t.slug === 'eagle-festival-trip') || tours[0]), hero: '/assets/img/imageupload/mh1OnPCdsczT3M5MsaRD6dvIJyhAwszm0dPw4Ron.jpg' };
-  write('home-2/index.html', `<!DOCTYPE html>
+  write('index.html', `<!DOCTYPE html>
 <html lang="en" data-title-en="Mongolei Tour — Mongolian Tour Agency" data-title-de="Mongolei Tour — Mongolei-Reiseagentur">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mongolei Tour — Mongolian Tour Agency</title>
-<meta name="description" content="Tours across Mongolia, planned and guided by our local team in Ulaanbaatar.">
-<meta name="robots" content="noindex">
-${HEAD_LINKS}<link rel="stylesheet" href="/assets/css/site.css">
+${(home.match(/<title>[\s\S]*?<meta name="description"[^>]*>/) || [''])[0]}
+${HEAD_LINKS}<link rel="preload" as="image" href="/assets/img/${HERO_SRC[0]}">
+<link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body class="home2 hdr-w">
 

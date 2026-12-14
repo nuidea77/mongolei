@@ -337,7 +337,7 @@
     if(bookModal && (e.target === bookModal || (e.target.closest && e.target.closest('.bk-x')))) bookModal.close();
   });
   var bq0 = new URLSearchParams(location.search);
-  if(location.hash === '#booking' && (bq0.get('tour') || bq0.get('start'))) bookOpen(bq0); else bookFill(bq0);
+  if(location.hash === '#booking' && (bq0.get('tour') || bq0.get('start') || !document.getElementById('booking'))) bookOpen(bq0); else bookFill(bq0);
   }
 
   // newsletter: until a mailing service is connected, the address goes to the office by email
