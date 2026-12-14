@@ -2198,3 +2198,31 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 
 /* ===== Page heroes (all pages but home): a still photo, no zoom ===== */
 .phero-bg{animation:none;transform:none}
+
+/* ===== Chat button: panel with WeChat and Messenger, each with its QR code ===== */
+button.wa{border:0;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.chat-panel{position:fixed;right:20px;bottom:84px;z-index:31;width:min(400px,calc(100vw - 32px));padding:18px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--h2-ink,#06293b);box-shadow:0 30px 60px -24px rgba(6,41,59,.45);transform-origin:100% 100%;animation:chatIn .25s var(--ease)}
+.chat-panel[hidden]{display:none}
+@keyframes chatIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.chat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.chat-head b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.chat-head small{display:block;margin-top:3px;font-size:13px;color:var(--ink-soft)}
+.chat-x{display:grid;place-items:center;flex:none;width:34px;height:34px;border:0;border-radius:50%;background:#f1f4f6;color:inherit;cursor:pointer}
+.chat-x svg{width:16px;height:16px}
+.chat-x:hover{background:#e4e9ec}
+.chat-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chat-opt{display:flex;flex-direction:column;gap:10px;padding:10px;border:1px solid var(--line);border-radius:16px;background:#fafafa}
+.chat-app{display:flex;align-items:center;gap:10px;color:inherit}
+.chat-app svg{flex:none;width:36px;height:36px;padding:7px;border-radius:10px;color:#fff}
+.chat-wc .chat-app svg{background:#07c160}
+.chat-ms .chat-app svg{background:linear-gradient(135deg,#0a7cff,#a033ff 70%,#ff5280)}
+.chat-app b{display:block;font-size:14.5px;font-weight:600}
+.chat-app small{display:block;font-size:12px;color:var(--ink-soft)}
+.chat-app:hover b{text-decoration:underline}
+.chat-qr{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#fff}
+.chat-wa{display:block;margin-top:12px;text-align:center;font-size:13px;color:var(--ink-soft)}
+.chat-wa:hover{color:var(--h2-ink,#06293b);text-decoration:underline}
+@media (max-width:640px){
+  .chat-panel{right:16px;bottom:78px;padding:16px}
+}
+.has-bookbar .chat-panel{bottom:96px}

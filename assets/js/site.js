@@ -276,6 +276,18 @@
     [document.querySelector('#booking .bk2-card'), document.querySelector('footer')].forEach(function(el){ if(el) waIO.observe(el); });
   }
 
+  // chat button opens a small panel: WeChat and Messenger, each with its QR code
+  var chatBtn = document.getElementById('chatBtn'), chatPanel = document.getElementById('chatPanel');
+  if(chatBtn && chatPanel){
+    var chatSet = function(open){ chatPanel.hidden = !open; chatBtn.setAttribute('aria-expanded', open); if(open) chatPanel.querySelector('.chat-x').focus(); };
+    chatBtn.addEventListener('click', function(){ chatSet(chatPanel.hidden); });
+    chatPanel.querySelector('.chat-x').addEventListener('click', function(){ chatSet(false); chatBtn.focus(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !chatPanel.hidden){ chatSet(false); chatBtn.focus(); } });
+    document.addEventListener('click', function(e){ if(!chatPanel.hidden && !chatPanel.contains(e.target) && !chatBtn.contains(e.target)) chatSet(false); });
+    // until the real Messenger link is filled in, the button does nothing
+    [].forEach.call(chatPanel.querySelectorAll('a[href="#"]'), function(l){ l.addEventListener('click', function(e){ e.preventDefault(); }); });
+  }
+
   var topBtn = document.querySelector('.top-fab');
   if(topBtn) topBtn.addEventListener('click', function(e){ e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); });
 
