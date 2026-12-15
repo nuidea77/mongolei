@@ -2322,3 +2322,27 @@ button.wa{border:0;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 @media (max-width:640px){.p-about .prose{padding:20px 16px;border-radius:20px}}
 .p-about .doc-grid{grid-template-columns:270px minmax(0,1fr);gap:clamp(24px,3vw,40px)}
 @media (max-width:1000px){.p-about .doc-grid{grid-template-columns:1fr}}
+
+/* ===== Footer bottom line: copyright left, legal links right ===== */
+.ft-bottom .ft-copy{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0}
+.ft-bottom .ft-copy .dev{margin-left:0;text-align:left}
+.ft-legal{display:flex;flex-wrap:wrap;gap:4px 28px}
+.ft-legal a{padding:6px 0;color:inherit}
+.ft2 .ft-legal a:hover{color:#06293b;text-decoration:underline;text-underline-offset:4px}
+.ft .ft-bottom{padding-bottom:72px} /* clear of the fixed chat button */
+@media (max-width:680px){.ft-bottom{gap:16px}.ft-legal{gap:2px 24px}.ft-legal a{padding:10px 0}}
+
+/* ===== FAQ ===== */
+.faq{display:grid;gap:clamp(40px,5vw,72px)}
+.faq-g{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px clamp(24px,5vw,72px);align-items:start}
+.home2 main .faq-g h2{margin:0;font-family:var(--sans);font-size:clamp(1.35rem,2vw,1.75rem);font-weight:600;letter-spacing:-.03em;line-height:1.2;color:var(--h2-ink)}
+.faq-q{border-bottom:1px solid var(--line)}
+.faq-q:first-child{border-top:1px solid var(--line)}
+.faq-q summary{position:relative;display:block;padding:20px 48px 20px 0;font-size:17px;font-weight:600;line-height:1.4;color:var(--h2-ink);list-style:none;cursor:pointer}
+.faq-q summary::-webkit-details-marker{display:none}
+.faq-q summary::after{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.faq-q[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+.faq-a{max-width:68ch;padding:0 48px 22px 0;color:var(--ink-soft);line-height:1.7}
+.faq-a p{margin:0}
+.faq-a a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.faq-g{grid-template-columns:1fr}.faq-a{padding-right:0}}

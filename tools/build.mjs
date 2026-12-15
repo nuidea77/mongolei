@@ -10,6 +10,7 @@
 //
 // content/site.json   texts copied word for word from mongoleitour.com (EN + DE)
 // content/tours.json  category, places, activities and stays of each tour
+import { FAQ, PRIVACY, REFUND } from '../content/legal.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -492,6 +493,7 @@ const DOCS = [
   ['seasons/winter', 'about_winter', 'Seasons']
 ];
 const SEASONS = [['Spring', '/seasons/spring/'], ['Summer', '/seasons/summer/'], ['Autumn', '/seasons/autumn/'], ['Winter', '/seasons/winter/']];
+const LEGAL = [['FAQ', '/faq/'], ['Privacy Policy', '/privacy/'], ['Terms of Service', '/terms/'], ['Refund Policy', '/refund/']];
 /* About Us: the same words as the old page, laid out as an intro, three cards, a few numbers and the team card */
 function aboutUs(p) {
   const part = l => { const h = p[l].html, ps = [...h.split('<h2>')[1].matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m => m[1].trim());
@@ -541,8 +543,30 @@ for (const [dir, src, eyebrow] of DOCS) {
     desc: firstText(p.en.html),
     hero: img,
     cls: src === 'about_list' ? 'p-about' : src === 'news_about' ? 'p-us' : '',
-    main: `${hero({ img, eyebrow, crumbs: eyebrow ? [['Seasons', '/#seasons']] : [], h1: bi(p.en.title, p.de.title) })}${eyebrow ? subnav(SEASONS, `/${dir}/`) : ''}
+    main: `${hero({ img, eyebrow, crumbs: eyebrow ? [['Seasons', '/#seasons']] : [], h1: bi(p.en.title, p.de.title) })}${eyebrow ? subnav(SEASONS, `/${dir}/`) : dir === 'terms' ? subnav(LEGAL, '/terms/') : ''}
 ${src === 'news_about' ? aboutUs(p) : doc({ en: p.en.html, de: p.de.html, wide: src !== 'reservations_terms', post: src === 'about_list' ? aboutMarkup : undefined })}`
+  });
+}
+
+/* ---------- FAQ, privacy, refund: texts in content/legal.mjs ---------- */
+{
+  const img = '/assets/img/header/lnZd6CJf6GAo9To3mRhgKBO0DRZgpuVc6EyONVmB.jpg';
+  for (const [dir, p] of [['privacy', PRIVACY], ['refund', REFUND]]) page({
+    file: `${dir}/index.html`, title: p.title, desc: firstText(p.en), hero: img, cls: 'p-legal',
+    main: `${hero({ img, h1: bi(p.title.en, p.title.de) })}${subnav(LEGAL, `/${dir}/`)}
+${doc({ en: p.en, de: p.de })}`
+  });
+  page({
+    file: 'faq/index.html', title: FAQ.title, desc: 'Booking, payment, cancellation and travelling in Mongolia: short answers to the questions our guests ask most.', hero: img, cls: 'p-legal',
+    main: `${hero({ img, h1: bi(FAQ.title.en, FAQ.title.de) })}${subnav(LEGAL, '/faq/')}
+<section class="doc"><div class="wrap faq">${FAQ.groups.map(g => `
+  <div class="faq-g">
+    <h2>${bi(g.en, g.de)}</h2>
+    <div>${g.items.map(q => `
+      <details class="faq-q"><summary>${bi(q.en[0], q.de[0])}</summary><div class="faq-a">${biBlock(q.en[1], q.de[1])}</div></details>`).join('')}
+    </div>
+  </div>`).join('')}
+</div></section>`
   });
 }
 
