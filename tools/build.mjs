@@ -779,8 +779,6 @@ ${MORE(SEC('signature'), '/tours/?cat=signature', 'All signature tours')}
 
 ${SEC('seasons')}
 
-${MORE(SEC('stay'), '/stay/', 'All accommodation')}
-
 <section class="h2-sec h2-blog" id="blog">
   <div class="wrap">
     <div class="h2-head">
