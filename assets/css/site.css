@@ -2324,7 +2324,7 @@ button.wa{border:0;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 @media (max-width:1000px){.p-about .doc-grid{grid-template-columns:1fr}}
 
 /* ===== Footer bottom line: copyright left, legal links right ===== */
-.ft-bottom .ft-copy{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0}
+.ft-bottom .ft-copy{display:grid;gap:6px;margin:0}
 .ft-bottom .ft-copy .dev{margin-left:0;text-align:left}
 .ft-legal{display:flex;flex-wrap:wrap;gap:4px 28px}
 .ft-legal a{padding:6px 0;color:inherit}
