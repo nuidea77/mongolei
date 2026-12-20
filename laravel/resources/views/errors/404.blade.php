@@ -2,7 +2,7 @@
     $seg = request()->segment(1);
     if (in_array($seg, ['de', 'ko'], true)) { app()->setLocale($seg); }
 @endphp
-@extends('site.layout', ['title' => __('Page not found').' — Mongolei Tour', 'hero' => \App\Http\Controllers\Site\PageController::DEFAULT_HERO])
+@extends('site.layout', ['title' => __('Page not found').' — Mongolei Tour', 'hero' => \App\Http\Controllers\Site\PageController::DEFAULT_HERO, 'noindex' => true])
 @section('main')
 @include('site.partials.hero', ['img' => \App\Http\Controllers\Site\PageController::DEFAULT_HERO, 'h1' => __('Page not found')])
 <section class="doc">

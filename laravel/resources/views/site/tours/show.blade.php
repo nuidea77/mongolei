@@ -1,7 +1,10 @@
-@extends('site.layout', ['title' => $tour->tr('title').' — Mongolei Tour', 'description' => \App\Support\Content::firstText($tour->tr('overview')), 'hero' => $tour->hero_image, 'bodyClass' => 'inner has-bookbar no-hero home2 hdr-w t2', 'solid' => true])
+@extends('site.layout', ['title' => $tour->tr('title').' — Mongolei Tour', 'description' => \App\Support\Content::firstText($tour->tr('overview')) ?: \App\Support\Content::firstText($tour->tr('summary')) ?: \App\Support\Content::firstText($tour->tr('details')), 'hero' => $tour->hero_image, 'bodyClass' => 'inner has-bookbar no-hero home2 hdr-w t2', 'solid' => true])
 @php($I = config('site.icons'))
 @php($pics = $tour->images())
 @php($bookUrl = lroute('home').'?tour='.urlencode($tour->slug).'#booking')
+@push('jsonld')
+@include('site.partials.tour-jsonld')
+@endpush
 @section('main')
 <section class="tpage">
   <div class="wrap tpage-grid">
@@ -13,7 +16,7 @@
       <div class="tmeta"><button class="tpill" type="button" id="tshare" data-done="{{ __('Link copied') }}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.5" r="2.3"/><circle cx="5" cy="10" r="2.3"/><circle cx="15" cy="15.5" r="2.3"/><path d="M7 9l6-3.4M7 11l6 3.4"/></svg><span>{{ __('Share') }}</span></button><a class="tpill" href="{{ $site['wa_url'] }}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l1.2-3.6A7 7 0 1 1 7 16.2L3 17z"/></svg><span>{{ __('Ask on WhatsApp') }}</span></a></div>
 
       <div class="tgal" id="tgal">
-        <div class="tgal-main">@foreach ($pics as $p)<img{!! $loop->first ? ' class="on"' : ' loading="lazy"' !!} src="{{ img_url($p) }}" alt="">@endforeach
+        <div class="tgal-main">@foreach ($pics as $p)<img{!! $loop->first ? ' class="on"' : ' loading="lazy"' !!} src="{{ img_url($p) }}" alt="{{ $tour->tr('title') }} – {{ __('Photo :n', ['n' => $loop->iteration]) }}">@endforeach
 @if (count($pics) > 1)
           <button class="tgal-nav prev" type="button" aria-label="{{ __('Previous photo') }}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
           <button class="tgal-nav next" type="button" aria-label="{{ __('Next photo') }}">{!! $I['arrow'] !!}</button>

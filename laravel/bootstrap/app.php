@@ -16,6 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'locale' => \App\Http\Middleware\SetLocale::class,
             'admin' => \App\Http\Middleware\AdminOnly::class,
         ]);
+        $middleware->prepend(\App\Http\Middleware\RemoveTrailingSlash::class);
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {

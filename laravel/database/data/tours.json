@@ -5,7 +5,7 @@
   "is_popular": true,
   "title": {
    "en": "Naadam Tour",
-   "de": "Naadam Tour",
+   "de": "Naadam-Festival-Reise",
    "ko": "나담 축제 투어"
   },
   "summary": {
@@ -464,7 +464,7 @@
   "is_popular": true,
   "title": {
    "en": "Excursion into the Land of the Tsaatans",
-   "de": "Excursion into the Land of the Tsaatans",
+   "de": "Ausflug ins Land der Tsaatan",
    "ko": "차탕족의 땅으로 떠나는 여행"
   },
   "summary": {
@@ -774,7 +774,7 @@
   "is_popular": true,
   "title": {
    "en": "Grand Mongolia & Eagle Festival Adventure",
-   "de": "Tägiges großes Mongolei-Abenteuer & Adlerfestival",
+   "de": "Großes Mongolei-Abenteuer & Adlerfestival",
    "ko": "그랜드 몽골 & 독수리 축제 어드벤처"
   },
   "summary": {
@@ -1171,7 +1171,7 @@
   "is_popular": true,
   "title": {
    "en": "Heart of Mongolia Adventure",
-   "de": "Heart of Mongolia Adventure",
+   "de": "Abenteuer im Herzen der Mongolei",
    "ko": "몽골의 심장부 어드벤처"
   },
   "summary": {
@@ -1447,7 +1447,7 @@
   "is_popular": true,
   "title": {
    "en": "Journey Through Eastern Mongolia",
-   "de": "Journey Through Eastern Mongolia",
+   "de": "Reise durch die Ostmongolei",
    "ko": "몽골 동부 대장정"
   },
   "summary": {
@@ -1741,7 +1741,7 @@
   "is_popular": true,
   "title": {
    "en": "Grand Adventure – Nature & Experience Journey",
-   "de": "Grand Adventure – Nature & Experience Journey",
+   "de": "Großes Abenteuer – Natur- & Erlebnisreise",
    "ko": "몽골 대모험 – 자연 & 체험 여행"
   },
   "summary": {
@@ -2199,7 +2199,7 @@
   "is_popular": false,
   "title": {
    "en": "Gobi Desert Highlights",
-   "de": "Gobi Desert Highlights",
+   "de": "Höhepunkte der Wüste Gobi",
    "ko": "고비 사막 하이라이트"
   },
   "summary": {
@@ -2437,7 +2437,7 @@
   "is_popular": false,
   "title": {
    "en": "Nomadic Tour",
-   "de": "Nomaden Reise",
+   "de": "Nomadenreise",
    "ko": "유목민 투어"
   },
   "summary": {
@@ -2707,7 +2707,7 @@
   "is_popular": false,
   "title": {
    "en": "Grand Journey Through Eastern & Northern Mongolia",
-   "de": "Grand Journey Through Eastern & Northern Mongolia",
+   "de": "Große Reise durch die Ost- & Nordmongolei",
    "ko": "동부·북부 몽골 대장정"
   },
   "summary": {
@@ -3751,7 +3751,7 @@
   "is_popular": false,
   "title": {
    "en": "Ice Festival Trip in Mongolia",
-   "de": "Ice Festival Reise in der Mongolei",
+   "de": "Reise zum Eisfestival in der Mongolei",
    "ko": "몽골 얼음 축제 여행"
   },
   "summary": {
@@ -3933,7 +3933,7 @@
   "is_popular": false,
   "title": {
    "en": "Eagle Festival Trip",
-   "de": "Eagle Festival Trip",
+   "de": "Reise zum Adlerfestival",
    "ko": "독수리 축제 여행"
   },
   "summary": {
@@ -4312,7 +4312,7 @@
   "is_popular": false,
   "title": {
    "en": "Bayan Khangai Eco Tour",
-   "de": "Bayan Khangai Eco Tour",
+   "de": "Bayan-Khangai-Ökotour",
    "ko": "바양 항가이 에코 투어"
   },
   "summary": {
