@@ -154,7 +154,7 @@ export function tourForm(state) {
             this.days.push({ key: key(), label: String(n), title: tri(), body: tri() });
         },
         removeDay(i) {
-            if (confirm('Энэ өдрийг устгах уу?')) this.days.splice(i, 1);
+            if (confirm('Delete this day?')) this.days.splice(i, 1);
         },
         moveDay(i, d) {
             const j = i + d;

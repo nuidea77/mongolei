@@ -7,11 +7,11 @@
             <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
                 <span x-text="tag"></span>
                 <input type="hidden" name="{{ $name }}[]" :value="tag">
-                <button type="button" class="text-slate-400 hover:text-red-600" @click.stop="remove(i)" title="Хасах">✕</button>
+                <button type="button" class="text-slate-400 hover:text-red-600" @click.stop="remove(i)" title="Remove">✕</button>
             </span>
         </template>
         <input x-ref="input" type="text" x-model="text" list="{{ $listId }}" @keydown="key($event)" @change="if (options.includes(text)) add()" @blur="add()"
-               class="min-w-24 flex-1 border-0 p-0.5 text-sm focus:outline-none focus:ring-0" placeholder="нэмэх…">
+               class="min-w-24 flex-1 border-0 p-0.5 text-sm focus:outline-none focus:ring-0" placeholder="add…">
         {{-- an empty value so the field is sent even with no tags --}}
         <input type="hidden" name="{{ $name }}[]" value="">
     </div>

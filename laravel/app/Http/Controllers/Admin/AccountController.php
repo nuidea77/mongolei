@@ -36,6 +36,6 @@ class AccountController extends Controller
         }
         $user->save();
 
-        return redirect()->route('admin.account.edit')->with('success', 'Бүртгэлийн мэдээлэл хадгалагдлаа.');
+        return redirect()->route('admin.account.edit')->with('success', 'Account details saved.');
     }
 }

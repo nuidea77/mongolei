@@ -83,6 +83,6 @@ class UiStringController extends Controller
             $changed++;
         }
 
-        return back()->with('success', $changed ? "$changed текст хадгалагдлаа." : 'Өөрчлөлт байхгүй байна.');
+        return back()->with('success', $changed ? "$changed texts saved." : 'Nothing changed.');
     }
 }

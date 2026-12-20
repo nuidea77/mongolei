@@ -1,5 +1,5 @@
 @extends('admin.layouts.app')
-@section('title', $page->exists ? 'Хуудас засах' : 'Шинэ хуудас')
+@section('title', $page->exists ? 'Edit page' : 'New page')
 @section('content')
 @php
     $input = 'block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200';
@@ -9,23 +9,23 @@
     @csrf
     @if ($page->exists) @method('PUT') @endif
     <div class="sticky top-16 z-10 -mx-4 flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-100/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
-        <a href="{{ route('admin.pages.index', ['type' => $page->type]) }}" class="text-sm text-slate-500 hover:text-slate-900">← {{ $labels[$page->type] ?? 'Хуудас' }}</a>
-        <h2 class="min-w-0 flex-1 truncate font-semibold">{{ $page->trRaw('title', 'en') ?: 'Шинэ хуудас' }}</h2>
+        <a href="{{ route('admin.pages.index', ['type' => $page->type]) }}" class="text-sm text-slate-500 hover:text-slate-900">← {{ $labels[$page->type] ?? 'Pages' }}</a>
+        <h2 class="min-w-0 flex-1 truncate font-semibold">{{ $page->trRaw('title', 'en') ?: 'New page' }}</h2>
         <div class="ml-auto flex items-center gap-3">
             @include('admin.partials.lang-switch')
-            <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">Хадгалах</button>
+            <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">Save</button>
         </div>
     </div>
     <div class="grid gap-5 xl:grid-cols-3">
         <section class="{{ $card }} space-y-4 xl:col-span-2">
-            @include('admin.partials.tr-input', ['name' => 'title', 'label' => 'Гарчиг', 'values' => $page->title, 'required' => true])
-            @include('admin.partials.tr-input', ['name' => 'excerpt', 'label' => 'Товч тайлбар', 'values' => $page->excerpt, 'type' => 'textarea', 'rows' => 3])
-            @include('admin.partials.tr-editor', ['name' => 'body', 'label' => 'Агуулга', 'values' => $page->body])
+            @include('admin.partials.tr-input', ['name' => 'title', 'label' => 'Title', 'values' => $page->title, 'required' => true])
+            @include('admin.partials.tr-input', ['name' => 'excerpt', 'label' => 'Excerpt', 'values' => $page->excerpt, 'type' => 'textarea', 'rows' => 3])
+            @include('admin.partials.tr-editor', ['name' => 'body', 'label' => 'Content', 'values' => $page->body])
         </section>
         <div class="space-y-5">
             <section class="{{ $card }} space-y-3">
                 <div>
-                    <label class="mb-1 block text-sm font-medium text-slate-700">Төрөл</label>
+                    <label class="mb-1 block text-sm font-medium text-slate-700">Type</label>
                     <select name="type" class="{{ $input }}">
                         @foreach ($labels as $t => $label)
                             <option value="{{ $t }}" @selected(old('type', $page->type) === $t)>{{ $label }}</option>
@@ -34,20 +34,20 @@
                     @error('type')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label class="mb-1 block text-sm font-medium text-slate-700">Slug (хаяг)</label>
-                    <input type="text" name="slug" value="{{ old('slug', $page->slug) }}" placeholder="англи гарчгаас автоматаар" class="{{ $input }} {{ $errors->has('slug') ? 'border-red-400' : '' }}">
+                    <label class="mb-1 block text-sm font-medium text-slate-700">Slug (address)</label>
+                    <input type="text" name="slug" value="{{ old('slug', $page->slug) }}" placeholder="automatic from the English title" class="{{ $input }} {{ $errors->has('slug') ? 'border-red-400' : '' }}">
                     @error('slug')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label class="mb-1 block text-sm font-medium text-slate-700">Эрэмбэ</label>
+                    <label class="mb-1 block text-sm font-medium text-slate-700">Order</label>
                     <input type="number" min="0" name="sort" value="{{ old('sort', $page->sort) }}" class="{{ $input }}">
                     @error('sort')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                 </div>
-                <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_published" value="1" @checked(old('is_published', $page->is_published)) class="rounded border-slate-300"> Нийтлэгдсэн</label>
-                <button type="submit" class="w-full rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">Хадгалах</button>
+                <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_published" value="1" @checked(old('is_published', $page->is_published)) class="rounded border-slate-300"> Published</label>
+                <button type="submit" class="w-full rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">Save</button>
             </section>
             <section class="{{ $card }}">
-                @include('admin.partials.image-field', ['name' => 'hero_image', 'label' => 'Нүүр зураг', 'value' => old('hero_image', $page->hero_image)])
+                @include('admin.partials.image-field', ['name' => 'hero_image', 'label' => 'Main image', 'value' => old('hero_image', $page->hero_image)])
             </section>
         </div>
     </div>

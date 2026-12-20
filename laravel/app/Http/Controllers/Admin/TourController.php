@@ -50,7 +50,7 @@ class TourController extends Controller
         $tour = new Tour;
         $this->save($request, $tour);
 
-        return redirect()->route('admin.tours.edit', $tour)->with('success', 'Аялал нэмэгдлээ.');
+        return redirect()->route('admin.tours.edit', $tour)->with('success', 'Tour added.');
     }
 
     public function edit(Tour $tour)
@@ -65,12 +65,12 @@ class TourController extends Controller
             $field = $request->input('toggle');
             $tour->update([$field => ! $tour->{$field}]);
 
-            return back()->with('success', '"'.$tour->tr('title', 'en').'" шинэчлэгдлээ.');
+            return back()->with('success', '"'.$tour->tr('title', 'en').'" updated.');
         }
 
         $this->save($request, $tour);
 
-        return redirect()->route('admin.tours.edit', $tour)->with('success', 'Аялал хадгалагдлаа.');
+        return redirect()->route('admin.tours.edit', $tour)->with('success', 'Tour saved.');
     }
 
     public function destroy(Tour $tour)
@@ -78,7 +78,7 @@ class TourController extends Controller
         $title = $tour->trRaw('title', 'en');
         $tour->delete();
 
-        return redirect()->route('admin.tours.index')->with('success', '"'.$title.'" аялал устгагдлаа.');
+        return redirect()->route('admin.tours.index')->with('success', 'Tour "'.$title.'" deleted.');
     }
 
     public function duplicate(Tour $tour)
@@ -86,7 +86,7 @@ class TourController extends Controller
         $copy = DB::transaction(function () use ($tour) {
             $copy = $tour->replicate();
             $title = $tour->title ?? [];
-            $title['en'] = ($title['en'] ?? '').' (хуулбар)';
+            $title['en'] = ($title['en'] ?? '').' (copy)';
             $copy->title = $title;
             $copy->slug = $this->uniqueSlug($tour->slug.'-copy');
             $copy->is_published = false;
@@ -98,7 +98,7 @@ class TourController extends Controller
             return $copy;
         });
 
-        return redirect()->route('admin.tours.edit', $copy)->with('success', 'Аяллын хуулбар үүслээ (нийтлэгдээгүй).');
+        return redirect()->route('admin.tours.edit', $copy)->with('success', 'Tour copy created (not published).');
     }
 
     protected function form(Tour $tour)
@@ -204,9 +204,9 @@ class TourController extends Controller
             'gallery.*' => ['nullable', 'string', 'max:500'],
             'sort' => ['nullable', 'integer', 'min:0'],
         ], [
-            'itinerary.*.label' => 'Өдрийн дугаар',
-            'price_options.sizes.*.n' => 'Хүний тоо',
-            'summary.*' => 'Товч тайлбар',
+            'itinerary.*.label' => 'Day number',
+            'price_options.sizes.*.n' => 'Travellers',
+            'summary.*' => 'Excerpt',
         ]);
 
         $slug = $data['slug'] ?: $this->uniqueSlug(Str::slug($data['title']['en']) ?: 'tour', $tour->id);

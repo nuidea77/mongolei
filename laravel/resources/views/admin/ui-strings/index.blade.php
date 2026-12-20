@@ -1,14 +1,14 @@
 @extends('admin.layouts.app')
-@section('title', 'Интерфейсийн текст')
+@section('title', 'Interface texts')
 @section('content')
 <div class="mb-4 rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900">
-    Сайтын товч, гарчиг зэрэг богино текстүүд. Саарал текст нь файлд байгаа анхны орчуулга; талбарт бичвэл тэр нь давуу эрхтэй болно.
-    Бүх талбарыг хоосолбол анхны текст рүү буцна.
+    Short texts of the site such as buttons and headings. Grey text is the original translation from the files; what you type in a field takes its place.
+    Empty all fields to go back to the original text.
 </div>
 <form method="GET" class="mb-4 flex flex-wrap items-center gap-2">
-    <input type="search" name="q" value="{{ $q }}" placeholder="Түлхүүр эсвэл орчуулгаар хайх…" class="w-full max-w-sm rounded-lg border border-slate-300 px-3 py-2 text-sm">
-    <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="filter" value="changed" @checked($only) onchange="this.form.submit()"> Зөвхөн өөрчилсөн ({{ $changedCount }})</label>
-    <button class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50">Хайх</button>
+    <input type="search" name="q" value="{{ $q }}" placeholder="Search key or translation…" class="w-full max-w-sm rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="filter" value="changed" @checked($only) onchange="this.form.submit()"> Changed only ({{ $changedCount }})</label>
+    <button class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50">Search</button>
 </form>
 
 <form method="POST" action="{{ route('admin.ui-strings.update') }}" x-data="i18nForm()" novalidate>
@@ -17,7 +17,7 @@
         <div class="overflow-x-auto">
             <table class="min-w-full text-sm">
                 <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
-                    <tr><th class="w-1/4 px-3 py-3">Англи (түлхүүр)</th><th class="px-3 py-3">EN өөрчлөлт</th><th class="px-3 py-3">DE</th><th class="px-3 py-3">KR</th></tr>
+                    <tr><th class="w-1/4 px-3 py-3">English (key)</th><th class="px-3 py-3">EN change</th><th class="px-3 py-3">DE</th><th class="px-3 py-3">KR</th></tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($rows as $i => $row)
@@ -35,7 +35,7 @@
                             @endforeach
                         </tr>
                     @empty
-                        <tr><td colspan="4" class="px-4 py-10 text-center text-slate-500">Текст олдсонгүй.</td></tr>
+                        <tr><td colspan="4" class="px-4 py-10 text-center text-slate-500">No texts found.</td></tr>
                     @endforelse
                 </tbody>
             </table>
@@ -43,7 +43,7 @@
     </div>
     <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex-1">{{ $rows->links() }}</div>
-        <button type="submit" class="rounded-lg bg-slate-900 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-700">Хадгалах</button>
+        <button type="submit" class="rounded-lg bg-slate-900 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-700">Save</button>
     </div>
 </form>
 @endsection

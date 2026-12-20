@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin\Concerns;
 use App\Support\HtmlSanitizer;
 use Illuminate\Http\Request;
 
-/** validation with Mongolian messages and helpers for the {"en","de","ko"} inputs of the admin forms */
+/** validation messages and helpers for the {"en","de","ko"} inputs of the admin forms */
 trait AdminHelpers
 {
     protected const LANGS = ['en', 'de', 'ko'];
@@ -13,41 +13,41 @@ trait AdminHelpers
     protected function mnMessages(): array
     {
         return [
-            'required' => ':attribute талбарыг бөглөнө үү.',
-            'required_with' => ':attribute талбарыг бөглөнө үү.',
-            'string' => ':attribute текст байх ёстой.',
-            'max' => ':attribute хэт урт байна (дээд тал нь :max).',
-            'max.file' => ':attribute файлын хэмжээ :max KB-аас хэтрэхгүй байх ёстой.',
-            'min' => ':attribute хамгийн багадаа :min байх ёстой.',
-            'integer' => ':attribute бүхэл тоо байх ёстой.',
-            'numeric' => ':attribute тоо байх ёстой.',
-            'boolean' => ':attribute буруу утгатай байна.',
-            'array' => ':attribute буруу хэлбэртэй байна.',
-            'email' => ':attribute зөв имэйл хаяг байх ёстой.',
-            'unique' => 'Ийм :attribute аль хэдийн бүртгэлтэй байна.',
-            'in' => ':attribute буруу утгатай байна.',
-            'image' => ':attribute зураг байх ёстой.',
-            'mimes' => ':attribute нь :values төрлийн файл байх ёстой.',
-            'regex' => ':attribute буруу хэлбэртэй байна.',
-            'alpha_dash' => ':attribute зөвхөн латин үсэг, тоо, зураас агуулна.',
-            'confirmed' => ':attribute давтан оруулсантай таарахгүй байна.',
-            'current_password' => 'Одоогийн нууц үг буруу байна.',
-            'url' => ':attribute зөв холбоос байх ёстой.',
-            'uploaded' => ':attribute файлыг хуулж чадсангүй.',
-            'file' => ':attribute файл байх ёстой.',
+            'required' => 'The :attribute field is required.',
+            'required_with' => 'The :attribute field is required.',
+            'string' => 'The :attribute must be text.',
+            'max' => 'The :attribute is too long (max :max).',
+            'max.file' => 'The :attribute may not be larger than :max KB.',
+            'min' => 'The :attribute must be at least :min.',
+            'integer' => 'The :attribute must be a whole number.',
+            'numeric' => 'The :attribute must be a number.',
+            'boolean' => 'The :attribute has an invalid value.',
+            'array' => 'The :attribute has an invalid format.',
+            'email' => 'The :attribute must be a valid email address.',
+            'unique' => 'This :attribute is already taken.',
+            'in' => 'The :attribute has an invalid value.',
+            'image' => 'The :attribute must be an image.',
+            'mimes' => 'The :attribute must be a file of type: :values.',
+            'regex' => 'The :attribute has an invalid format.',
+            'alpha_dash' => 'The :attribute may only contain Latin letters, numbers and dashes.',
+            'confirmed' => 'The :attribute confirmation does not match.',
+            'current_password' => 'The current password is wrong.',
+            'url' => 'The :attribute must be a valid URL.',
+            'uploaded' => 'The :attribute could not be uploaded.',
+            'file' => 'The :attribute must be a file.',
         ];
     }
 
     protected function mnAttributes(): array
     {
         return [
-            'slug' => 'Slug (хаяг)', 'title.en' => 'Гарчиг (EN)', 'title.de' => 'Гарчиг (DE)', 'title.ko' => 'Гарчиг (KR)',
-            'question.en' => 'Асуулт (EN)', 'answer.en' => 'Хариулт (EN)', 'group.en' => 'Бүлэг (EN)',
-            'days' => 'Өдөр', 'nights' => 'Шөнө', 'price_from' => 'Үнэ (-аас)', 'sort' => 'Эрэмбэ',
-            'type' => 'Төрөл', 'email' => 'Имэйл', 'name' => 'Нэр', 'password' => 'Шинэ нууц үг',
-            'current_password' => 'Одоогийн нууц үг', 'file' => 'Файл', 'status' => 'Төлөв',
-            'itinerary.*.label' => 'Өдрийн дугаар', 'hero_image' => 'Нүүр зураг', 'gallery.*' => 'Зураг',
-            'contact.email' => 'Имэйл', 'contact.phone' => 'Утас',
+            'slug' => 'Slug (address)', 'title.en' => 'Title (EN)', 'title.de' => 'Title (DE)', 'title.ko' => 'Title (KR)',
+            'question.en' => 'Question (EN)', 'answer.en' => 'Answer (EN)', 'group.en' => 'Group (EN)',
+            'days' => 'Days', 'nights' => 'Nights', 'price_from' => 'Price from', 'sort' => 'Order',
+            'type' => 'Type', 'email' => 'Email', 'name' => 'Name', 'password' => 'New password',
+            'current_password' => 'Current password', 'file' => 'File', 'status' => 'Status',
+            'itinerary.*.label' => 'Day number', 'hero_image' => 'Main image', 'gallery.*' => 'Image',
+            'contact.email' => 'Email', 'contact.phone' => 'Phone',
         ];
     }
 

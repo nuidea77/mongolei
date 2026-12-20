@@ -1,17 +1,17 @@
 @if ($paginator->hasPages())
-    <nav role="navigation" aria-label="Хуудаслалт" class="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
+    <nav role="navigation" aria-label="Pagination" class="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
         <p class="text-slate-500">
             @if (method_exists($paginator, 'total'))
-                Нийт {{ $paginator->total() }}-аас {{ $paginator->firstItem() }}–{{ $paginator->lastItem() }}
+                {{ $paginator->firstItem() }}–{{ $paginator->lastItem() }} of {{ $paginator->total() }}
             @else
-                {{ $paginator->currentPage() }}-р хуудас
+                Page {{ $paginator->currentPage() }}
             @endif
         </p>
         <div class="flex flex-wrap items-center gap-1">
             @if ($paginator->onFirstPage())
-                <span class="rounded-md border border-slate-200 px-3 py-1.5 text-slate-300">‹ Өмнөх</span>
+                <span class="rounded-md border border-slate-200 px-3 py-1.5 text-slate-300">‹ Previous</span>
             @else
-                <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="rounded-md border border-slate-200 bg-white px-3 py-1.5 hover:bg-slate-50">‹ Өмнөх</a>
+                <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="rounded-md border border-slate-200 bg-white px-3 py-1.5 hover:bg-slate-50">‹ Previous</a>
             @endif
 
             @isset($elements)
@@ -32,9 +32,9 @@
             @endisset
 
             @if ($paginator->hasMorePages())
-                <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="rounded-md border border-slate-200 bg-white px-3 py-1.5 hover:bg-slate-50">Дараах ›</a>
+                <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="rounded-md border border-slate-200 bg-white px-3 py-1.5 hover:bg-slate-50">Next ›</a>
             @else
-                <span class="rounded-md border border-slate-200 px-3 py-1.5 text-slate-300">Дараах ›</span>
+                <span class="rounded-md border border-slate-200 px-3 py-1.5 text-slate-300">Next ›</span>
             @endif
         </div>
     </nav>

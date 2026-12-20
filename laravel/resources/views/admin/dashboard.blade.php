@@ -1,5 +1,5 @@
 @extends('admin.layouts.app')
-@section('title', 'Хянах самбар')
+@section('title', 'Dashboard')
 @section('content')
 <div class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
     @foreach ($stats as $s)
@@ -11,24 +11,24 @@
 </div>
 
 <div class="mt-6 flex flex-wrap gap-2">
-    <a href="{{ route('admin.tours.create') }}" class="rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-700">+ Шинэ аялал</a>
-    <a href="{{ route('admin.pages.create', ['type' => 'blog']) }}" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50">+ Блог нийтлэл</a>
-    <a href="{{ route('admin.pages.create') }}" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50">+ Хуудас</a>
-    <a href="{{ route('admin.faqs.create') }}" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50">+ Асуулт</a>
-    <a href="{{ route('admin.settings.edit') }}" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50">Тохиргоо</a>
-    <a href="{{ route('admin.ui-strings.index') }}" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50">Интерфейсийн текст</a>
+    <a href="{{ route('admin.tours.create') }}" class="rounded-lg bg-slate-900 px-3 py-2 text-sm font-medium text-white hover:bg-slate-700">+ New tour</a>
+    <a href="{{ route('admin.pages.create', ['type' => 'blog']) }}" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50">+ Blog posts</a>
+    <a href="{{ route('admin.pages.create') }}" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50">+ Pages</a>
+    <a href="{{ route('admin.faqs.create') }}" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50">+ Question</a>
+    <a href="{{ route('admin.settings.edit') }}" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50">Settings</a>
+    <a href="{{ route('admin.ui-strings.index') }}" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50">Interface texts</a>
 </div>
 
 <div class="mt-6 grid gap-6 xl:grid-cols-3">
     <section class="rounded-xl border border-slate-200 bg-white shadow-sm xl:col-span-2">
         <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3">
-            <h2 class="font-semibold">Сүүлийн захиалгууд</h2>
-            <a href="{{ route('admin.bookings.index') }}" class="text-sm text-slate-500 hover:text-slate-900">Бүгдийг харах →</a>
+            <h2 class="font-semibold">Latest bookings</h2>
+            <a href="{{ route('admin.bookings.index') }}" class="text-sm text-slate-500 hover:text-slate-900">View all →</a>
         </div>
         <div class="overflow-x-auto">
             <table class="min-w-full text-sm">
                 <thead class="bg-slate-50 text-left text-xs uppercase text-slate-500">
-                    <tr><th class="px-4 py-2">Огноо</th><th class="px-4 py-2">Нэр</th><th class="px-4 py-2">Аялал</th><th class="px-4 py-2">Хүн</th><th class="px-4 py-2">Төлөв</th></tr>
+                    <tr><th class="px-4 py-2">Date</th><th class="px-4 py-2">Name</th><th class="px-4 py-2">Tours</th><th class="px-4 py-2">People</th><th class="px-4 py-2">Status</th></tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($bookings as $b)
@@ -40,7 +40,7 @@
                             <td class="px-4 py-2">@include('admin.partials.status-badge', ['status' => $b->status])</td>
                         </tr>
                     @empty
-                        <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">Захиалга алга байна.</td></tr>
+                        <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">No bookings yet.</td></tr>
                     @endforelse
                 </tbody>
             </table>
@@ -49,8 +49,8 @@
 
     <section class="rounded-xl border border-slate-200 bg-white shadow-sm">
         <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3">
-            <h2 class="font-semibold">Сүүлийн мессежүүд</h2>
-            <a href="{{ route('admin.messages.index') }}" class="text-sm text-slate-500 hover:text-slate-900">Бүгд →</a>
+            <h2 class="font-semibold">Latest messages</h2>
+            <a href="{{ route('admin.messages.index') }}" class="text-sm text-slate-500 hover:text-slate-900">All →</a>
         </div>
         <ul class="divide-y divide-slate-100">
             @forelse ($messages as $m)
@@ -65,7 +65,7 @@
                     </a>
                 </li>
             @empty
-                <li class="px-4 py-8 text-center text-sm text-slate-500">Мессеж алга байна.</li>
+                <li class="px-4 py-8 text-center text-sm text-slate-500">No messages yet.</li>
             @endforelse
         </ul>
     </section>

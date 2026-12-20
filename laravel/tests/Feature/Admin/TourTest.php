@@ -95,7 +95,7 @@ class TourTest extends AdminTestCase
 
         $this->post(route('admin.tours.store'), $this->payload(['slug' => 'naadam-tour']))->assertSessionHasErrors('slug');
         $this->post(route('admin.tours.store'), $this->payload(['title' => ['en' => '']]))->assertSessionHasErrors('title.en');
-        $this->assertStringContainsString('бөглөнө үү', session('errors')->first('title.en'));
+        $this->assertStringContainsString('is required', session('errors')->first('title.en'));
 
         // the form shows the old input again
         $this->get(route('admin.tours.create'))->assertOk()->assertSee('Dalanzadgad');

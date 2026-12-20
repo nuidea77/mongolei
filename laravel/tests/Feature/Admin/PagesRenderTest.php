@@ -46,7 +46,7 @@ class PagesRenderTest extends AdminTestCase
             $this->get($url)->assertOk();
         }
 
-        $this->get(route('admin.dashboard'))->assertSee('Захиалга')->assertSee('Anna')->assertSee('Сайт үзэх');
+        $this->get(route('admin.dashboard'))->assertSee('Bookings')->assertSee('Anna')->assertSee('View site');
         $this->get(route('admin.tours.edit', $tour))->assertSee('Naadam Tour KO')->assertSee('data-lang-switch', false);
     }
 

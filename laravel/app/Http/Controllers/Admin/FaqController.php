@@ -34,7 +34,7 @@ class FaqController extends Controller
         $faq = new Faq;
         $this->save($request, $faq);
 
-        return redirect()->route('admin.faqs.edit', $faq)->with('success', 'Асуулт нэмэгдлээ.');
+        return redirect()->route('admin.faqs.edit', $faq)->with('success', 'Question added.');
     }
 
     public function edit(Faq $faq)
@@ -46,14 +46,14 @@ class FaqController extends Controller
     {
         $this->save($request, $faq);
 
-        return redirect()->route('admin.faqs.edit', $faq)->with('success', 'Асуулт хадгалагдлаа.');
+        return redirect()->route('admin.faqs.edit', $faq)->with('success', 'Question saved.');
     }
 
     public function destroy(Faq $faq)
     {
         $faq->delete();
 
-        return redirect()->route('admin.faqs.index')->with('success', 'Асуулт устгагдлаа.');
+        return redirect()->route('admin.faqs.index')->with('success', 'Question deleted.');
     }
 
     protected function groups(): array

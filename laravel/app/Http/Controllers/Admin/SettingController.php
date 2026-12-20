@@ -12,7 +12,7 @@ class SettingController extends Controller
 {
     use AdminHelpers;
 
-    public const SEASONS = ['spring' => 'Хавар', 'summer' => 'Зун', 'autumn' => 'Намар', 'winter' => 'Өвөл'];
+    public const SEASONS = ['spring' => 'Spring', 'summer' => 'Summer', 'autumn' => 'Autumn', 'winter' => 'Winter'];
 
     public function edit()
     {
@@ -59,8 +59,8 @@ class SettingController extends Controller
             'home.seasons' => ['nullable', 'array'],
             'home.gallery' => ['nullable', 'array'],
         ], [
-            'contact.whatsapp' => 'WhatsApp', 'contact.map' => 'Газрын зураг', 'social.*' => 'Сошиал холбоос',
-            'contact.address.*' => 'Хаяг', 'home.hero_title.*' => 'Нүүрний гарчиг', 'home.hero_text.*' => 'Нүүрний текст',
+            'contact.whatsapp' => 'WhatsApp', 'contact.map' => 'Map', 'social.*' => 'Social links',
+            'contact.address.*' => 'Address', 'home.hero_title.*' => 'Home title', 'home.hero_text.*' => 'Home text',
         ]);
 
         $put = [
@@ -93,6 +93,6 @@ class SettingController extends Controller
             Setting::put($k, $v);
         }
 
-        return redirect()->route('admin.settings.edit')->with('success', 'Тохиргоо хадгалагдлаа.');
+        return redirect()->route('admin.settings.edit')->with('success', 'Settings saved.');
     }
 }

@@ -1,6 +1,6 @@
 {{--
     A text input in three languages; only the active language is shown.
-    @include('admin.partials.tr-input', ['name' => 'title', 'label' => 'Гарчиг', 'values' => [...], 'type' => 'text|textarea', 'required' => true])
+    @include('admin.partials.tr-input', ['name' => 'title', 'label' => 'Title', 'values' => [...], 'type' => 'text|textarea', 'required' => true])
 --}}
 @php
     $type = $type ?? 'text';
@@ -10,7 +10,7 @@
 <div class="space-y-1">
     <label class="flex items-center gap-2 text-sm font-medium text-slate-700">
         {{ $label }}
-        @if (! empty($required))<span class="text-red-500" title="Англи хэл дээр заавал">*</span>@endif
+        @if (! empty($required))<span class="text-red-500" title="Required in English">*</span>@endif
         <span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-slate-500" x-text="lang === 'ko' ? 'KR' : lang.toUpperCase()">EN</span>
     </label>
     @foreach (['en', 'de', 'ko'] as $l)

@@ -16,7 +16,7 @@ class UploadController extends Controller
         $request->headers->set('Accept', 'application/json');
         $this->validateMn($request, [
             'file' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:8192'],
-        ], ['file' => 'Зураг']);
+        ], ['file' => 'Image']);
 
         $file = $request->file('file');
         $ext = strtolower($file->guessExtension() ?: $file->getClientOriginalExtension() ?: 'jpg');

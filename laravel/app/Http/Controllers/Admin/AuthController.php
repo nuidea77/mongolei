@@ -22,11 +22,11 @@ class AuthController extends Controller
         $data = $this->validateMn($request, [
             'email' => ['required', 'email'],
             'password' => ['required', 'string'],
-        ], ['password' => 'Нууц үг']);
+        ], ['password' => 'Password']);
 
         $ok = Auth::attempt(['email' => $data['email'], 'password' => $data['password'], 'is_admin' => true], $request->boolean('remember'));
         if (! $ok) {
-            throw ValidationException::withMessages(['email' => 'Имэйл эсвэл нууц үг буруу байна.']);
+            throw ValidationException::withMessages(['email' => 'Wrong email or password.']);
         }
 
         $request->session()->regenerate();
@@ -40,6 +40,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('admin.login')->with('success', 'Та системээс гарлаа.');
+        return redirect()->route('admin.login')->with('success', 'You have been logged out.');
     }
 }

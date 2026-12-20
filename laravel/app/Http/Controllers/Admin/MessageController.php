@@ -31,6 +31,6 @@ class MessageController extends Controller
     {
         $message->delete();
 
-        return redirect()->route('admin.messages.index')->with('success', 'Мессеж устгагдлаа.');
+        return redirect()->route('admin.messages.index')->with('success', 'Message deleted.');
     }
 }

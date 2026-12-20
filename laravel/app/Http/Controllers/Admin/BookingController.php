@@ -12,7 +12,7 @@ class BookingController extends Controller
 {
     use AdminHelpers;
 
-    public const STATUS_LABELS = ['new' => 'Шинэ', 'contacted' => 'Холбогдсон', 'confirmed' => 'Баталгаажсан', 'cancelled' => 'Цуцлагдсан'];
+    public const STATUS_LABELS = ['new' => 'New', 'contacted' => 'Contacted', 'confirmed' => 'Confirmed', 'cancelled' => 'Cancelled'];
 
     public function index(Request $request)
     {
@@ -39,13 +39,13 @@ class BookingController extends Controller
         $data = $this->validateMn($request, ['status' => ['required', Rule::in(Booking::STATUSES)]]);
         $booking->update($data);
 
-        return back()->with('success', 'Захиалгын төлөв "'.self::STATUS_LABELS[$data['status']].'" боллоо.');
+        return back()->with('success', 'Booking status changed to "'.self::STATUS_LABELS[$data['status']].'".');
     }
 
     public function destroy(Booking $booking)
     {
         $booking->delete();
 
-        return redirect()->route('admin.bookings.index')->with('success', 'Захиалга устгагдлаа.');
+        return redirect()->route('admin.bookings.index')->with('success', 'Booking deleted.');
     }
 }

@@ -1,9 +1,9 @@
 @extends('admin.layouts.app')
-@section('title', 'Мессеж')
+@section('title', 'Messages')
 @section('content')
 <div class="mb-4 flex gap-2 border-b border-slate-200">
-    <a href="{{ route('admin.messages.index') }}" class="-mb-px border-b-2 px-3 py-2 text-sm font-medium {{ $filter !== 'unread' ? 'border-slate-900' : 'border-transparent text-slate-500' }}">Бүгд</a>
-    <a href="{{ route('admin.messages.index', ['filter' => 'unread']) }}" class="-mb-px border-b-2 px-3 py-2 text-sm font-medium {{ $filter === 'unread' ? 'border-slate-900' : 'border-transparent text-slate-500' }}">Уншаагүй <span class="ml-1 rounded-full bg-slate-200 px-1.5 text-xs">{{ $unread }}</span></a>
+    <a href="{{ route('admin.messages.index') }}" class="-mb-px border-b-2 px-3 py-2 text-sm font-medium {{ $filter !== 'unread' ? 'border-slate-900' : 'border-transparent text-slate-500' }}">All</a>
+    <a href="{{ route('admin.messages.index', ['filter' => 'unread']) }}" class="-mb-px border-b-2 px-3 py-2 text-sm font-medium {{ $filter === 'unread' ? 'border-slate-900' : 'border-transparent text-slate-500' }}">Unread <span class="ml-1 rounded-full bg-slate-200 px-1.5 text-xs">{{ $unread }}</span></a>
 </div>
 <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
     <ul class="divide-y divide-slate-100">
@@ -16,15 +16,15 @@
                         <span class="text-xs text-slate-500">{{ $m->email }}</span>
                         <span class="ml-auto text-xs text-slate-400">{{ $m->created_at?->format('Y-m-d H:i') }}</span>
                     </div>
-                    <div class="truncate text-sm {{ $m->read_at ? 'text-slate-500' : 'font-semibold text-slate-800' }}">{{ $m->subject ?: '(гарчиггүй)' }} — <span class="font-normal text-slate-500">{{ \Illuminate\Support\Str::limit($m->body, 120) }}</span></div>
+                    <div class="truncate text-sm {{ $m->read_at ? 'text-slate-500' : 'font-semibold text-slate-800' }}">{{ $m->subject ?: '(no subject)' }} — <span class="font-normal text-slate-500">{{ \Illuminate\Support\Str::limit($m->body, 120) }}</span></div>
                 </a>
-                <form method="POST" action="{{ route('admin.messages.destroy', $m) }}" data-confirm="Энэ мессежийг устгах уу?">
+                <form method="POST" action="{{ route('admin.messages.destroy', $m) }}" data-confirm="Delete this message?">
                     @csrf @method('DELETE')
-                    <button class="rounded-md px-2 py-1 text-xs text-red-600 hover:bg-red-50">Устгах</button>
+                    <button class="rounded-md px-2 py-1 text-xs text-red-600 hover:bg-red-50">Delete</button>
                 </form>
             </li>
         @empty
-            <li class="px-4 py-10 text-center text-sm text-slate-500">Мессеж алга байна.</li>
+            <li class="px-4 py-10 text-center text-sm text-slate-500">No messages yet.</li>
         @endforelse
     </ul>
 </div>

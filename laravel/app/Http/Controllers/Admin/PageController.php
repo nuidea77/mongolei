@@ -13,7 +13,7 @@ class PageController extends Controller
 {
     use AdminHelpers;
 
-    public const TYPE_LABELS = ['page' => 'Хуудас', 'season' => 'Улирал', 'stay' => 'Байрлах газар', 'legal' => 'Хууль, журам', 'blog' => 'Блог'];
+    public const TYPE_LABELS = ['page' => 'Pages', 'season' => 'Seasons', 'stay' => 'Where to stay', 'legal' => 'Legal', 'blog' => 'Blog'];
 
     public function index(Request $request)
     {
@@ -42,7 +42,7 @@ class PageController extends Controller
         $page = new Page;
         $this->save($request, $page);
 
-        return redirect()->route('admin.pages.edit', $page)->with('success', 'Хуудас нэмэгдлээ.');
+        return redirect()->route('admin.pages.edit', $page)->with('success', 'Page added.');
     }
 
     public function edit(Page $page)
@@ -54,7 +54,7 @@ class PageController extends Controller
     {
         $this->save($request, $page);
 
-        return redirect()->route('admin.pages.edit', $page)->with('success', 'Хуудас хадгалагдлаа.');
+        return redirect()->route('admin.pages.edit', $page)->with('success', 'Page saved.');
     }
 
     public function destroy(Page $page)
@@ -62,7 +62,7 @@ class PageController extends Controller
         $type = $page->type;
         $page->delete();
 
-        return redirect()->route('admin.pages.index', ['type' => $type])->with('success', 'Хуудас устгагдлаа.');
+        return redirect()->route('admin.pages.index', ['type' => $type])->with('success', 'Page deleted.');
     }
 
     protected function save(Request $request, Page $page): void
@@ -81,7 +81,7 @@ class PageController extends Controller
             'body.*' => ['nullable', 'string'],
             'hero_image' => ['nullable', 'string', 'max:500'],
             'sort' => ['nullable', 'integer', 'min:0'],
-        ], ['excerpt.*' => 'Товч тайлбар']);
+        ], ['excerpt.*' => 'Excerpt']);
 
         $page->fill([
             'type' => $data['type'],

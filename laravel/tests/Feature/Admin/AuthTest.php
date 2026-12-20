@@ -14,7 +14,7 @@ class AuthTest extends AdminTestCase
 
     public function test_login_page_renders(): void
     {
-        $this->get(route('admin.login'))->assertOk()->assertSee('Нэвтрэх');
+        $this->get(route('admin.login'))->assertOk()->assertSee('Log in');
     }
 
     public function test_non_admin_gets_403(): void

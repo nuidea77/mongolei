@@ -13,7 +13,7 @@ export async function uploadImage(file) {
     try { json = await res.json(); } catch (e) { /* not json */ }
     if (!res.ok || !json.url) {
         const first = json.errors ? Object.values(json.errors)[0][0] : null;
-        throw new Error(first || json.message || `Зураг хуулахад алдаа гарлаа (${res.status}).`);
+        throw new Error(first || json.message || `Image upload failed (${res.status}).`);
     }
     return json.url;
 }

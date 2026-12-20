@@ -231,7 +231,7 @@ export default function editor() {
             this.restoreRange();
             if (!url || url === 'https://') return;
             if (!safeUrl(url)) {
-                alert('Энэ холбоосыг ашиглах боломжгүй.');
+                alert('This link cannot be used.');
                 return;
             }
             const sel = window.getSelection();
@@ -281,7 +281,7 @@ export default function editor() {
             this.imageOpen = false;
             if (!url) return;
             if (!safeUrl(url, false)) {
-                alert('Энэ зургийн хаягийг ашиглах боломжгүй.');
+                alert('This image address cannot be used.');
                 return;
             }
             this.restoreRange();
