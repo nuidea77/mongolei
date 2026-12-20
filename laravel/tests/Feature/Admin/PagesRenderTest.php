@@ -15,7 +15,7 @@ class PagesRenderTest extends AdminTestCase
         $this->actingAsAdmin();
 
         $urls = [
-            route('admin.dashboard'),
+            route('admin.dashboard'), route('admin.users.index'), route('admin.users.create'),
             route('admin.tours.index'),
             route('admin.tours.index', ['q' => 'naadam', 'status' => 'published', 'sort' => 'title', 'dir' => 'desc']),
             route('admin.tours.create'),

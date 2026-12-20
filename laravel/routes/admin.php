@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -41,6 +42,7 @@ Route::middleware('admin')->group(function () {
     Route::delete('messages/{message}', [MessageController::class, 'destroy'])->name('messages.destroy');
 
     Route::post('upload', UploadController::class)->name('upload');
+    Route::resource('users', AdminUserController::class)->except('show');
     Route::get('account', [AccountController::class, 'edit'])->name('account.edit');
     Route::put('account', [AccountController::class, 'update'])->name('account.update');
 });

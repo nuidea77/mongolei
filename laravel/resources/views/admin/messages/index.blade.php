@@ -5,7 +5,7 @@
     <a href="{{ route('admin.messages.index') }}" class="-mb-px border-b-2 px-3 py-2 text-sm font-medium {{ $filter !== 'unread' ? 'border-slate-900' : 'border-transparent text-slate-500' }}">All</a>
     <a href="{{ route('admin.messages.index', ['filter' => 'unread']) }}" class="-mb-px border-b-2 px-3 py-2 text-sm font-medium {{ $filter === 'unread' ? 'border-slate-900' : 'border-transparent text-slate-500' }}">Unread <span class="ml-1 rounded-full bg-slate-200 px-1.5 text-xs">{{ $unread }}</span></a>
 </div>
-<div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+<div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
     <ul class="divide-y divide-slate-100">
         @forelse ($messages as $m)
             <li class="flex items-start gap-3 px-4 py-3 hover:bg-slate-50 {{ $m->read_at ? '' : 'bg-amber-50/40' }}" data-message="{{ $m->read_at ? 'read' : 'unread' }}">
@@ -24,7 +24,7 @@
                 </form>
             </li>
         @empty
-            <li class="px-4 py-10 text-center text-sm text-slate-500">No messages yet.</li>
+            <li>@include('admin.partials.empty', ['text' => 'No messages yet.', 'icon' => 'M3 6h18v12H3zM3 6l9 7 9-7'])</li>
         @endforelse
     </ul>
 </div>

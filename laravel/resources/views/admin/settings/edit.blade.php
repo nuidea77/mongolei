@@ -3,16 +3,16 @@
 @section('content')
 @php
     $input = 'block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200';
-    $card = 'rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5';
+    $card = 'rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5';
     $langs = ['en' => 'EN', 'de' => 'DE', 'ko' => 'KR'];
 @endphp
 <form method="POST" action="{{ route('admin.settings.update') }}" x-data="settingsForm(@js($gallery))" class="space-y-5" novalidate>
     @csrf @method('PUT')
-    <div class="sticky top-16 z-10 -mx-4 flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-100/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+    <div class="sticky top-16 z-10 -mx-4 -mt-4 flex flex-wrap items-center gap-3 border-b border-slate-200/80 bg-slate-50/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:-mt-6 sm:px-6 lg:-mx-8 lg:-mt-8 lg:px-8">
         <h2 class="flex-1 font-semibold">Site settings</h2>
         <div class="ml-auto flex items-center gap-3">
             @include('admin.partials.lang-switch')
-            <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">Save</button>
+            <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-slate-900/10 transition hover:bg-slate-800 active:scale-[.98]">Save</button>
         </div>
     </div>
 
@@ -110,7 +110,7 @@
     </section>
 
     <div class="flex justify-end">
-        <button type="submit" class="rounded-lg bg-slate-900 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-700">Save</button>
+        <button type="submit" class="rounded-lg bg-slate-900 px-5 py-2 text-sm font-semibold text-white shadow-sm shadow-slate-900/10 transition hover:bg-slate-800 active:scale-[.98]">Save</button>
     </div>
 </form>
 @endsection

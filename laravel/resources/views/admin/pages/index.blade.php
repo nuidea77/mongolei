@@ -15,12 +15,12 @@
         <input type="search" name="q" value="{{ $q }}" placeholder="Search…" class="w-full max-w-xs rounded-lg border border-slate-300 px-3 py-2 text-sm">
         <button class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50">Search</button>
     </form>
-    <a href="{{ route('admin.pages.create', ['type' => $type]) }}" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">+ New {{ mb_strtolower($labels[$type]) }}</a>
+    <a href="{{ route('admin.pages.create', ['type' => $type]) }}" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-slate-900/10 transition hover:bg-slate-800 active:scale-[.98]">+ New {{ mb_strtolower($labels[$type]) }}</a>
 </div>
-<div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+<div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
     <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
-            <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+            <thead class="border-b border-slate-200 bg-slate-50/80 text-left text-[11px] uppercase tracking-wide text-slate-500">
                 <tr><th class="px-4 py-3">#</th><th class="px-4 py-3">Title</th><th class="px-4 py-3">Address</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Updated</th><th class="px-4 py-3 text-right">Actions</th></tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -43,15 +43,15 @@
                         </td>
                         <td class="whitespace-nowrap px-4 py-2 text-xs text-slate-500">{{ $page->updated_at?->format('Y-m-d') }}</td>
                         <td class="whitespace-nowrap px-4 py-2 text-right">
-                            <a href="{{ route('admin.pages.edit', $page) }}" class="rounded-md px-2 py-1 hover:bg-slate-200">Edit</a>
-                            <form method="POST" action="{{ route('admin.pages.destroy', $page) }}" class="inline" data-confirm="Delete this page?">
+                            <a href="{{ route('admin.pages.edit', $page) }}" class="grid size-8 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 inline-grid" title="Edit" aria-label="Edit"><svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></a>
+                            <form method="POST" action="{{ route('admin.pages.destroy', $page) }}" class="inline-block" data-confirm="Delete this page?">
                                 @csrf @method('DELETE')
-                                <button class="rounded-md px-2 py-1 text-red-600 hover:bg-red-50">Delete</button>
+                                <button class="inline-grid size-8 place-items-center rounded-lg text-slate-400 transition hover:bg-red-50 hover:text-red-600" title="Delete" aria-label="Delete"><svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
                             </form>
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="px-4 py-10 text-center text-slate-500">No pages yet.</td></tr>
+                    <tr><td colspan="6">@include('admin.partials.empty', ['text' => 'No pages yet.', 'icon' => 'M6 3h9l4 4v14H6zM14 3v5h5'])</td></tr>
                 @endforelse
             </tbody>
         </table>

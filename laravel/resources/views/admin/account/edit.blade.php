@@ -2,7 +2,7 @@
 @section('title', 'My account')
 @section('content')
 @php $input = 'block w-full rounded-lg border px-3 py-2 text-sm shadow-sm focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200'; @endphp
-<form method="POST" action="{{ route('admin.account.update') }}" class="max-w-xl space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm" novalidate>
+<form method="POST" action="{{ route('admin.account.update') }}" class="max-w-xl space-y-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm" novalidate>
     @csrf @method('PUT')
     @foreach ([
         ['name', 'Name', 'text', $user->name, 'name'],
@@ -28,6 +28,6 @@
         <input type="password" name="current_password" autocomplete="current-password" class="{{ $input }} {{ $errors->has('current_password') ? 'border-red-400' : 'border-slate-300' }}">
         @error('current_password')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
     </div>
-    <button class="rounded-lg bg-slate-900 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-700">Save</button>
+    <button class="rounded-lg bg-slate-900 px-5 py-2 text-sm font-semibold text-white shadow-sm shadow-slate-900/10 transition hover:bg-slate-800 active:scale-[.98]">Save</button>
 </form>
 @endsection

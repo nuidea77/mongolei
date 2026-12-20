@@ -3,7 +3,7 @@
 @section('content')
 @php
     $input = 'block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200';
-    $card = 'rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5';
+    $card = 'rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5';
     $small = 'rounded-md px-2 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100 disabled:opacity-30';
     $langs = ['en' => 'EN', 'de' => 'DE', 'ko' => 'KR'];
 @endphp
@@ -15,7 +15,7 @@
     @if ($tour->exists) @method('PUT') @endif
 
     {{-- header: back, title, language switch (top right), save --}}
-    <div class="sticky top-16 z-10 -mx-4 flex flex-wrap items-center gap-3 border-b border-slate-200 bg-slate-100/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+    <div class="sticky top-16 z-10 -mx-4 -mt-4 flex flex-wrap items-center gap-3 border-b border-slate-200/80 bg-slate-50/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:-mt-6 sm:px-6 lg:-mx-8 lg:-mt-8 lg:px-8">
         <a href="{{ route('admin.tours.index') }}" class="text-sm text-slate-500 hover:text-slate-900">← Tours</a>
         <h2 class="min-w-0 flex-1 truncate font-semibold text-slate-900" x-text="titleEn || 'New tour'">{{ $tour->trRaw('title', 'en') ?: 'New tour' }}</h2>
         @if ($tour->exists && $tour->is_published)
@@ -23,7 +23,7 @@
         @endif
         <div class="ml-auto flex items-center gap-3">
             @include('admin.partials.lang-switch')
-            <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">Save</button>
+            <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-slate-900/10 transition hover:bg-slate-800 active:scale-[.98]">Save</button>
         </div>
     </div>
 
@@ -173,7 +173,7 @@
                         </div>
                     @endforeach
                 </div>
-                <button type="submit" class="w-full rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">Save</button>
+                <button type="submit" class="w-full rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-slate-900/10 transition hover:bg-slate-800 active:scale-[.98]">Save</button>
             </section>
 
             <section class="{{ $card }} space-y-3">

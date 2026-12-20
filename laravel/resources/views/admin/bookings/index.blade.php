@@ -12,10 +12,10 @@
     <input type="search" name="q" value="{{ $q }}" placeholder="Search name, email, tour…" class="w-full max-w-xs rounded-lg border border-slate-300 px-3 py-2 text-sm">
     <button class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-50">Search</button>
 </form>
-<div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+<div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
     <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
-            <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+            <thead class="border-b border-slate-200 bg-slate-50/80 text-left text-[11px] uppercase tracking-wide text-slate-500">
                 <tr><th class="px-4 py-3">Date</th><th class="px-4 py-3">Guest</th><th class="px-4 py-3">Tours</th><th class="px-4 py-3">Dates</th><th class="px-4 py-3">People</th><th class="px-4 py-3">Status</th><th class="px-4 py-3 text-right">Actions</th></tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -45,7 +45,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="7" class="px-4 py-10 text-center text-slate-500">No bookings yet.</td></tr>
+                    <tr><td colspan="7">@include('admin.partials.empty', ['text' => 'No bookings yet.', 'icon' => 'M4 5h16v16H4zM4 10h16M9 3v4M15 3v4'])</td></tr>
                 @endforelse
             </tbody>
         </table>

@@ -13,10 +13,10 @@
 
 <form method="POST" action="{{ route('admin.ui-strings.update') }}" x-data="i18nForm()" novalidate>
     @csrf @method('PUT')
-    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm" data-tr-ignore>
+    <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm" data-tr-ignore>
         <div class="overflow-x-auto">
             <table class="min-w-full text-sm">
-                <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+                <thead class="border-b border-slate-200 bg-slate-50/80 text-left text-[11px] uppercase tracking-wide text-slate-500">
                     <tr><th class="w-1/4 px-3 py-3">English (key)</th><th class="px-3 py-3">EN change</th><th class="px-3 py-3">DE</th><th class="px-3 py-3">KR</th></tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -35,7 +35,7 @@
                             @endforeach
                         </tr>
                     @empty
-                        <tr><td colspan="4" class="px-4 py-10 text-center text-slate-500">No texts found.</td></tr>
+                        <tr><td colspan="4">@include('admin.partials.empty', ['text' => 'No texts found.', 'icon' => 'M4 7V4h16v3M9 20h6M12 4v16'])</td></tr>
                     @endforelse
                 </tbody>
             </table>
@@ -43,7 +43,7 @@
     </div>
     <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex-1">{{ $rows->links() }}</div>
-        <button type="submit" class="rounded-lg bg-slate-900 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-700">Save</button>
+        <button type="submit" class="rounded-lg bg-slate-900 px-5 py-2 text-sm font-semibold text-white shadow-sm shadow-slate-900/10 transition hover:bg-slate-800 active:scale-[.98]">Save</button>
     </div>
 </form>
 @endsection
