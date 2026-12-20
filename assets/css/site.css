@@ -588,12 +588,13 @@ html:lang(ko) .eyebrow,html:lang(ko) .price,html:lang(ko) .tag{letter-spacing:.0
 /* =====================================================================
    Inner pages (tours, tour detail, stays, seasons, about, contact, terms)
    ===================================================================== */
-/* content that exists in both languages: show the block matching <html lang> */
-html:lang(de) [data-l="en"]{display:none!important}
+/* content that exists in several languages: show the block matching <html lang> */
+html:lang(de) [data-l="en"],html:lang(ko) [data-l="en"]{display:none!important}
 html:not(:lang(de)) [data-l="de"]{display:none!important}
+html:not(:lang(ko)) [data-l="ko"]{display:none!important}
 a.hs-item{text-decoration:none}
 .inner{--hh:76px}
-.inner section[id],.inner [id^="en-"],.inner [id^="de-"]{scroll-margin-top:calc(var(--hh) + 70px)}
+.inner section[id],.inner [id^="en-"],.inner [id^="de-"],.inner [id^="ko-"]{scroll-margin-top:calc(var(--hh) + 70px)}
 
 /* ---------- page hero ---------- */
 .phero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(430px,64vh,660px);padding:0;color:#fff;background:#0b1730;overflow:hidden}

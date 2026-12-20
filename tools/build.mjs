@@ -8,7 +8,8 @@
 // The home page (/) is the "Home 2" layout built below; the hand-written page
 // itself is published unchanged at /home-2/.
 //
-// content/site.json   texts copied word for word from mongoleitour.com (EN + DE)
+// content/site.json   texts copied word for word from mongoleitour.com (EN + DE), with a Korean (ko) translation
+// content/ko.json     Korean for the short English strings of this script and the place names
 // content/tours.json  category, places, activities and stays of each tour
 import { FAQ, PRIVACY, REFUND } from '../content/legal.mjs';
 import fs from 'node:fs';
@@ -22,6 +23,19 @@ const write = (f, s) => { const p = path.join(ROOT, f); fs.mkdirSync(path.dirnam
 const site = JSON.parse(read('content/site.json'));
 const tours = JSON.parse(read('content/tours.json')).tours;
 const home = read('content/home.html');
+const KO = JSON.parse(read('content/ko.json'));
+// Korean for a short English string: the strings table, a place name, or a list of place names
+const KO_MISS = new Set();
+const koOf = s => {
+  if (s == null) return s;
+  s = String(s);
+  if (KO.strings[s] != null) return KO.strings[s];
+  if (KO.places[s] != null) return KO.places[s];
+  const sep = [' · ', ', '].find(x => s.includes(x));
+  if (sep && s.split(sep).every(x => KO.places[x] != null)) return s.split(sep).map(x => KO.places[x]).join(sep);
+  if (/[A-Za-z]{2}/.test(s)) KO_MISS.add(s);
+  return s;
+};
 
 /* ---------- shared shell, taken from content/home.html ---------- */
 const cut = (from, to) => { const a = home.indexOf(from), b = home.indexOf(to, a); if (a < 0 || b < 0) throw new Error('content/home.html: cannot find ' + from); return home.slice(a, b); };
@@ -33,8 +47,10 @@ const FOOTER = onSubpage(cut('<!-- =============== FOOTER', '</body>'));
 /* ---------- helpers ---------- */
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // text that exists in both languages; the stylesheet shows the block matching <html lang>
-const bi = (en, de) => `<span data-l="en">${esc(en)}</span><span data-l="de" lang="de">${esc(de ?? en)}</span>`;
-const biBlock = (en, de) => `<div data-l="en">${en}</div>\n<div data-l="de" lang="de">${de}</div>`;
+const bi = (en, de, ko) => `<span data-l="en">${esc(en)}</span><span data-l="de" lang="de">${esc(de ?? en)}</span><span data-l="ko" lang="ko">${esc(ko ?? koOf(en))}</span>`;
+const biBlock = (en, de, ko) => `<div data-l="en">${en}</div>\n<div data-l="de" lang="de">${de}</div>\n<div data-l="ko" lang="ko">${ko ?? en}</div>`;
+// same, for HTML that is already escaped
+const biRaw = (en, de, ko) => `<span data-l="en">${en}</span><span data-l="de" lang="de">${de ?? en}</span><span data-l="ko" lang="ko">${ko ?? en}</span>`;
 // width hints kept from the old site's inline images
 const body = html => html.replace(/<img([^>]*?) data-w="(\d+)"([^>]*)>/g, (m, a, w, b) => /class="f[lr]"/.test(a + b) ? `<img${a}${b} style="--w:${w}%">` : `<img${a}${b} style="width:${w}%">`);
 const ARROW = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
@@ -66,7 +82,7 @@ const ACT_ICON = { naadam: 'flag', eagle: 'bird', ice: 'snow', city: 'city', mon
 // itinerary: split the text into what comes before the days, the days (one
 // collapsible block each) and what follows. Only markup is added, no wording changes.
 function days(html) {
-  const re = /<p><strong>(?:<strong>)*\s*(?:Day|Tag)[\s\u00a0]*\d+/g, at = [];
+  const re = /<p><strong>(?:<strong>)*\s*(?:(?:Day|Tag)[\s\u00a0]*\d+|\d+(?:\s*[–-]\s*\d+)?\s*일차)/g, at = [];
   for (let m; (m = re.exec(html));) at.push(m.index);
   if (at.length < 2) return { pre: html, days: '', post: '', n: 0 };
   let out = '', post = '', n = 0;
@@ -79,7 +95,7 @@ function days(html) {
     if (!head || !['ul', 'ol', 'div', 'table', 'li'].every(bal)) out += seg;
     else {
       const more = head[2].trim() ? `<p>${head[2]}</p>` : '';
-      const hm = head[1].match(/^((?:<strong>)+\s*)((?:Day|Tag)[\s\u00a0]*\d+)(\s*[–:\-]?\s*)([\s\S]*?)((?:<\/strong>)+[\s\S]*)$/);
+      const hm = head[1].match(/^((?:<strong>)+\s*)((?:Day|Tag)[\s\u00a0]*\d+|\d+(?:\s*[–-]\s*\d+)?\s*일차)(\s*[–:\-]?\s*)([\s\S]*?)((?:<\/strong>)+[\s\S]*)$/);
       const sum = hm ? `${hm[1]}<span class="dn">${hm[2]}</span><span class="ds">${hm[3]}</span>${hm[4].trim() ? `<span class="dt">${hm[4]}</span>` : ''}${hm[5]}` : head[1];
       out += `<details class="day${hm && !hm[4].trim() ? ' solo' : ''}"${n++ ? '' : ' open'}><summary>${sum}</summary><div class="day-b">${more}${seg.slice(head[0].length)}</div></details>`;
     }
@@ -89,7 +105,7 @@ function days(html) {
 }
 // the "Included / Not included" lists are left out of the tour pages (they stay in content/site.json)
 function incl(html) {
-  return html.replace(/<h2>(?:Rates and Services|Preise und Leistungen)<\/h2>\s*<p><strong>[^<]*<\/strong>[^<]*<\/p>\s*/, '').replace(/(<p><strong>[^<]*(?:ncluded|enthalten)[^<]*<\/strong><\/p>)((?:\s*<p>(?!<strong>)[^<]*<\/p>)+)\s*(<p><strong>[^<]*<\/strong><\/p>)((?:\s*<p>(?!<strong>)[^<]*<\/p>)+)/, '');
+  return html.replace(/<h2>(?:Rates and Services|Preise und Leistungen|요금 및 서비스)<\/h2>\s*<p><strong>[^<]*<\/strong>[^<]*<\/p>\s*/, '').replace(/(<p><strong>[^<]*(?:ncluded|enthalten|포함)[^<]*<\/strong><\/p>)((?:\s*<p>(?!<strong>)[^<]*<\/p>)+)\s*(<p><strong>[^<]*<\/strong><\/p>)((?:\s*<p>(?!<strong>)[^<]*<\/p>)+)/, '');
 }
 // headings get ids so a contents list can link to them
 function toc(html, l) {
@@ -106,17 +122,17 @@ const aboutMarkup = html => html
   .replace(/(?:<img[^>]*? style="width:\d+%">\s*){2,4}/g, m => { const im = m.match(/<img[^>]*>/g).map(x => x.replace(/ style="width:\d+%"/, '')); return '<figure class="pics n' + im.length + '">' + im.join('') + '</figure>\n'; })
   .replace(/<ul>((?:\s*<li>[^<:]{2,24}: [^<]+<\/li>)+\s*)<\/ul>/g, (m, li) => '<ul class="facts">' + li.replace(/<li>([^<:]+): ([^<]+)<\/li>/g, '<li><span>$1</span><b>$2</b></li>') + '</ul>')
   .replace(/(<div class="c c6">(?:(?!<div)[\s\S])*?<\/div>\s*<div class="c c6">(?:(?!<div)[\s\S])*?<\/div>)\s*$/, '<div class="r">\n$1\n</div>');
-function doc({ en, de, wide, post = x => x }) {
-  const a = toc(body(en), 'en'), b = toc(body(de), 'de');
-  a.html = post(a.html); b.html = post(b.html);
-  const has = a.list.length && b.list.length;
-  const list = (r, l) => `<ol data-l="${l}"${l === 'de' ? ' lang="de"' : ''}>${r.list.map((t, i) => `<li><a href="#${l}-${i + 1}">${t}</a></li>`).join('')}</ol>`;
+function doc({ en, de, ko = en, wide, post = x => x }) {
+  const a = toc(body(en), 'en'), b = toc(body(de), 'de'), c = toc(body(ko), 'ko');
+  a.html = post(a.html); b.html = post(b.html); c.html = post(c.html);
+  const has = a.list.length && b.list.length && c.list.length;
+  const list = (r, l) => `<ol data-l="${l}"${l !== 'en' ? ` lang="${l}"` : ''}>${r.list.map((t, i) => `<li><a href="#${l}-${i + 1}">${t}</a></li>`).join('')}</ol>`;
   return `
 <section class="doc">
   <div class="wrap${has ? ' doc-grid' : ''}">${has ? `
-    <aside class="toc"><h2>On this page</h2>${list(a, 'en')}${list(b, 'de')}</aside>` : ''}
+    <aside class="toc"><h2>On this page</h2>${list(a, 'en')}${list(b, 'de')}${list(c, 'ko')}</aside>` : ''}
     <article class="prose${has || wide ? '' : ' narrow'}">
-${biBlock(has ? a.html : post(body(en)), has ? b.html : post(body(de)))}
+${biBlock(has ? a.html : post(body(en)), has ? b.html : post(body(de)), has ? c.html : post(body(ko)))}
     </article>
   </div>
 </section>`;
@@ -128,9 +144,9 @@ const FOOTER2 = FOOTER.replace('<footer class="ft">', '<footer class="ft ft2">')
 function page({ file, title, desc, hero, main, cls = '', v2 = false }) {
   // every page shares the home page's header and footer; v2 pages also take its tour-page look
   cls = (cls ? cls + ' ' : '') + 'home2 hdr-w' + (v2 ? ' t2' : '');
-  const t = l => esc(`${title[l] ?? title.en} — Mongolei Tour`);
+  const t = l => esc(`${title[l] ?? (l === 'ko' ? koOf(title.en) : title.en)} — Mongolei Tour`);
   write(file, `<!DOCTYPE html>
-<html lang="en" data-title-en="${t('en')}" data-title-de="${t('de')}">
+<html lang="en" data-title-en="${t('en')}" data-title-de="${t('de')}" data-title-ko="${t('ko')}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -177,7 +193,7 @@ const ACT = {
 // one name for places the tours spell in more than one way (used by the destination filter only)
 const PLACE_AS = { 'Lake Khuvsgul': 'Khovsgol Lake', 'Lake Khovsgol': 'Khovsgol Lake', 'Khuvsgul Lake': 'Khovsgol Lake', 'Khövsgöl Lake': 'Khovsgol Lake', 'Lake Khövsgöl': 'Khovsgol Lake', 'Khongor Sand Dunes': 'Khongoriin Els', 'Ongii Monastery': 'Ongi Monastery', 'Baga Gazriin Chuluu': 'Baga Gazariin Chuluu', 'Shine Ider': 'Shine-Ider', 'Urantogoo': 'Uran Togoo Volcano', 'Dadal Sum': 'Dadal', 'Batshireet Sum': 'Batshireet', 'Khalkh Gol Sum': 'Khalkhin Gol' };
 function priceTable(html) {
-  const m = html.match(/<h2>((?:Price per person|Preis pro Person):?)<\/h2>\s*<table>([\s\S]*?)<\/table>\s*/);
+  const m = html.match(/<h2>((?:Price per person|Preis pro Person|1인당 요금):?)<\/h2>\s*<table>([\s\S]*?)<\/table>\s*/);
   if (!m) return null;
   const rows = [...m[2].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(r => [...r[1].matchAll(/<t[hd]>([\s\S]*?)<\/t[hd]>/g)].map(c => c[1].trim()));
   return { title: m[1].replace(/:$/, ''), head: rows[0], rows: rows.slice(1), html: html.replace(m[0], '') };
@@ -194,21 +210,24 @@ const STAY = {
 for (const t of tours) {
   const s = site.tours[t.src];
   if (!s) throw new Error('content/site.json has no tour ' + t.src);
-  t.en = s.en; t.de = s.de; t.hero = s.hero; t.url = `/tours/${t.slug}/`;
+  if (!s.ko) throw new Error('content/site.json has no Korean for tour ' + t.src);
+  t.en = s.en; t.de = s.de; t.ko = s.ko; t.hero = s.hero; t.url = `/tours/${t.slug}/`;
   // a "Price per person" table (group size x comfort level) leaves the text and becomes the price picker
-  const pe = priceTable(s.en.html), pd = priceTable(s.de.html);
-  if (pe && pd) {
-    t.en = { ...s.en, html: pe.html }; t.de = { ...s.de, html: pd.html };
-    t.prices = { title: [pe.title, pd.title], opts: pe.head.slice(1).map((h, i) => ({ en: h, de: pd.head[i + 1], p: Object.fromEntries(pe.rows.map((r, j) => [parseInt(r[0]), [r[i + 1], pd.rows[j][i + 1]]])) })), sizes: pe.rows.map((r, j) => [parseInt(r[0]), r[0], pd.rows[j][0]]) };
+  const pe = priceTable(s.en.html), pd = priceTable(s.de.html), pk = priceTable(s.ko.html);
+  if (pe && pd && pk) {
+    t.en = { ...s.en, html: pe.html }; t.de = { ...s.de, html: pd.html }; t.ko = { ...s.ko, html: pk.html };
+    t.prices = { title: [pe.title, pd.title, pk.title], opts: pe.head.slice(1).map((h, i) => ({ en: h, de: pd.head[i + 1], ko: pk.head[i + 1], p: Object.fromEntries(pe.rows.map((r, j) => [parseInt(r[0]), [r[i + 1], pd.rows[j][i + 1], pk.rows[j][i + 1]]])) })), sizes: pe.rows.map((r, j) => [parseInt(r[0]), r[0], pd.rows[j][0], pk.rows[j][0]]) };
   }
   const n = (s.en.duration.match(/\d+/g) || []).map(Number);
-  t.dur = { en: n[1] ? `${n[0]} days · ${n[1]} nights` : `${n[0]} days`, de: n[1] ? `${n[0]} Tage · ${n[1]} Nächte` : `${n[0]} Tage` };
+  t.dur = { en: n[1] ? `${n[0]} days · ${n[1]} nights` : `${n[0]} days`, de: n[1] ? `${n[0]} Tage · ${n[1]} Nächte` : `${n[0]} Tage`, ko: n[1] ? `${n[0]}일 · ${n[1]}박` : `${n[0]}일` };
+  t.ko = { ...t.ko, duration: t.dur.ko };
   t.amount = (s.en.price.match(/\d+/) || [''])[0];
   t.days = n[0] || 0;
   t.region = t.cats.filter(c => !['top', 'signature'].includes(c)).map(c => CAT[c]);
   if (!t.region.length) t.region = [CAT[t.cats[0]]];
   t.placeEn = t.places.map(p => Array.isArray(p) ? p[0] : p);
   t.placeDe = t.places.map(p => Array.isArray(p) ? p[1] : p);
+  t.placeKo = t.placeEn.map(p => { if (KO.places[p] == null) throw new Error('content/ko.json: no Korean for place ' + p); return KO.places[p]; });
   t.dest = [...new Set(t.placeEn.map(p => PLACE_AS[p] || p))];
 }
 
@@ -220,10 +239,10 @@ const card = (t, i = 0) => `
           <span class="dur">${CLOCK}${t.dur.en}</span>
         </a>
         <div class="tour-body">
-          <h3><a href="${t.url}">${bi(t.en.title, t.de.title)}</a></h3>
-          <p class="tour-route">${I.pin}<span>${bi(t.placeEn.slice(0, 4).join(' · '), t.placeDe.slice(0, 4).join(' · '))}</span></p>
+          <h3><a href="${t.url}">${bi(t.en.title, t.de.title, t.ko?.title)}</a></h3>
+          <p class="tour-route">${I.pin}<span>${bi(t.placeEn.slice(0, 4).join(' · '), t.placeDe.slice(0, 4).join(' · '), t.placeKo.slice(0, 4).join(' · '))}</span></p>
           <ul class="tour-acts">${t.acts.slice(0, 3).map(a => `<li>${ACT[a][0]}</li>`).join('')}${t.acts.length > 3 ? `<li class="n">+${t.acts.length - 3}</li>` : ''}</ul>
-          <span hidden>${esc([...t.placeEn, ...t.placeDe, ...t.acts.flatMap(a => ACT[a])].join(' '))}</span>
+          <span hidden>${esc([...t.placeEn, ...t.placeDe, ...t.placeKo, t.ko.title, ...t.acts.flatMap(a => [...ACT[a], koOf(ACT[a][0])])].join(' '))}</span>
           <div class="tour-foot">
             <span class="price">from<b>${t.amount} €</b></span>
             <span class="link">View tour ${ARROW}</span>
@@ -239,24 +258,24 @@ for (const t of tours) {
   const bookUrl = `/?tour=${encodeURIComponent(t.en.title)}#booking`;
   page({
     file: `tours/${t.slug}/index.html`,
-    title: { en: t.en.title, de: t.de.title },
+    title: { en: t.en.title, de: t.de.title, ko: t.ko?.title },
     desc: firstText(t.en.html),
     hero: t.hero,
     cls: 'has-bookbar no-hero',
     v2: true,
     main: (() => {
-      const en = days(body(t.en.html)), de = days(body(t.de.html));
+      const en = days(body(t.en.html)), de = days(body(t.de.html)), ko = days(body(t.ko.html));
       const pics = [...new Set([t.hero, ...[...t.en.html.matchAll(/<img[^>]*? src="([^"]+)"/g)].map(m => m[1])])];
-      const block = (a, b) => [a.trim() ? `<div data-l="en">${a}</div>` : '', b.trim() ? `<div data-l="de" lang="de">${b}</div>` : ''].join('\n');
+      const block = (a, b, c) => [a.trim() ? `<div data-l="en">${a}</div>` : '', b.trim() ? `<div data-l="de" lang="de">${b}</div>` : '', (c.trim() || a.trim()) ? `<div data-l="ko" lang="ko">${c.trim() ? c : a}</div>` : ''].join('\n');
       const tab = (id, label, show) => show ? `<li><a href="#${id}">${label}</a></li>` : '';
       return `
 <section class="tpage">
   <div class="wrap tpage-grid">
     <div class="tmain">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i>›</i><a href="/tours/">Tours</a><i>›</i><span>${bi(t.en.title, t.de.title)}</span></nav>
-      <div class="tbadges"><span class="badge">${esc(CAT[t.cats[0]])}</span><span class="badge alt">${CLOCK}${bi(t.en.duration, t.de.duration)}</span></div>
-      <p class="tplaces">${bi(t.placeEn.slice(0, 4).join(', '), t.placeDe.slice(0, 4).join(', '))}</p>
-      <h1>${bi(t.en.title, t.de.title)}</h1>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i>›</i><a href="/tours/">Tours</a><i>›</i><span>${bi(t.en.title, t.de.title, t.ko?.title)}</span></nav>
+      <div class="tbadges"><span class="badge">${esc(CAT[t.cats[0]])}</span><span class="badge alt">${CLOCK}${bi(t.en.duration, t.de.duration, t.ko?.duration)}</span></div>
+      <p class="tplaces">${bi(t.placeEn.slice(0, 4).join(', '), t.placeDe.slice(0, 4).join(', '), t.placeKo.slice(0, 4).join(', '))}</p>
+      <h1>${bi(t.en.title, t.de.title, t.ko?.title)}</h1>
       <div class="tmeta"><button class="tpill" type="button" id="tshare" data-done="Link copied"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.5" r="2.3"/><circle cx="5" cy="10" r="2.3"/><circle cx="15" cy="15.5" r="2.3"/><path d="M7 9l6-3.4M7 11l6 3.4"/></svg><span>Share</span></button><a class="tpill" href="https://wa.me/97689848514"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l1.2-3.6A7 7 0 1 1 7 16.2L3 17z"/></svg><span>Ask on WhatsApp</span></a></div>
 
       <div class="tgal" id="tgal">
@@ -275,21 +294,21 @@ for (const t of tours) {
       <section class="tsec" id="overview">
         <h2>Overview</h2>
         <div class="prose">
-${block(en.pre, de.pre)}
+${block(en.pre, de.pre, ko.pre)}
         </div>
         <ul class="tiles">
-          <li>${I.clock}<span>Duration</span><b>${bi(t.en.duration, t.de.duration)}</b></li>
-          <li>${I.price}<span>Price</span><b>${bi(t.en.price, t.de.price)}</b></li>
+          <li>${I.clock}<span>Duration</span><b>${bi(t.en.duration, t.de.duration, t.ko?.duration)}</b></li>
+          <li>${I.price}<span>Price</span><b>${bi(t.en.price, t.de.price, t.ko?.price)}</b></li>
           <li>${I.pin}<span>Region</span><b class="sep">${t.region.map(r => `<i>${esc(r)}</i>`).join('')}</b></li>
           <li>${I.flag}<span>Destinations</span><b>${t.places.length}</b></li>
         </ul>${t.prices ? (() => { const P = t.prices, s0 = P.sizes[0][0]; return `
         <div class="tprice" id="tprice" data-prices="${esc(JSON.stringify(P))}">
           <div class="tprice-head">
-            <h3>${bi(P.title[0], P.title[1])}</h3>
-            <div class="tprice-size" role="group" aria-label="Group size">${P.sizes.map(([n, en, de]) => `<button type="button" data-n="${n}" aria-pressed="${n === s0}">${bi(en, de)}</button>`).join('')}</div>
+            <h3>${bi(P.title[0], P.title[1], P.title[2])}</h3>
+            <div class="tprice-size" role="group" aria-label="Group size">${P.sizes.map(([n, en, de, ko]) => `<button type="button" data-n="${n}" aria-pressed="${n === s0}">${bi(en, de, ko)}</button>`).join('')}</div>
           </div>
           <div class="tprice-opts" role="group" aria-label="Comfort level">${P.opts.map((o, i) => `
-            <button type="button" class="tpo" data-o="${i}" aria-pressed="${!i}"><span class="tpo-n">${bi(o.en, o.de)}</span><b>${bi(o.p[s0][0], o.p[s0][1])}</b><small><span data-l="en">per person</span><span data-l="de" lang="de">pro Person</span></small></button>`).join('')}
+            <button type="button" class="tpo" data-o="${i}" aria-pressed="${!i}"><span class="tpo-n">${bi(o.en, o.de, o.ko)}</span><b>${bi(o.p[s0][0], o.p[s0][1], o.p[s0][2])}</b><small>${bi('per person', 'pro Person', '1인')}</small></button>`).join('')}
           </div>
         </div>`; })() : ''}
         <div class="tbox">
@@ -297,17 +316,17 @@ ${block(en.pre, de.pre)}
           <ul class="acts">${t.acts.map(a => `<li>${I[ACT_ICON[a]]}<span>${ACT[a][0]}</span></li>`).join('')}</ul>
         </div>
       </section>
-${en.n || de.n ? `
+${en.n || de.n || ko.n ? `
       <section class="tsec" id="itinerary">
         <div class="tsec-head"><h2>Day-by-Day Itinerary</h2><div class="tsec-side"><span class="day-n">${t.days} days</span>${en.n ? `<button class="day-all" type="button" data-open="Expand all" data-close="Collapse all">Expand all</button>` : ''}</div></div>
         <div class="prose days">
-${block(en.days, de.days)}
+${block(en.days, de.days, ko.days)}
         </div>
-      </section>` : ''}${en.post.trim() || de.post.trim() ? `
+      </section>` : ''}${en.post.trim() || de.post.trim() || ko.post.trim() ? `
       <section class="tsec" id="details">
         <h2>Details</h2>
         <div class="prose">
-${block(incl(en.post), incl(de.post))}
+${block(incl(en.post), incl(de.post), incl(ko.post))}
         </div>
       </section>` : ''}${t.stays.length ? `
       <section class="tsec" id="stay">
@@ -322,7 +341,7 @@ ${block(incl(en.post), incl(de.post))}
       <div class="tcard">
         <div class="tcard-top">
           <span>Booking details</span>
-          <p class="tcard-price">${bi(t.en.price, t.de.price)}</p>${t.prices ? `
+          <p class="tcard-price">${bi(t.en.price, t.de.price, t.ko?.price)}</p>${t.prices ? `
           <p class="tcard-opt" id="tb-opt" hidden></p>` : ''}
         </div>
         <div class="tcard-body">
@@ -330,7 +349,7 @@ ${block(incl(en.post), incl(de.post))}
           <div class="tf"><span>Travellers</span>
             <div class="tstep"><button type="button" data-d="-1" aria-label="Fewer travellers">−</button><output id="tb-pax">2</output><button type="button" data-d="1" aria-label="More travellers">+</button></div>
           </div>
-          <div class="trow"><span>Duration</span><b>${bi(t.en.duration, t.de.duration)}</b></div>
+          <div class="trow"><span>Duration</span><b>${bi(t.en.duration, t.de.duration, t.ko?.duration)}</b></div>
           <a class="btn btn-blue" id="tb-go" href="${bookUrl}">Book this tour <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
         </div>
         <ul class="tfoot"><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l6 2.2v4.6c0 3.7-2.5 6.7-6 8.2-3.5-1.5-6-4.5-6-8.2V4.7l6-2.2z"/></svg><span>No payment now</span></li><li>${I.clock}<span>Reply within a day</span></li></ul>
@@ -344,7 +363,7 @@ ${block(incl(en.post), incl(de.post))}
 </section>
 
 <div class="bookbar">
-  <div><span>${bi(t.en.duration, t.de.duration)}</span><b>${bi(t.en.price, t.de.price)}</b></div>
+  <div><span>${bi(t.en.duration, t.de.duration, t.ko?.duration)}</span><b>${bi(t.en.price, t.de.price, t.ko?.price)}</b></div>
   <a class="btn btn-sun" href="${bookUrl}">Book this tour</a>
 </div>
 
@@ -411,7 +430,7 @@ page({
           </details>
           <details class="tdd">
             <summary><span>Destination</span><i data-n="dest" hidden></i></summary>
-            <ul>${[...new Set(tours.flatMap(t => t.dest))].filter(p => tours.filter(t => t.dest.includes(p)).length > 1).sort((x, y) => x.localeCompare(y)).map(p => `<li><button type="button" class="tf" data-f="dest" data-v="${key(p)}" aria-pressed="false"><span>${esc(p)}</span><i>${tours.filter(t => t.dest.includes(p)).length}</i></button></li>`).join('')}</ul>
+            <ul>${[...new Set(tours.flatMap(t => t.dest))].filter(p => tours.filter(t => t.dest.includes(p)).length > 1).sort((x, y) => x.localeCompare(y)).map(p => `<li><button type="button" class="tf" data-f="dest" data-v="${key(p)}" aria-pressed="false"><span>${bi(p, p, koOf(p))}</span><i>${tours.filter(t => t.dest.includes(p)).length}</i></button></li>`).join('')}</ul>
           </details>
         </div>
       </details>
@@ -435,9 +454,9 @@ page({
 
 // search index used by the header search on every page
 write('assets/js/tours.js', '// generated by tools/build.mjs\nwindow.MT_TOURS = ' + JSON.stringify(tours.map(t => ({
-  url: t.url, en: t.en.title, de: t.de.title, img: t.hero, pop: !!t.pop, dur: t.dur,
-  price: { en: t.en.price, de: t.de.price },
-  places: [...new Set([...t.placeEn, ...t.placeDe])].join(' '), acts: t.acts.flatMap(a => ACT[a]).join(' ')
+  url: t.url, en: t.en.title, de: t.de.title, ko: t.ko.title, img: t.hero, pop: !!t.pop, dur: t.dur,
+  price: { en: t.en.price, de: t.de.price, ko: t.ko.price },
+  places: [...new Set([...t.placeEn, ...t.placeDe, ...t.placeKo])].join(' '), acts: t.acts.flatMap(a => ACT[a]).join(' ')
 })), null, 1) + ';\n');
 
 /* ---------- where to stay ---------- */
@@ -445,12 +464,12 @@ for (const [k, st] of Object.entries(STAY)) {
   const p = site.pages[st.src], with_ = tours.filter(t => t.stays.includes(k));
   page({
     file: `stay/${st.slug}/index.html`,
-    title: { en: p.en.title, de: p.de.title },
+    title: { en: p.en.title, de: p.de.title, ko: p.ko?.title },
     desc: firstText(p.en.html),
     hero: stayImg(k),
-    main: `${hero({ img: stayImg(k), crumbs: [['Where to Stay', '/stay/']], eyebrow: 'Where to Stay', h1: bi(p.en.title, p.de.title) })}
+    main: `${hero({ img: stayImg(k), crumbs: [['Where to Stay', '/stay/']], eyebrow: 'Where to Stay', h1: bi(p.en.title, p.de.title, p.ko?.title) })}
 ${subnav(Object.values(STAY).map(x => [x.name, `/stay/${x.slug}/`]), `/stay/${st.slug}/`)}
-${doc({ en: p.en.html, de: p.de.html })}
+${doc({ en: p.en.html, de: p.de.html, ko: p.ko.html })}
 ${with_.length ? `
 <section class="more">
   <div class="wrap">
@@ -498,33 +517,33 @@ const LEGAL = [['FAQ', '/faq/'], ['Privacy Policy', '/privacy/'], ['Terms of Ser
 function aboutUs(p) {
   const part = l => { const h = p[l].html, ps = [...h.split('<h2>')[1].matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m => m[1].trim());
     const info = (h.match(/<p><strong>[^<]*<\/strong><br>([\s\S]*?)<\/p>/) || [, ''])[1].split(/<br>\s*/).map(s => s.trim());
-    return { h2: (h.match(/<h2>([^<]*)<\/h2>/) || [, ''])[1], ps, img: (h.match(/<img src="([^"]+)"/) || [, ''])[1], name: (h.match(/<h3>([^<]*)<\/h3>/) || [, ''])[1], role: (h.match(/<p><strong>([^<]*)<\/strong><\/p>/) || [, ''])[1], company: (h.match(/<p><strong>([^<]*)<\/strong><br>/) || [, ''])[1], address: (info.find(s => /^(Address|Adresse):/.test(s)) || '').replace(/^[^:]+:\s*/, '') }; };
-  const e = part('en'), d = part('de');
+    return { h2: (h.match(/<h2>([^<]*)<\/h2>/) || [, ''])[1], ps, img: (h.match(/<img src="([^"]+)"/) || [, ''])[1], name: (h.match(/<h3>([^<]*)<\/h3>/) || [, ''])[1], role: (h.match(/<p><strong>([^<]*)<\/strong><\/p>/) || [, ''])[1], company: (h.match(/<p><strong>([^<]*)<\/strong><br>/) || [, ''])[1], address: (info.find(s => /^(Address|Adresse|주소)\s*:/.test(s)) || '').replace(/^[^:]+:\s*/, '') }; };
+  const e = part('en'), d = part('de'), k = part('ko');
   const pics = ['nomadic-tour', 'land-of-the-tsaatans', 'gobi-desert-highlights'].map(s => (tours.find(t => t.slug === s) || tours[0]).hero);
   const icons = [I.ger, I.mountain, I.temple];
-  const stats = [[tours.length, 'Tours', 'Touren'], [new Set(tours.flatMap(t => t.cats.filter(c => !['top', 'signature'].includes(c)))).size, 'Regions', 'Regionen'], [Object.keys(STAY).length, 'Ways to stay', 'Unterkunftsarten'], [Math.max(...tours.map(t => t.days)), 'Days, the longest tour', 'Tage, die längste Reise']];
+  const stats = [[tours.length, 'Tours', 'Touren', '투어'], [new Set(tours.flatMap(t => t.cats.filter(c => !['top', 'signature'].includes(c)))).size, 'Regions', 'Regionen', '지역'], [Object.keys(STAY).length, 'Ways to stay', 'Unterkunftsarten', '숙박 형태'], [Math.max(...tours.map(t => t.days)), 'Days, the longest tour', 'Tage, die längste Reise', '일, 가장 긴 투어']];
   const html = s => s;
   return `
 <section class="au">
   <div class="wrap au-intro">
     <div class="au-lead">
-      <span class="eyebrow">${bi(e.h2, d.h2)}</span>
-      <p class="au-big"><span data-l="en">${html(e.ps[0])}</span><span data-l="de" lang="de">${html(d.ps[0])}</span></p>
-      <ul class="au-stats">${stats.map(s => `<li><b>${s[0]}</b><span>${bi(s[1], s[2])}</span></li>`).join('')}</ul>
+      <span class="eyebrow">${bi(e.h2, d.h2, k.h2)}</span>
+      <p class="au-big">${biRaw(html(e.ps[0]), html(d.ps[0]), html(k.ps[0]))}</p>
+      <ul class="au-stats">${stats.map(s => `<li><b>${s[0]}</b><span>${bi(s[1], s[2], s[3])}</span></li>`).join('')}</ul>
     </div>
     <div class="au-pics">${pics.map(s => `<img loading="lazy" src="${s}" alt="">`).join('')}</div>
   </div>
   <div class="wrap au-cards">${e.ps.slice(1).map((t, i) => `
-    <article class="au-card"><i>${icons[i % 3]}</i><p><span data-l="en">${html(t)}</span><span data-l="de" lang="de">${html(d.ps[i + 1] || t)}</span></p></article>`).join('')}
+    <article class="au-card"><i>${icons[i % 3]}</i><p>${biRaw(html(t), html(d.ps[i + 1] || t), html(k.ps[i + 1] || t))}</p></article>`).join('')}
   </div>
   <div class="wrap">
     <div class="au-team">
       <img class="au-photo" loading="lazy" src="${e.img}" alt="${esc(e.name)}">
       <div class="au-who">
         <h2>${esc(e.name)}</h2>
-        <p class="au-role">${bi(e.role, d.role)}</p>
-        <p class="au-co">${bi(e.company, d.company)}</p>
-        <p class="au-addr">${I.pin}<span>${bi(e.address, d.address)}</span></p>
+        <p class="au-role">${bi(e.role, d.role, k.role)}</p>
+        <p class="au-co">${bi(e.company, d.company, k.company)}</p>
+        <p class="au-addr">${I.pin}<span>${bi(e.address, d.address, k.address)}</span></p>
         <div class="au-acts">
           <a class="au-btn" href="tel:+97689077667">${ico('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>')}<span>+976 8907 7667</span></a>
           <a class="au-btn" href="https://wa.me/97689848514">${ico('<path d="M3.500 20.500l1.300-4.200A8.500 8.500 0 1 1 8 19.500l-4.500 1z"/>')}<span>WhatsApp</span></a>
@@ -539,12 +558,12 @@ for (const [dir, src, eyebrow] of DOCS) {
   const p = site.pages[src], img = p.sub || '/assets/img/header/lnZd6CJf6GAo9To3mRhgKBO0DRZgpuVc6EyONVmB.jpg';
   page({
     file: `${dir}/index.html`,
-    title: { en: p.en.title, de: p.de.title },
+    title: { en: p.en.title, de: p.de.title, ko: p.ko?.title },
     desc: firstText(p.en.html),
     hero: img,
     cls: src === 'about_list' ? 'p-about' : src === 'news_about' ? 'p-us' : '',
-    main: `${hero({ img, eyebrow, crumbs: eyebrow ? [['Seasons', '/#seasons']] : [], h1: bi(p.en.title, p.de.title) })}${eyebrow ? subnav(SEASONS, `/${dir}/`) : dir === 'terms' ? subnav(LEGAL, '/terms/') : ''}
-${src === 'news_about' ? aboutUs(p) : doc({ en: p.en.html, de: p.de.html, wide: src !== 'reservations_terms', post: src === 'about_list' ? aboutMarkup : undefined })}`
+    main: `${hero({ img, eyebrow, crumbs: eyebrow ? [['Seasons', '/#seasons']] : [], h1: bi(p.en.title, p.de.title, p.ko?.title) })}${eyebrow ? subnav(SEASONS, `/${dir}/`) : dir === 'terms' ? subnav(LEGAL, '/terms/') : ''}
+${src === 'news_about' ? aboutUs(p) : doc({ en: p.en.html, de: p.de.html, ko: p.ko.html, wide: src !== 'reservations_terms', post: src === 'about_list' ? aboutMarkup : undefined })}`
   });
 }
 
@@ -553,17 +572,17 @@ ${src === 'news_about' ? aboutUs(p) : doc({ en: p.en.html, de: p.de.html, wide: 
   const img = '/assets/img/header/lnZd6CJf6GAo9To3mRhgKBO0DRZgpuVc6EyONVmB.jpg';
   for (const [dir, p] of [['privacy', PRIVACY], ['refund', REFUND]]) page({
     file: `${dir}/index.html`, title: p.title, desc: firstText(p.en), hero: img, cls: 'p-legal',
-    main: `${hero({ img, h1: bi(p.title.en, p.title.de) })}${subnav(LEGAL, `/${dir}/`)}
-${doc({ en: p.en, de: p.de })}`
+    main: `${hero({ img, h1: bi(p.title.en, p.title.de, p.title.ko) })}${subnav(LEGAL, `/${dir}/`)}
+${doc({ en: p.en, de: p.de, ko: p.ko })}`
   });
   page({
     file: 'faq/index.html', title: FAQ.title, desc: 'Booking, payment, cancellation and travelling in Mongolia: short answers to the questions our guests ask most.', hero: img, cls: 'p-legal',
-    main: `${hero({ img, h1: bi(FAQ.title.en, FAQ.title.de) })}${subnav(LEGAL, '/faq/')}
+    main: `${hero({ img, h1: bi(FAQ.title.en, FAQ.title.de, FAQ.title.ko) })}${subnav(LEGAL, '/faq/')}
 <section class="doc"><div class="wrap faq">${FAQ.groups.map(g => `
   <div class="faq-g">
-    <h2>${bi(g.en, g.de)}</h2>
+    <h2>${bi(g.en, g.de, g.ko)}</h2>
     <div>${g.items.map(q => `
-      <details class="faq-q"><summary>${bi(q.en[0], q.de[0])}</summary><div class="faq-a">${biBlock(q.en[1], q.de[1])}</div></details>`).join('')}
+      <details class="faq-q"><summary>${bi(q.en[0], q.de[0], q.ko?.[0])}</summary><div class="faq-a">${biBlock(q.en[1], q.de[1], q.ko?.[1])}</div></details>`).join('')}
     </div>
   </div>`).join('')}
 </div></section>`
@@ -588,20 +607,20 @@ function h2parts(html) {
   return parts.map(p => ({ title: p.title, html: html.slice(p.from, p.to).trim() }));
 }
 const BLOG = (() => {
-  const p = site.pages.about_list, en = h2parts(p.en.html), de = h2parts(p.de.html);
-  if (en.length !== de.length) throw new Error('About Mongolia: EN and DE have different sections');
+  const p = site.pages.about_list, en = h2parts(p.en.html), de = h2parts(p.de.html), ko = h2parts(p.ko.html);
+  if (en.length !== de.length || en.length !== ko.length) throw new Error('About Mongolia: EN, DE and KO have different sections');
   // the first "Food and Drink" part says the same as "Dining Experience", so only the second is used
   return [0, 2, 3, 4, 5].filter(i => en[i]).map(i => {
     const img = (en[i].html.match(/<img[^>]*? src="([^"]+)"/) || [])[1] || p.sub;
-    return { en: en[i], de: de[i], img, slug: key(en[i].title).replace(/^-|-$/g, ''), url: `/blog/${key(en[i].title).replace(/^-|-$/g, '')}/` };
+    return { en: en[i], de: de[i], ko: ko[i], img, slug: key(en[i].title).replace(/^-|-$/g, ''), url: `/blog/${key(en[i].title).replace(/^-|-$/g, '')}/` };
   });
 })();
 const blogCard = b => `
       <a class="bcard" href="${b.url}">
         <span class="bcard-img"><img loading="lazy" src="${b.img}" alt=""><span class="h2-badge">About Mongolia</span></span>
-        <h3>${bi(b.en.title, b.de.title)}</h3>
-        <p>${bi(firstText(b.en.html).slice(0, 120) + '…', firstText(b.de.html).slice(0, 120) + '…')}</p>
-        <span class="bcard-more"><span data-l="en">Read more</span><span data-l="de" lang="de">Weiterlesen</span> ${ARROW}</span>
+        <h3>${bi(b.en.title, b.de.title, b.ko?.title)}</h3>
+        <p>${bi(firstText(b.en.html).slice(0, 120) + '…', firstText(b.de.html).slice(0, 120) + '…', firstText(b.ko.html).slice(0, 75) + '…')}</p>
+        <span class="bcard-more">${bi('Read more', 'Weiterlesen', '더 읽기')} ${ARROW}</span>
       </a>`;
 const BLOG_HERO = '/assets/img/header/lnZd6CJf6GAo9To3mRhgKBO0DRZgpuVc6EyONVmB.jpg';
 page({
@@ -622,14 +641,14 @@ for (const b of BLOG) {
   page({
     file: `blog/${b.slug}/index.html`,
     v2: true,
-    title: { en: b.en.title, de: b.de.title },
+    title: { en: b.en.title, de: b.de.title, ko: b.ko?.title },
     desc: firstText(b.en.html),
     hero: b.img,
-    main: `${hero({ img: b.img, crumbs: [['Blog', '/blog/']], h1: bi(b.en.title, b.de.title) })}
+    main: `${hero({ img: b.img, crumbs: [['Blog', '/blog/']], h1: bi(b.en.title, b.de.title, b.ko?.title) })}
 <section class="doc">
   <div class="wrap">
     <article class="prose narrow">
-${biBlock(aboutMarkup(body(b.en.html)), aboutMarkup(body(b.de.html)))}
+${biBlock(aboutMarkup(body(b.en.html)), aboutMarkup(body(b.de.html)), aboutMarkup(body(b.ko.html)))}
     </article>
   </div>
 </section>
@@ -646,15 +665,15 @@ ${biBlock(aboutMarkup(body(b.en.html)), aboutMarkup(body(b.de.html)))}
 /* ---------- contact ---------- */
 {
   const c = site.contact;
-  const lab = i => bi(c.en.labels[i], c.de.labels[i]);
+  const lab = i => bi(c.en.labels[i], c.de.labels[i], c.ko?.labels[i]);
   // the office is in Ulaanbaatar: a city photo instead of the old letters picture
   const CONTACT_HERO = '/assets/img/header/3qrLE1y6zt8eUF0RsLX2GINxdt0QS2iEfm1N3XTN.jpg';
   page({
     file: 'contact/index.html',
-    title: { en: c.en.title, de: c.de.title },
+    title: { en: c.en.title, de: c.de.title, ko: c.ko?.title },
     desc: 'Contact Mongolei Tour in Ulaanbaatar: address, phone, WhatsApp and email.',
     hero: CONTACT_HERO,
-    main: `${hero({ img: CONTACT_HERO, h1: bi(c.en.title, c.de.title) })}
+    main: `${hero({ img: CONTACT_HERO, h1: bi(c.en.title, c.de.title, c.ko?.title) })}
 
 <section class="ct">
   <div class="wrap ct-grid">
@@ -662,14 +681,14 @@ ${biBlock(aboutMarkup(body(b.en.html)), aboutMarkup(body(b.de.html)))}
       <h2>${bi('Get in touch', 'Kontakt')}</h2>
       <p class="ct-lead">${bi('We usually answer within one working day.', 'Wir antworten in der Regel innerhalb eines Werktages.')}</p>
       <ul class="ct-rows">
-        <li><i>${I.pin}</i><div><span>${bi('Office', 'Büro')}</span><p><span data-l="en">${c.en.ps[0]}</span><span data-l="de" lang="de">${c.de.ps[0] || c.en.ps[0]}</span></p></div></li>
-        <li><i>${ico('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>')}</i><div><span>${bi(c.en.heads[2], c.de.heads[2])}</span><p><a href="tel:+97689077667">${c.en.ps[1]}</a></p></div></li>
+        <li><i>${I.pin}</i><div><span>${bi('Office', 'Büro')}</span><p>${biRaw(c.en.ps[0], c.de.ps[0] || c.en.ps[0], c.ko.ps[0] || c.en.ps[0])}</p></div></li>
+        <li><i>${ico('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>')}</i><div><span>${bi(c.en.heads[2], c.de.heads[2], c.ko?.heads[2])}</span><p><a href="tel:+97689077667">${c.en.ps[1]}</a></p></div></li>
         <li><i>${ico('<path d="M3.500 20.500l1.300-4.200A8.500 8.500 0 1 1 8 19.500l-4.500 1z"/>')}</i><div><span>WhatsApp</span><p><a href="https://wa.me/97689848514">+976 8984 8514</a></p></div></li>
-        <li><i>${ico('<path d="M3.5 6.500h17v11h-17zM3.5 7l8.5 6.500L20.5 7"/>')}</i><div><span>${bi(c.en.heads[3], c.de.heads[3])}</span><p><a href="mailto:${c.en.ps[3]}">${c.en.ps[3]}</a></p></div></li>
+        <li><i>${ico('<path d="M3.5 6.500h17v11h-17zM3.5 7l8.5 6.500L20.5 7"/>')}</i><div><span>${bi(c.en.heads[3], c.de.heads[3], c.ko?.heads[3])}</span><p><a href="mailto:${c.en.ps[3]}">${c.en.ps[3]}</a></p></div></li>
       </ul>
     </aside>
     <form class="form ct-form" id="contactForm" data-mailto="Info@mongoleitour.com">
-      <h3>${bi(c.en.heads[4], c.de.heads[4])}</h3>
+      <h3>${bi(c.en.heads[4], c.de.heads[4], c.ko?.heads[4])}</h3>
       <div class="fields">
         <div class="field"><label for="c-name">${lab(0)}</label><input id="c-name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="c-email">${lab(1)}</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
@@ -700,8 +719,8 @@ write('home-2/index.html', home.replace(/(<meta name="description"[^>]*>)/, '$1\
             <span class="h2-badge">${esc(CAT[t.cats[0]])}</span>
             <span class="h2-dur">${CLOCK}${t.dur.en}</span>
           </a>
-          <h3><a href="${t.url}">${bi(t.en.title, t.de.title)}</a></h3>
-          <p>${bi(t.placeEn.slice(0, 4).join(' · '), t.placeDe.slice(0, 4).join(' · '))}</p>
+          <h3><a href="${t.url}">${bi(t.en.title, t.de.title, t.ko?.title)}</a></h3>
+          <p>${bi(t.placeEn.slice(0, 4).join(' · '), t.placeDe.slice(0, 4).join(' · '), t.placeKo.slice(0, 4).join(' · '))}</p>
           <div class="h2-card-foot"><span class="price">from<b>${t.amount} €</b></span><a class="h2-more" href="${t.url}">View tour ${ARROW}</a></div>
         </article>`;
   const feats = [
@@ -724,7 +743,7 @@ write('home-2/index.html', home.replace(/(<meta name="description"[^>]*>)/, '$1\
   }).filter(d => d.n);
   const gobi = { ...(tours.find(t => t.slug === 'eagle-festival-trip') || tours[0]), hero: '/assets/img/imageupload/mh1OnPCdsczT3M5MsaRD6dvIJyhAwszm0dPw4Ron.jpg' };
   write('index.html', `<!DOCTYPE html>
-<html lang="en" data-title-en="Mongolei Tour — Mongolian Tour Agency" data-title-de="Mongolei Tour — Mongolei-Reiseagentur">
+<html lang="en" data-title-en="Mongolei Tour — Mongolian Tour Agency" data-title-de="Mongolei Tour — Mongolei-Reiseagentur" data-title-ko="Mongolei Tour — 몽골 전문 여행사">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -796,7 +815,7 @@ ${MORE(SEC('signature'), '/tours/?cat=signature', 'All signature tours')}
     <a class="h2-photo" href="${gobi.url}">
       <img loading="lazy" src="${gobi.hero}" alt="">
       <span class="h2-badge">${esc(CAT[gobi.cats[0]])}</span>
-      <span class="h2-pill">${bi(gobi.en.title, gobi.de.title)}</span>
+      <span class="h2-pill">${bi(gobi.en.title, gobi.de.title, gobi.ko?.title)}</span>
     </a>
   </div>
 </section>
@@ -830,4 +849,5 @@ ${FOOTER2.replace('</body>', '').replace(/<script src="\/assets\/js\/site\.js"><
 `);
 }
 
+if (KO_MISS.size) console.warn('No Korean in content/ko.json for:\n  ' + [...KO_MISS].join('\n  '));
 console.log(`built ${tours.length} tour pages, tours/, stay/ (${Object.keys(STAY).length}), ${DOCS.length} content pages, contact/`);
