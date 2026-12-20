@@ -1,0 +1,1 @@
+<nav class="subnav" aria-label="{{ __('Section') }}"><div class="wrap"><ul>@foreach ($items as [$st, $su])<li><a href="{{ $su }}"@if ($su === $current) aria-current="page"@endif>{{ $st }}</a></li>@endforeach</ul></div></nav>
