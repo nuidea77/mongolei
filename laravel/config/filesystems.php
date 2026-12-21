@@ -38,9 +38,11 @@ return [
             'report' => false,
         ],
 
+        // uploads are written straight into public/storage (public_html/storage on cPanel),
+        // so no `storage:link` symlink is needed on shared hosting
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            'root' => public_path('storage'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,
@@ -73,8 +75,6 @@ return [
     |
     */
 
-    'links' => [
-        public_path('storage') => storage_path('app/public'),
-    ],
+    'links' => [],
 
 ];

@@ -36,3 +36,14 @@ php artisan test            # phpunit.xml: mongolei_test мэдээллийн с
 Vercel нь PHP + MySQL ажиллуулдаггүй тул PHP 8.3+, MySQL/MariaDB-тэй хостинг (VPS, shared hosting, Laravel Forge г.м.) хэрэгтэй. Web серверийн root-ыг `public/` хавтас руу заана.
 
 Статик сайтыг (`/` repo-ийн үндэс) Vercel дээр хэвээр үлдээж болно: `.vercelignore` нь `laravel/` хавтсыг тэнд оруулахгүй.
+
+## cPanel (shared hosting) дээр байршуулах
+
+SSH-гүй cPanel-д зориулсан бэлэн багц:
+
+```bash
+deploy/build-cpanel.sh https://mongoleitour.com admin@mongoleitour.com
+# → dist/mongolei-cpanel.zip
+```
+
+Багц дотор `vendor/`, build хийгдсэн asset-ууд, `database.sql` (phpMyAdmin-д импортлох), `.env` (шинэ APP_KEY-тэй), admin-ий нууц үг болон алхам алхмаар заавар (`deploy/README-cPanel.md`) орсон байна. Зурагнууд `public/storage` руу шууд хадгалагдах тул `storage:link` хэрэггүй.
