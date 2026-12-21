@@ -355,5 +355,6 @@
     "The page you are looking for does not exist or has moved.": "찾으시는 페이지가 없거나 이동되었습니다.",
     "person": "1인",
     "Total": "총액",
-    "Prices": "요금"
+    "Prices": "요금",
+    "Your session expired. Please try again.": "세션이 만료되었습니다. 다시 시도해 주세요."
 }

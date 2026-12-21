@@ -25,6 +25,9 @@
             </div>
             <form method="POST" action="{{ route('admin.login.attempt') }}" class="space-y-5">
                 @csrf
+                @if (session('error'))
+                    <div class="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800 ring-1 ring-amber-200">{{ session('error') }}</div>
+                @endif
                 @if (session('success'))
                     <div class="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800 ring-1 ring-emerald-200">{{ session('success') }}</div>
                 @endif
