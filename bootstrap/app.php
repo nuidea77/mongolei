@@ -51,6 +51,14 @@ return Application::configure(basePath: dirname(__DIR__))
             }
             if ($request->isMethod('GET') || $request->isMethod('HEAD')) {
                 if ($request->is('admin', 'admin/*')) {
+                    // a form post the hosting firewall turned away arrives here as a GET (its error page)
+                    $blocked = (int) $request->server('REDIRECT_STATUS') >= 400;
+                    if (auth()->check() && $blocked) {
+                        Log::warning('admin form post blocked by the server', ['path' => $request->path(), 'status' => $request->server('REDIRECT_STATUS')]);
+
+                        return back()->with('error', 'The server blocked this save (hosting firewall). Reload the page with Ctrl+F5 and try again; if it keeps happening, ask your host to whitelist /admin in ModSecurity.');
+                    }
+
                     return redirect()->route(auth()->check() ? 'admin.dashboard' : 'admin.login');
                 }
                 $first = $request->segment(1);

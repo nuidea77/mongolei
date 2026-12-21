@@ -1,5 +1,6 @@
 import Alpine from 'alpinejs';
 import editor from './admin/editor';
+import { packForms } from './admin/packed-form';
 import { i18nForm, imageField, imageList, tourForm, settingsForm, slugify } from './admin/components';
 
 window.Alpine = Alpine;
@@ -20,5 +21,7 @@ document.addEventListener('submit', (e) => {
         e.stopImmediatePropagation();
     }
 }, true);
+
+packForms();
 
 Alpine.start();

@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 // the admin first, so /admin is never read as a page address
-Route::prefix('admin')->name('admin.')->group(base_path('routes/admin.php'));
+Route::prefix('admin')->name('admin.')->middleware(\App\Http\Middleware\UnpackFormPayload::class)->group(base_path('routes/admin.php'));
 
 // search engines
 Route::get('/sitemap.xml', [\App\Http\Controllers\Site\SeoController::class, 'sitemap'])->name('sitemap');

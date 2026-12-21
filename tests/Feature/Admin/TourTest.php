@@ -129,4 +129,35 @@ class TourTest extends AdminTestCase
         $this->assertDatabaseMissing('tours', ['id' => $tour->id]);
         $this->assertDatabaseMissing('tour_days', ['tour_id' => $tour->id]);
     }
+
+    public function test_packed_form_post_is_unpacked_before_saving(): void
+    {
+        $tour = $this->seedContent();
+        $this->actingAsAdmin();
+
+        $payload = $this->payload(['slug' => 'naadam-tour', 'title' => ['en' => 'Packed', 'de' => 'Gepackt', 'ko' => '포장']]);
+        $payload['itinerary'] = [['label' => '1', 'title' => $this->tri('Day'), 'body' => ['en' => '<p style="color:red"><img src="/a.jpg"></p>', 'de' => '', 'ko' => '']]];
+        $payload['prices'] = ['1' => '', '2' => '2100', '3' => '', '4' => '', '5' => '', '6' => ''];
+        $pairs = [];
+        foreach (explode('&', http_build_query($payload)) as $part) {
+            [$k, $v] = array_pad(explode('=', $part, 2), 2, '');
+            $pairs[] = [urldecode($k), urldecode($v)];
+        }
+
+        $this->put(route('admin.tours.update', $tour), ['_payload' => base64_encode(json_encode($pairs))])
+            ->assertSessionHasNoErrors()->assertRedirect(route('admin.tours.edit', 'naadam-tour'));
+
+        $tour->refresh();
+        $this->assertSame('포장', $tour->title['ko']);
+        $this->assertSame([2 => 2100], $tour->perPerson());
+        $this->assertStringContainsString('<img src="/a.jpg"', $tour->tourDays()->first()->body['en']);
+    }
+
+    public function test_packed_names_unpack_like_php(): void
+    {
+        $pairs = [['a[]', '1'], ['a[]', '2'], ['b[x][y]', 'z'], ['c', 'd'], ['e[0][n]', 'p'], ['e[0][m]', 'q']];
+        $req = \Illuminate\Http\Request::create('/admin/x', 'POST', ['_token' => 't', '_payload' => base64_encode(json_encode($pairs))]);
+        (new \App\Http\Middleware\UnpackFormPayload)->handle($req, fn () => response('ok'));
+        $this->assertSame(['_token' => 't', 'a' => ['1', '2'], 'b' => ['x' => ['y' => 'z']], 'c' => 'd', 'e' => [['n' => 'p', 'm' => 'q']]], $req->request->all());
+    }
 }
