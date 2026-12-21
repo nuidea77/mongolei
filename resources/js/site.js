@@ -160,42 +160,28 @@
     if(bbInfo && tBook){ bbInfo.setAttribute('role', 'button'); bbInfo.tabIndex = 0; bbInfo.style.cursor = 'pointer';
       var toBook = function(){ tBook.scrollIntoView({behavior: 'smooth', block: 'start'}); };
       bbInfo.addEventListener('click', toBook); bbInfo.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toBook(); } }); }
-    // price per person: the group size and comfort level pick the price on the booking card
+    // price per person: the number of travellers picks the price on the booking card
     var tp = document.getElementById('tprice');
     if(tp){
       var TP = JSON.parse(tp.dataset.prices), tpO = 0; // the first level's prices are the tour's prices
       var tpPrice = document.querySelector('.tcard-price'), tpOpt = document.getElementById('tb-opt'), tpBar = document.querySelector('.bookbar b');
-      var tpTot = document.getElementById('tb-total');
-      var tpOrig = tpPrice.innerHTML, tpBarOrig = tpBar ? tpBar.innerHTML : '';
-      var bi2 = function(en, de, ko){ return '<span data-l="en">' + en + '</span><span data-l="de" lang="de">' + de + '</span><span data-l="ko" lang="ko">' + (ko == null ? en : ko) + '</span>'; };
+            var bi2 = function(en, de, ko){ return '<span data-l="en">' + en + '</span><span data-l="de" lang="de">' + de + '</span><span data-l="ko" lang="ko">' + (ko == null ? en : ko) + '</span>'; };
       var onReq = bi2('on request', 'auf Anfrage', '별도 문의');
-      // "€2,820" × 3 → "€8,460" in the format of each language
-      var times = function(s, n, loc){
-        var v = parseInt(String(s).replace(/[^\d]/g, ''), 10);
-        if(!v || !/\d/.test(s)) return null;
-        return String(s).replace(/\d[\d.,\s]*\d|\d/, (v * n).toLocaleString(loc));
-      };
       var tpRender = function(){
         var n = +tbPax.value, sz = TP.sizes.filter(function(s){ return s[0] === n; })[0], lv = TP.opts[tpO];
-        tp.querySelectorAll('.tpx-list button').forEach(function(b){
-          var k = +b.dataset.n, p = lv.p[k];
-          b.setAttribute('aria-pressed', k === n);
-          b.querySelector('b').innerHTML = p ? bi2(p[0], p[1], p[2]) : onReq;
-        });
         var p = sz && lv.p[n];
         if(p){
           tpPrice.innerHTML = bi2(p[0] + ' <small>/ person</small>', p[1] + ' <small>/ Person</small>', p[2] + ' <small>/ 1인</small>');
           tpOpt.innerHTML = bi2(sz[1], sz[2], sz[3]);
           tpOpt.hidden = false;
-          var t = [times(p[0], n, 'en-US'), times(p[1], n, 'de-DE'), times(p[2], n, 'en-US')];
-          if(tpTot){ tpTot.hidden = !t[0]; if(t[0]) tpTot.querySelector('b').innerHTML = bi2(t[0], t[1] || t[0], t[2] || t[0]); }
           if(tpBar) tpBar.innerHTML = tpPrice.innerHTML;
         } else {
-          tpPrice.innerHTML = tpOrig; tpOpt.hidden = true; if(tpTot) tpTot.hidden = true;
-          if(tpBar) tpBar.innerHTML = tpBarOrig;
+          // no price for this group size: ask for one
+          tpPrice.innerHTML = onReq; tpOpt.hidden = false;
+          tpOpt.innerHTML = sz ? bi2(sz[1], sz[2], sz[3]) : bi2(n + (n === 1 ? ' person' : ' persons'), n + (n === 1 ? ' Person' : ' Personen'), n + '명');
+          if(tpBar) tpBar.innerHTML = onReq;
         }
       };
-      tp.querySelectorAll('.tpx-list button').forEach(function(b){ b.addEventListener('click', function(){ tbPax.value = b.dataset.n; tpRender(); tbSync(); }); });
       document.querySelectorAll('.tstep button').forEach(function(b){ b.addEventListener('click', function(){ tpRender(); tbSync(); }); });
       tpRender(); tbSync();
     }

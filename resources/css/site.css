@@ -2171,17 +2171,6 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 @media (max-width:560px){.bgrid{grid-template-columns:1fr}.h2-blog .bgrid .bcard:nth-child(3){display:flex}}
 
 /* ===== Tour page: price per person picker ===== */
-/* price per person on the booking card: one row per group size */
-.tpx{display:flex;flex-direction:column;gap:16px;grid-column:1 / -1;min-width:0}
-.tpx-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.tpx-list li + li{border-top:1px solid var(--line)}
-.tpx-list button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 14px;border:0;background:#fff;color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer;transition:background .2s}
-.tpx-list button:hover{background:var(--tbg)}
-.tpx-list button span{color:var(--ink-soft)}
-.tpx-list b{font-weight:700;font-variant-numeric:lining-nums tabular-nums}
-.tpx-list b span{color:inherit}
-.tpx-list button[aria-pressed="true"]{background:var(--h2-ink,var(--blue));color:#fff}
-.tpx-list button[aria-pressed="true"] span{color:inherit}
 .tcard-price small{font-size:.5em;font-weight:500;opacity:.7;letter-spacing:0}
 .tcard-opt{margin-top:6px;font-size:13px;opacity:.75}
 .bookbar b small{font-size:.75em;font-weight:500;opacity:.7}
@@ -2346,9 +2335,6 @@ button.wa{border:0;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 @keyframes flashOut{to{opacity:0;visibility:hidden}}
 .form-err{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#fdecec;color:#9b1c1c;font-size:14px}
 
-.t2 .tpx .tf > span{display:block;margin-bottom:7px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
-.t2 .tcard-body > #tb-total{padding:4px 0 14px}
-.t2 .tcard-body > #tb-total b{font-size:1.25rem;font-weight:700}
 /* small screens: the booking card follows the tour text, the bottom bar jumps to it */
 @media (max-width:1000px){
   .tpage .tside{display:grid;position:static;margin-top:8px}

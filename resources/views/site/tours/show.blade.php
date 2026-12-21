@@ -100,12 +100,7 @@
             <div class="tstep"><button type="button" data-d="-1" aria-label="{{ __('Fewer travellers') }}">−</button><output id="tb-pax">2</output><button type="button" data-d="1" aria-label="{{ __('More travellers') }}">+</button></div>
           </div>
 @if ($prices)
-          <div class="tpx" id="tprice" data-prices="{{ json_encode($prices, JSON_UNESCAPED_UNICODE) }}">
-            <div class="tf"><span>{{ $prices['title'][$li] }}</span>
-              <ul class="tpx-list">@foreach ($prices['sizes'] as $sz)<li><button type="button" data-n="{{ $sz[0] }}" aria-pressed="false"><span>{{ $sz[$li + 1] }}</span><b>{{ $prices['opts'][0]['p'][$sz[0]][$li] ?? __('on request') }}</b></button></li>@endforeach</ul>
-            </div>
-          </div>
-          <div class="trow" id="tb-total" hidden><span>{{ __('Total') }}</span><b></b></div>
+          <div id="tprice" hidden data-prices="{{ json_encode($prices, JSON_UNESCAPED_UNICODE) }}"></div>
 @endif
           <div class="trow"><span>{{ __('Duration') }}</span><b>{{ $tour->durationLabel() }}</b></div>
           <a class="btn btn-blue" id="tb-go" href="{{ $bookUrl }}">{{ __('Book this tour') }} <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
