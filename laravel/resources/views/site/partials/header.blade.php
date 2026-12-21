@@ -42,7 +42,7 @@
   <div class="wrap header-in">
     <a class="brand" href="{{ lroute('home') }}" aria-label="{{ __('Mongolei Tour — Mongolian Tour Agency, home') }}">
       <img src="/assets/img/site/logo.png" alt="" width="407" height="239">
-      <span><b>Mongolei Tour</b><small>{{ __('Mongolian Tour Agency') }}</small></span>
+      <span><b>Mongolei Tour</b></span>
     </a>
 
     <ul class="nav" aria-label="{{ __('Main') }}">

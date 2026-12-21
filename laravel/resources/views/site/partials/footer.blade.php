@@ -58,7 +58,7 @@
       <div>
         <a class="brand" href="{{ lroute('home') }}">
           <img src="/assets/img/site/logo.png" alt="" width="407" height="239">
-          <span><b>Mongolei Tour</b><small style="display:block">{{ __('Mongolian Tour Agency') }}</small></span>
+          <span><b>Mongolei Tour</b></span>
         </a>
         <p class="ft-about">{{ __('Small-group and private tours across Mongolia, planned and guided by our local team in Ulaanbaatar.') }}</p>
         <div class="social">
