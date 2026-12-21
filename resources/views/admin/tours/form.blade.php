@@ -81,75 +81,29 @@
                 @include('admin.partials.tr-editor', ['name' => 'details', 'label' => 'Details (after the itinerary: included, not included …)', 'values' => $tour->details])
             </section>
 
-            {{-- price table --}}
-            <section class="{{ $card }}" x-init="initPrice()">
-                <div class="mb-3 flex flex-wrap items-center gap-3">
+            {{-- price per person by group size --}}
+            <section class="{{ $card }}">
+                <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                     <h3 class="font-semibold">Price per person</h3>
-                    <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="price_enabled" value="1" x-model="price.enabled" class="rounded border-slate-300"> Show the table</label>
-                    <span class="text-xs text-slate-500">Shown on the booking card. One price per person for each group size (1–6), e.g. €1,870. Only the first row is shown on the site. You edit the values of the selected language.</span>
+                    <span class="text-xs text-slate-500">In euro. The booking card shows the price for the chosen number of travellers; an empty field shows “on request”.</span>
                 </div>
-                <div x-show="price.enabled" x-cloak class="space-y-3" :data-tr-ignore="!price.enabled">
-                    <div class="max-w-md">
-                        <label class="mb-1 block text-xs font-medium text-slate-600">Table title</label>
-                        @foreach ($langs as $l => $ll)
-                            <input type="text" name="price_options[title][{{ $l }}]" x-model="price.title.{{ $l }}" x-show="lang === '{{ $l }}'" @if ($l !== 'en') x-cloak @endif
-                                   placeholder="Price per person ({{ $ll }})" class="{{ $input }}">
-                        @endforeach
-                    </div>
-                    <div class="overflow-x-auto rounded-lg border border-slate-200">
-                        <table class="min-w-full text-sm">
-                            <thead class="bg-slate-50">
-                                <tr>
-                                    <th class="px-2 py-2 text-left text-xs font-medium text-slate-500">Level \ Travellers</th>
-                                    <template x-for="(size, si) in price.sizes" :key="size.key">
-                                        <th class="min-w-28 px-2 py-2 align-top">
-                                            <div class="flex items-center gap-1">
-                                                <input type="number" min="1" :name="`price_options[sizes][${si}][n]`" x-model="size.n" class="w-14 rounded border border-slate-300 px-1.5 py-1 text-xs" title="Travellers">
-                                                <button type="button" class="ml-auto text-xs text-slate-400 hover:text-red-600" @click="removeSize(si)" title="Delete column">✕</button>
-                                            </div>
-                                            @foreach ($langs as $l => $ll)
-                                                <input type="text" :name="`price_options[sizes][${si}][label][{{ $l }}]`" x-model="size.label.{{ $l }}" x-show="lang === '{{ $l }}'" @if ($l !== 'en') x-cloak @endif
-                                                       placeholder="Name ({{ $ll }})" class="mt-1 w-full rounded border border-slate-300 px-1.5 py-1 text-xs font-normal">
-                                            @endforeach
-                                        </th>
-                                    </template>
-                                    <th class="px-2 py-2"><button type="button" class="whitespace-nowrap rounded-md border border-slate-300 bg-white px-2 py-1 text-xs hover:bg-slate-50" @click="addSize()">+ Column</button></th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100">
-                                <template x-for="(level, li) in price.levels" :key="level.key">
-                                    <tr>
-                                        <td class="min-w-44 px-2 py-2 align-top">
-                                            @foreach ($langs as $l => $ll)
-                                                <input type="text" :name="`price_options[levels][${li}][name][{{ $l }}]`" x-model="level.name.{{ $l }}" x-show="lang === '{{ $l }}'" @if ($l !== 'en') x-cloak @endif
-                                                       placeholder="Level name ({{ $ll }})" class="w-full rounded border border-slate-300 px-1.5 py-1 text-xs font-medium">
-                                            @endforeach
-                                            <div class="mt-1 flex gap-1">
-                                                <button type="button" class="{{ $small }}" @click="moveLevel(li, -1)" :disabled="li === 0">↑</button>
-                                                <button type="button" class="{{ $small }}" @click="moveLevel(li, 1)" :disabled="li === price.levels.length - 1">↓</button>
-                                                <button type="button" class="rounded-md px-2 py-1 text-xs text-red-600 hover:bg-red-50" @click="removeLevel(li)">Delete</button>
-                                            </div>
-                                        </td>
-                                        <template x-for="(cell, ci) in level.prices" :key="ci">
-                                            <td class="px-2 py-2 align-top">
-                                                @foreach ($langs as $l => $ll)
-                                                    <input type="text" :name="`price_options[levels][${li}][prices][${ci}][{{ $l }}]`" x-model="cell.{{ $l }}" x-show="lang === '{{ $l }}'" @if ($l !== 'en') x-cloak @endif
-                                                           placeholder="€" class="w-full rounded border border-slate-300 px-1.5 py-1 text-xs">
-                                                @endforeach
-                                            </td>
-                                        </template>
-                                        <td></td>
-                                    </tr>
-                                </template>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium hover:bg-slate-50" @click="addLevel()">+ Add level</button>
-                        <button type="button" class="rounded-lg px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100" @click="copyPrices()" title="Copies the English price into empty DE / KR cells">EN prices to DE/KR</button>
-                        <button type="button" class="rounded-lg px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100" @click="fillSizes()" x-show="[1,2,3,4,5,6].some((n) => !price.sizes.some((s) => +s.n === n))">+ 1–6 travellers</button>
-                    </div>
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+                    @foreach (\App\Models\Tour::GROUP_SIZES as $n)
+                        <label class="block">
+                            <span class="mb-1 block text-xs font-medium text-slate-600">{{ $n }} {{ $n === 1 ? 'person' : 'persons' }}</span>
+                            <span class="relative block">
+                                <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-slate-400">€</span>
+                                <input type="number" min="1" step="1" inputmode="numeric" name="prices[{{ $n }}]" value="{{ old('prices.'.$n, $tour->perPerson()[$n] ?? '') }}"
+                                       placeholder="—" class="{{ $input }} pl-7 tabular-nums {{ $errors->has('prices.'.$n) ? 'border-red-400' : '' }}">
+                            </span>
+                        </label>
+                    @endforeach
                 </div>
+                @if ($errors->has('prices.*'))<p class="mt-2 text-xs text-red-600">{{ $errors->first('prices.*') }}</p>@endif
+                <p class="mt-3 text-xs text-slate-500">
+                    “Prices from” on the tour cards is the lowest of these.
+                    @if ($tour->exists && $tour->price_from) Now: <b class="font-semibold text-slate-700">€{{ number_format($tour->price_from) }}</b> @endif
+                </p>
             </section>
         </div>
 
@@ -166,7 +120,7 @@
                     <p class="mt-1 text-xs text-slate-500">Left empty, it is made from the English title.</p>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
-                    @foreach (['days' => 'Days', 'nights' => 'Nights', 'price_from' => 'Price from (€)', 'sort' => 'Order'] as $f => $label)
+                    @foreach (['days' => 'Days', 'nights' => 'Nights', 'sort' => 'Order'] as $f => $label)
                         <div>
                             <label class="mb-1 block text-sm font-medium text-slate-700">{{ $label }}</label>
                             <input type="number" min="0" name="{{ $f }}" value="{{ old($f, $tour->{$f}) }}" class="{{ $input }} {{ $errors->has($f) ? 'border-red-400' : '' }}">

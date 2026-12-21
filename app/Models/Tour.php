@@ -16,12 +16,12 @@ class Tour extends Model
 
     protected $fillable = [
         'slug', 'title', 'summary', 'overview', 'details', 'categories', 'places', 'activities', 'stays',
-        'price_options', 'price_from', 'days', 'nights', 'hero_image', 'gallery', 'is_popular', 'is_published', 'sort',
+        'prices', 'price_from', 'days', 'nights', 'hero_image', 'gallery', 'is_popular', 'is_published', 'sort',
     ];
 
     protected $casts = [
         'categories' => 'array', 'places' => 'array', 'activities' => 'array', 'stays' => 'array',
-        'price_options' => 'array', 'gallery' => 'array', 'is_popular' => 'boolean', 'is_published' => 'boolean',
+        'prices' => 'array', 'gallery' => 'array', 'is_popular' => 'boolean', 'is_published' => 'boolean',
     ];
 
     public function tourDays(): HasMany
@@ -65,6 +65,23 @@ class Tour extends Model
         return $this->nights
             ? __(':d days · :n nights', ['d' => $this->days, 'n' => $this->nights])
             : __(':d days', ['d' => $this->days]);
+    }
+
+    /** group sizes that have a price per person */
+    public const GROUP_SIZES = [1, 2, 3, 4, 5, 6];
+
+    /** price per person (euro) by group size, only the sizes that have one: [2 => 2820, 3 => 2230, …] */
+    public function perPerson(): array
+    {
+        $out = [];
+        foreach (self::GROUP_SIZES as $n) {
+            $v = (int) (($this->prices ?? [])[$n] ?? ($this->prices ?? [])[(string) $n] ?? 0);
+            if ($v > 0) {
+                $out[$n] = $v;
+            }
+        }
+
+        return $out;
     }
 
     /** "Prices from 900€" in the current language */

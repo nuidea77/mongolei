@@ -65,33 +65,8 @@ class TourController extends Controller
             'days' => $tour->tourDays,
             'related' => $related,
             'stays' => $stays,
-            'prices' => $this->prices($tour->price_options),
+            'prices' => $tour->perPerson() ?: null,
             'li' => array_search(App::getLocale(), ['en', 'de', 'ko'], true) ?: 0,
         ]);
-    }
-
-    /** the price table in the shape the price picker script reads */
-    protected function prices(?array $po): ?array
-    {
-        if (! $po || empty($po['sizes']) || empty($po['levels'])) {
-            return null;
-        }
-        $l3 = fn ($v) => [tr_arr($v, 'en'), tr_arr($v, 'de'), tr_arr($v, 'ko')];
-        $sizes = array_map(fn ($s) => [(int) $s['n'], ...$l3($s['label'] ?? (string) $s['n'])], $po['sizes']);
-        usort($sizes, fn ($a, $b) => $a[0] <=> $b[0]);
-        $opts = array_map(function ($lv) use ($l3, $sizes) {
-            $p = [];
-            foreach ($sizes as $s) {
-                $cell = $lv['prices'][$s[0]] ?? $lv['prices'][(string) $s[0]] ?? null;
-                if ($cell && tr_arr($cell, 'en') !== '') {
-                    $p[$s[0]] = $l3($cell);
-                }
-            }
-            [$en, $de, $ko] = $l3($lv['name'] ?? '');
-
-            return ['en' => $en, 'de' => $de, 'ko' => $ko, 'p' => $p];
-        }, $po['levels']);
-
-        return ['title' => $l3($po['title'] ?? 'Price per person'), 'sizes' => $sizes, 'opts' => $opts];
     }
 }

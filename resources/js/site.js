@@ -163,24 +163,18 @@
     // price per person: the number of travellers picks the price on the booking card
     var tp = document.getElementById('tprice');
     if(tp){
-      var TP = JSON.parse(tp.dataset.prices), tpO = 0; // the first level's prices are the tour's prices
+      var TP = JSON.parse(tp.dataset.prices); // {"2": 2820, "3": 2230, …} euro per person by group size
       var tpPrice = document.querySelector('.tcard-price'), tpOpt = document.getElementById('tb-opt'), tpBar = document.querySelector('.bookbar b');
-            var bi2 = function(en, de, ko){ return '<span data-l="en">' + en + '</span><span data-l="de" lang="de">' + de + '</span><span data-l="ko" lang="ko">' + (ko == null ? en : ko) + '</span>'; };
-      var onReq = bi2('on request', 'auf Anfrage', '별도 문의');
+      var bi2 = function(en, de, ko){ return '<span data-l="en">' + en + '</span><span data-l="de" lang="de">' + de + '</span><span data-l="ko" lang="ko">' + (ko == null ? en : ko) + '</span>'; };
+      var eur = function(v, loc){ return '€' + v.toLocaleString(loc); };
       var tpRender = function(){
-        var n = +tbPax.value, sz = TP.sizes.filter(function(s){ return s[0] === n; })[0], lv = TP.opts[tpO];
-        var p = sz && lv.p[n];
-        if(p){
-          tpPrice.innerHTML = bi2(p[0] + ' <small>/ person</small>', p[1] + ' <small>/ Person</small>', p[2] + ' <small>/ 1인</small>');
-          tpOpt.innerHTML = bi2(sz[1], sz[2], sz[3]);
-          tpOpt.hidden = false;
-          if(tpBar) tpBar.innerHTML = tpPrice.innerHTML;
-        } else {
-          // no price for this group size: ask for one
-          tpPrice.innerHTML = onReq; tpOpt.hidden = false;
-          tpOpt.innerHTML = sz ? bi2(sz[1], sz[2], sz[3]) : bi2(n + (n === 1 ? ' person' : ' persons'), n + (n === 1 ? ' Person' : ' Personen'), n + '명');
-          if(tpBar) tpBar.innerHTML = onReq;
-        }
+        var n = +tbPax.value, v = TP[n];
+        tpOpt.innerHTML = bi2(n + (n === 1 ? ' person' : ' persons'), n + (n === 1 ? ' Person' : ' Personen'), n + '명');
+        tpOpt.hidden = false;
+        tpPrice.innerHTML = v
+          ? bi2(eur(v, 'en-US') + ' <small>/ person</small>', eur(v, 'de-DE') + ' <small>/ Person</small>', eur(v, 'en-US') + ' <small>/ 1인</small>')
+          : bi2('on request', 'auf Anfrage', '별도 문의');
+        if(tpBar) tpBar.innerHTML = tpPrice.innerHTML;
       };
       document.querySelectorAll('.tstep button').forEach(function(b){ b.addEventListener('click', function(){ tpRender(); tbSync(); }); });
       tpRender(); tbSync();

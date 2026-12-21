@@ -22,13 +22,8 @@ class TourTest extends AdminTestCase
                 ['label' => '1', 'title' => ['en' => 'Arrive', 'de' => 'Ankunft', 'ko' => '도착'], 'body' => ['en' => '<p>Day one</p>', 'de' => '<p>Tag eins</p>', 'ko' => '<p>첫날</p>']],
                 ['label' => '2-3', 'title' => ['en' => 'Dunes', 'de' => 'Dünen', 'ko' => '사구'], 'body' => ['en' => '<p style="color:red" class="x">Dunes</p>', 'de' => '', 'ko' => '']],
             ],
-            'price_enabled' => '1',
-            'price_options' => [
-                'title' => ['en' => 'Price per person', 'de' => 'Preis pro Person', 'ko' => '1인당'],
-                'sizes' => [['n' => '2', 'label' => ['en' => '2 persons', 'de' => '2 Personen', 'ko' => '2명']], ['n' => '4', 'label' => ['en' => '4 persons', 'de' => '4 Personen', 'ko' => '4명']]],
-                'levels' => [['name' => ['en' => 'Basic', 'de' => 'Basis', 'ko' => '기본'], 'prices' => [['en' => '€2,000', 'de' => '€2.000', 'ko' => '€2,000'], ['en' => '€1,500', 'de' => '€1.500', 'ko' => '€1,500']]]],
-            ],
-            'price_from' => '1500', 'days' => '8', 'nights' => '7',
+            'prices' => ['1' => '', '2' => '2000', '3' => '', '4' => '1500', '5' => '', '6' => ''],
+            'days' => '8', 'nights' => '7',
             'hero_image' => '', 'gallery' => ['/storage/uploads/a.jpg', '/assets/img/b.jpg', ''],
             'is_published' => '1', 'sort' => '3',
         ], $over);
@@ -59,9 +54,9 @@ class TourTest extends AdminTestCase
         $this->assertStringNotContainsString('javascript:', $tour->details['en']);
         $this->assertStringContainsString('href="https://ok.example"', $tour->details['en']);
 
-        // price table stored by group size
-        $this->assertSame('€1.500', $tour->price_options['levels'][0]['prices']['4']['de']);
-        $this->assertSame(4, $tour->price_options['sizes'][1]['n']);
+        // one price per person by group size; "from" is the lowest
+        $this->assertSame([2 => 2000, 4 => 1500], $tour->perPerson());
+        $this->assertSame(1500, $tour->price_from);
 
         $days = $tour->tourDays()->get();
         $this->assertCount(2, $days);
@@ -70,22 +65,30 @@ class TourTest extends AdminTestCase
         $this->assertSame('<p>Dunes</p>', $days[1]->body['en']);
     }
 
-    public function test_update_tour_replaces_itinerary_and_can_disable_prices(): void
+    public function test_update_tour_replaces_itinerary_and_can_clear_prices(): void
     {
         $tour = $this->seedContent();
         $this->actingAsAdmin();
 
         $payload = $this->payload(['slug' => 'naadam-tour', 'title' => ['en' => 'Naadam Festival', 'de' => 'Naadam Fest', 'ko' => '나담']]);
         $payload['itinerary'] = [['label' => '1', 'title' => ['en' => 'Only day', 'de' => 'Einziger Tag', 'ko' => '하루'], 'body' => ['en' => '<p>x</p>', 'de' => '<p>y</p>', 'ko' => '<p>z</p>']]];
-        unset($payload['price_enabled']);
+        $payload['prices'] = array_fill_keys(['1', '2', '3', '4', '5', '6'], '');
 
         $this->put(route('admin.tours.update', $tour), $payload)->assertSessionHasNoErrors()->assertRedirect(route('admin.tours.edit', 'naadam-tour'));
 
         $tour->refresh();
         $this->assertSame('Naadam Fest', $tour->title['de']);
-        $this->assertNull($tour->price_options);
+        $this->assertNull($tour->prices);
+        $this->assertSame(900, $tour->price_from, 'without prices the old "from" figure stays');
         $this->assertCount(1, $tour->tourDays);
         $this->assertSame('하루', $tour->tourDays[0]->title['ko']);
+    }
+
+    public function test_prices_must_be_whole_euros(): void
+    {
+        $this->actingAsAdmin();
+        $this->post(route('admin.tours.store'), $this->payload(['prices' => ['2' => 'abc', '3' => '-5']]))
+            ->assertSessionHasErrors(['prices.2', 'prices.3']);
     }
 
     public function test_validation_errors_are_in_mongolian(): void

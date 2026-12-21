@@ -133,50 +133,13 @@ export function imageList(initial = [], hero = null) {
     };
 }
 
-const sizeRow = (n) => ({ key: key(), n: String(n), label: n === 1
-    ? { en: '1 person', de: '1 Person', ko: '1명' }
-    : { en: `${n} persons`, de: `${n} Personen`, ko: `${n}명` } });
-
-/** the tour form: itinerary days, places and the price table */
+/** the tour form: itinerary days and places */
 export function tourForm(state) {
-    const price = state.price || {};
     return i18nForm({
         days: (state.days || []).map((d) => ({ key: key(), label: d.label, title: tri(d.title), body: tri(d.body) })),
         places: (state.places || []).map((p) => ({ key: key(), ...tri(p) })),
-        price: {
-            enabled: !!price.enabled,
-            title: tri(price.title),
-            sizes: (price.sizes || []).map((s) => ({ key: key(), n: s.n, label: tri(s.label) })),
-            levels: (price.levels || []).map((l) => ({ key: key(), name: tri(l.name), prices: (l.prices || []).map(tri) })),
-        },
         titleEn: '',
         slugTouched: false,
-
-        /** turning the table on for a tour without one starts it at 1–6 travellers, one level */
-        initPrice() {
-            this.$watch('price.enabled', (on) => { if (on) this.ensurePriceTable(); });
-            if (this.price.enabled) this.ensurePriceTable();
-        },
-        ensurePriceTable() {
-            const p = this.price;
-            if (!p.title.en) p.title = { en: 'Price per person', de: 'Preis pro Person', ko: '1인당 요금' };
-            if (!p.sizes.length) {
-                for (let n = 1; n <= 6; n++) p.sizes.push(sizeRow(n));
-                p.levels.forEach((l) => { while (l.prices.length < p.sizes.length) l.prices.push(tri()); });
-            }
-            if (!p.levels.length) p.levels.push({ key: key(), name: { en: 'Standard', de: 'Standard', ko: '스탠다드' }, prices: p.sizes.map(() => tri()) });
-        },
-        /** adds the 1–6 traveller columns this table is missing */
-        fillSizes() {
-            const have = this.price.sizes.map((s) => parseInt(s.n, 10));
-            for (let n = 1; n <= 6; n++) {
-                if (have.includes(n)) continue;
-                const at = this.price.sizes.findIndex((s) => parseInt(s.n, 10) > n);
-                const i = at < 0 ? this.price.sizes.length : at;
-                this.price.sizes.splice(i, 0, sizeRow(n));
-                this.price.levels.forEach((l) => l.prices.splice(i, 0, tri()));
-            }
-        },
 
         addDay() {
             const last = this.days[this.days.length - 1];
@@ -202,34 +165,6 @@ export function tourForm(state) {
             if (j < 0 || j >= this.places.length) return;
             const [p] = this.places.splice(i, 1);
             this.places.splice(j, 0, p);
-        },
-
-        addSize() {
-            const last = this.price.sizes[this.price.sizes.length - 1];
-            const n = last ? (parseInt(last.n, 10) || 0) + 1 : 2;
-            this.price.sizes.push(sizeRow(n));
-            this.price.levels.forEach((l) => l.prices.push(tri()));
-        },
-        removeSize(i) {
-            this.price.sizes.splice(i, 1);
-            this.price.levels.forEach((l) => l.prices.splice(i, 1));
-        },
-        addLevel() {
-            this.price.levels.push({ key: key(), name: tri(), prices: this.price.sizes.map(() => tri()) });
-        },
-        removeLevel(i) { this.price.levels.splice(i, 1); },
-        moveLevel(i, d) {
-            const j = i + d;
-            if (j < 0 || j >= this.price.levels.length) return;
-            const [l] = this.price.levels.splice(i, 1);
-            this.price.levels.splice(j, 0, l);
-        },
-        /** copy the English price of every cell into the empty DE / KR cells */
-        copyPrices() {
-            this.price.levels.forEach((l) => l.prices.forEach((p) => {
-                if (!p.de) p.de = p.en;
-                if (!p.ko) p.ko = p.en;
-            }));
         },
     });
 }

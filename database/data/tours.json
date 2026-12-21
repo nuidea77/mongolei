@@ -83,160 +83,14 @@
    "nomadic",
    "ger"
   ],
-  "price_options": {
-   "title": {
-    "en": "Price per person",
-    "de": "Preis pro Person",
-    "ko": "1인당 요금"
-   },
-   "sizes": [
-    {
-     "n": 2,
-     "label": {
-      "en": "2 persons",
-      "de": "2 Personen",
-      "ko": "2명"
-     }
-    },
-    {
-     "n": 3,
-     "label": {
-      "en": "3 persons",
-      "de": "3 Personen",
-      "ko": "3명"
-     }
-    },
-    {
-     "n": 4,
-     "label": {
-      "en": "4 persons",
-      "de": "4 Personen",
-      "ko": "4명"
-     }
-    },
-    {
-     "n": 5,
-     "label": {
-      "en": "5 persons",
-      "de": "5 Personen",
-      "ko": "5명"
-     }
-    },
-    {
-     "n": 6,
-     "label": {
-      "en": "6 persons",
-      "de": "6 Personen",
-      "ko": "6명"
-     }
-    }
-   ],
-   "levels": [
-    {
-     "name": {
-      "en": "Basic Option",
-      "de": "Basisoption",
-      "ko": "베이직 옵션"
-     },
-     "prices": {
-      "2": {
-       "en": "€2,820",
-       "de": "€2.820",
-       "ko": "€2,820"
-      },
-      "3": {
-       "en": "€2,230",
-       "de": "€2.230",
-       "ko": "€2,230"
-      },
-      "4": {
-       "en": "€1,870",
-       "de": "€1.870",
-       "ko": "€1,870"
-      },
-      "5": {
-       "en": "€1,770",
-       "de": "€1.770",
-       "ko": "€1,770"
-      },
-      "6": {
-       "en": "€1,610",
-       "de": "€1.610",
-       "ko": "€1,610"
-      }
-     }
-    },
-    {
-     "name": {
-      "en": "Medium Comfort",
-      "de": "Mittelkomfort",
-      "ko": "미디엄 컴포트"
-     },
-     "prices": {
-      "2": {
-       "en": "€3,350",
-       "de": "€3.350",
-       "ko": "€3,350"
-      },
-      "3": {
-       "en": "€2,720",
-       "de": "€2.720",
-       "ko": "€2,720"
-      },
-      "4": {
-       "en": "€2,340",
-       "de": "€2.340",
-       "ko": "€2,340"
-      },
-      "5": {
-       "en": "€2,230",
-       "de": "€2.230",
-       "ko": "€2,230"
-      },
-      "6": {
-       "en": "€2,050",
-       "de": "€2.050",
-       "ko": "€2,050"
-      }
-     }
-    },
-    {
-     "name": {
-      "en": "Comfort Option",
-      "de": "Komfortoption",
-      "ko": "컴포트 옵션"
-     },
-     "prices": {
-      "2": {
-       "en": "€3,760",
-       "de": "€3.760",
-       "ko": "€3,760"
-      },
-      "3": {
-       "en": "€3,060",
-       "de": "€3.060",
-       "ko": "€3,060"
-      },
-      "4": {
-       "en": "€2,620",
-       "de": "€2.620",
-       "ko": "€2,620"
-      },
-      "5": {
-       "en": "€2,500",
-       "de": "€2.500",
-       "ko": "€2,500"
-      },
-      "6": {
-       "en": "€2,240",
-       "de": "€2.240",
-       "ko": "€2,240"
-      }
-     }
-    }
-   ]
+  "price_from": 1610,
+  "prices": {
+   "2": 2820,
+   "3": 2230,
+   "4": 1870,
+   "5": 1770,
+   "6": 1610
   },
-  "price_from": 900,
   "days": 14,
   "nights": 13,
   "hero_image": "/assets/img/travels/hYrpABlFXhpfXdtPH7rsaTskcpdiqIBz7r8ACGLK.jpg",
@@ -538,8 +392,8 @@
    "guest",
    "tent"
   ],
-  "price_options": null,
   "price_from": 1500,
+  "prices": null,
   "days": 16,
   "nights": 15,
   "hero_image": "/assets/img/travels/IbJlr2RIz4NWvMsS4UBSrdBY65lW1e5HyNdjR5w8.jpg",
@@ -883,8 +737,8 @@
    "tent",
    "guest"
   ],
-  "price_options": null,
   "price_from": 1200,
+  "prices": null,
   "days": 21,
   "nights": 20,
   "hero_image": "/assets/img/travels/5uobQEGPK9Xn3vcVe9GA1F10AJs9dyIQvvYdQ0tz.jpg",
@@ -1263,8 +1117,8 @@
    "nomadic",
    "ger"
   ],
-  "price_options": null,
   "price_from": 900,
+  "prices": null,
   "days": 12,
   "nights": 11,
   "hero_image": "/assets/img/travels/oz2EEz0aiKMy0jSH5fYIQ57X2IOHmZHcWZBBgafV.jpg",
@@ -1537,8 +1391,8 @@
   "stays": [
    "nomadic"
   ],
-  "price_options": null,
   "price_from": 1000,
+  "prices": null,
   "days": 14,
   "nights": 13,
   "hero_image": "/assets/img/travels/xwXXsh6VMfAlMy2GTO9ow2KfXrEV5z2OQ6KCz25u.jpg",
@@ -1851,8 +1705,8 @@
    "hotel",
    "nomadic"
   ],
-  "price_options": null,
   "price_from": 2000,
+  "prices": null,
   "days": 25,
   "nights": 24,
   "hero_image": "/assets/img/travels/o4mUUDGQoG7oB1k0xV4AJjkTEU1y6gRYHU2qZlRZ.jpg",
@@ -2282,8 +2136,8 @@
    "ger",
    "tent"
   ],
-  "price_options": null,
   "price_from": 1000,
+  "prices": null,
   "days": 10,
   "nights": 9,
   "hero_image": "/assets/img/travels/1ctCk2CBTp0wHMslI1IZ3K47N4VZwTjTcnImWqtS.jpg",
@@ -2534,8 +2388,8 @@
    "nomadic",
    "ger"
   ],
-  "price_options": null,
   "price_from": 1500,
+  "prices": null,
   "days": 12,
   "nights": 0,
   "hero_image": "/assets/img/travels/4zQCiXYs9HmY1EnSzqnSC2mJ0wZgzbLT6hWJdsXC.jpg",
@@ -2808,8 +2662,8 @@
   "stays": [
    "hotel"
   ],
-  "price_options": null,
   "price_from": 1500,
+  "prices": null,
   "days": 20,
   "nights": 19,
   "hero_image": "/assets/img/travels/zLutCsqp4587LmIjAnkLREqeftTlx7AMXba0q5V5.jpg",
@@ -3196,8 +3050,8 @@
    "tent",
    "guest"
   ],
-  "price_options": null,
   "price_from": 1000,
+  "prices": null,
   "days": 21,
   "nights": 20,
   "hero_image": "/assets/img/travels/utoXQ7heRpgS6dxdV5fPUmaZznBAOofKJkV3vbhF.jpg",
@@ -3548,8 +3402,8 @@
    "hotel",
    "ger"
   ],
-  "price_options": null,
   "price_from": 2000,
+  "prices": null,
   "days": 14,
   "nights": 13,
   "hero_image": "/assets/img/travels/ZCjCYicmCzRgo78bzqRWFSjI55DBZsmeIdhoa4WZ.jpg",
@@ -3809,8 +3663,8 @@
   "stays": [
    "hotel"
   ],
-  "price_options": null,
   "price_from": 1500,
+  "prices": null,
   "days": 8,
   "nights": 7,
   "hero_image": "/assets/img/travels/dPh5OEhb47LmWmvXTVND5FCR7OfUfl00KvG8MCqu.jpg",
@@ -4020,8 +3874,8 @@
    "tent",
    "guest"
   ],
-  "price_options": null,
   "price_from": 1500,
+  "prices": null,
   "days": 21,
   "nights": 20,
   "hero_image": "/assets/img/brandtour/AVjaKLU4aYjLqrkCNQNGS9c6ktwr2KHXR2lfqiXq.jpg",
@@ -4360,8 +4214,8 @@
    "wildlife"
   ],
   "stays": [],
-  "price_options": null,
   "price_from": 700,
+  "prices": null,
   "days": 10,
   "nights": 20,
   "hero_image": "/assets/img/brandtour/QX5CGjcy67xJ7DMJg5JNy7AOdYU9QcGdsiiEUH1a.jpg",

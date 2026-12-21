@@ -100,7 +100,7 @@
             <div class="tstep"><button type="button" data-d="-1" aria-label="{{ __('Fewer travellers') }}">−</button><output id="tb-pax">2</output><button type="button" data-d="1" aria-label="{{ __('More travellers') }}">+</button></div>
           </div>
 @if ($prices)
-          <div id="tprice" hidden data-prices="{{ json_encode($prices, JSON_UNESCAPED_UNICODE) }}"></div>
+          <div id="tprice" hidden data-prices="{{ json_encode($prices) }}"></div>
 @endif
           <div class="trow"><span>{{ __('Duration') }}</span><b>{{ $tour->durationLabel() }}</b></div>
           <a class="btn btn-blue" id="tb-go" href="{{ $bookUrl }}">{{ __('Book this tour') }} <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7 6h7v7"/></svg></a>

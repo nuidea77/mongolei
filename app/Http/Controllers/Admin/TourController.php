@@ -136,40 +136,15 @@ class TourController extends Controller
         $places = array_map(fn ($p) => is_array($p) ? $this->tri($p) : ['en' => (string) $p, 'de' => '', 'ko' => ''],
             $has('places') ? array_values((array) old('places')) : ($tour->places ?? []));
 
-        if ($has('price_options') || $has('price_enabled')) {
-            $po = (array) old('price_options', []);
-            $price = $this->priceState($po, true, (bool) old('price_enabled'));
-        } else {
-            $price = $this->priceState($tour->price_options ?? [], false, ! empty($tour->price_options));
-        }
-
         return [
             'days' => $days,
             'places' => $places,
-            'price' => $price,
             'gallery' => $this->paths($has('gallery') ? old('gallery', []) : ($tour->gallery ?? [])),
             'hero' => (string) ($has('hero_image') ? old('hero_image') : $tour->hero_image),
             'categories' => $this->list($has('categories') ? old('categories') : ($tour->categories ?? [])),
             'activities' => $this->list($has('activities') ? old('activities') : ($tour->activities ?? [])),
             'stays' => $this->list($has('stays') ? old('stays') : ($tour->stays ?? [])),
         ];
-    }
-
-    /** price table in the shape of the form: prices are a list in the order of the sizes */
-    protected function priceState(array $po, bool $fromInput, bool $enabled): array
-    {
-        $sizes = array_values(array_map(fn ($s) => ['n' => (string) ($s['n'] ?? ''), 'label' => $this->tri($s['label'] ?? [])], (array) ($po['sizes'] ?? [])));
-        $levels = array_values(array_map(function ($lv) use ($sizes, $fromInput) {
-            $prices = (array) ($lv['prices'] ?? []);
-            $row = [];
-            foreach ($sizes as $i => $s) {
-                $row[] = $this->tri($fromInput ? ($prices[$i] ?? []) : ($prices[$s['n']] ?? []));
-            }
-
-            return ['name' => $this->tri($lv['name'] ?? []), 'prices' => $row];
-        }, (array) ($po['levels'] ?? [])));
-
-        return ['enabled' => $enabled, 'title' => $this->tri($po['title'] ?? []), 'sizes' => $sizes, 'levels' => $levels];
     }
 
     protected function save(Request $request, Tour $tour): void
@@ -194,9 +169,8 @@ class TourController extends Controller
             'itinerary.*.label' => ['required', 'string', 'max:20'],
             'itinerary.*.title.*' => ['nullable', 'string', 'max:255'],
             'itinerary.*.body.*' => ['nullable', 'string'],
-            'price_options' => ['nullable', 'array'],
-            'price_options.sizes.*.n' => ['required', 'integer', 'min:1', 'max:999'],
-            'price_from' => ['nullable', 'integer', 'min:0'],
+            'prices' => ['nullable', 'array'],
+            'prices.*' => ['nullable', 'integer', 'min:1', 'max:1000000'],
             'days' => ['required', 'integer', 'min:1', 'max:365'],
             'nights' => ['nullable', 'integer', 'min:0', 'max:365'],
             'hero_image' => ['nullable', 'string', 'max:500'],
@@ -205,7 +179,7 @@ class TourController extends Controller
             'sort' => ['nullable', 'integer', 'min:0'],
         ], [
             'itinerary.*.label' => 'Day number',
-            'price_options.sizes.*.n' => 'Travellers',
+            'prices.*' => 'Price per person',
             'summary.*' => 'Excerpt',
         ]);
 
@@ -216,7 +190,15 @@ class TourController extends Controller
         $gallery = $this->paths($data['gallery'] ?? []);
         $hero = trim((string) ($data['hero_image'] ?? '')) ?: ($gallery[0] ?? null);
 
-        DB::transaction(function () use ($request, $tour, $data, $slug, $places, $gallery, $hero) {
+        $prices = [];
+        foreach (Tour::GROUP_SIZES as $n) {
+            $v = (int) ($data['prices'][$n] ?? 0);
+            if ($v > 0) {
+                $prices[(string) $n] = $v;
+            }
+        }
+
+        DB::transaction(function () use ($request, $tour, $data, $slug, $places, $gallery, $hero, $prices) {
             $tour->fill([
                 'slug' => $slug,
                 'title' => $this->tri($data['title']),
@@ -227,8 +209,9 @@ class TourController extends Controller
                 'activities' => $this->list($request->input('activities')),
                 'stays' => $this->list($request->input('stays')),
                 'places' => $places,
-                'price_options' => $request->boolean('price_enabled') ? $this->priceFromInput((array) $request->input('price_options', [])) : null,
-                'price_from' => (int) ($data['price_from'] ?? 0),
+                'prices' => $prices ?: null,
+                // the lowest price per person; a tour without prices keeps the figure it had
+                'price_from' => $prices ? min($prices) : (int) $tour->price_from,
                 'days' => (int) $data['days'],
                 'nights' => (int) ($data['nights'] ?? 0),
                 'hero_image' => $hero,
@@ -248,29 +231,6 @@ class TourController extends Controller
                 ]);
             }
         });
-    }
-
-    /** form shape (prices by size position) → stored shape (prices by group size) */
-    protected function priceFromInput(array $po): ?array
-    {
-        $sizes = [];
-        foreach (array_values((array) ($po['sizes'] ?? [])) as $i => $s) {
-            $sizes[$i] = ['n' => (int) ($s['n'] ?? 0), 'label' => $this->tri($s['label'] ?? [])];
-        }
-        $levels = [];
-        foreach (array_values((array) ($po['levels'] ?? [])) as $lv) {
-            $prices = [];
-            $given = array_values((array) ($lv['prices'] ?? []));
-            foreach ($sizes as $i => $s) {
-                $prices[(string) $s['n']] = $this->tri($given[$i] ?? []);
-            }
-            $levels[] = ['name' => $this->tri($lv['name'] ?? []), 'prices' => $prices];
-        }
-        if (! $sizes && ! $levels) {
-            return null;
-        }
-
-        return ['title' => $this->tri($po['title'] ?? []), 'sizes' => array_values($sizes), 'levels' => $levels];
     }
 
     protected function uniqueSlug(string $base, ?int $ignoreId = null): string

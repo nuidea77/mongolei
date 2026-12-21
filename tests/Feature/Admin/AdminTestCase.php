@@ -38,11 +38,7 @@ abstract class AdminTestCase extends TestCase
             'slug' => 'naadam-tour', 'title' => $this->tri('Naadam Tour'), 'summary' => $this->tri('Summary'),
             'overview' => $this->tri('<p>Overview</p>'), 'details' => $this->tri('<p>Details</p>'),
             'categories' => ['top', 'central'], 'places' => [$this->tri('Ulaanbaatar')], 'activities' => ['naadam'], 'stays' => ['ger'],
-            'price_options' => [
-                'title' => $this->tri('Price per person'),
-                'sizes' => [['n' => 2, 'label' => $this->tri('2 persons')], ['n' => 3, 'label' => $this->tri('3 persons')]],
-                'levels' => [['name' => $this->tri('Basic'), 'prices' => ['2' => $this->tri('€2,000'), '3' => $this->tri('€1,800')]]],
-            ],
+            'prices' => ['2' => 2000, '3' => 1800],
             'price_from' => 900, 'days' => 14, 'nights' => 13, 'hero_image' => '/assets/img/a.jpg', 'gallery' => ['/assets/img/a.jpg', '/assets/img/b.jpg'],
             'is_popular' => true, 'is_published' => true, 'sort' => 1,
         ]);

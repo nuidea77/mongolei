@@ -121,6 +121,15 @@
         </header>
 
         <main class="admin-in mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
+            @php($pendingDb = \App\Support\Migrations::pending())
+            @if ($pendingDb)
+                <form method="POST" action="{{ route('admin.database.update') }}" class="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                    @csrf
+                    <svg class="size-5 shrink-0 text-amber-600" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+                    <span class="flex-1"><b class="font-semibold">Database update needed.</b> The new version of the site changes the database ({{ count($pendingDb) }} {{ count($pendingDb) === 1 ? 'step' : 'steps' }}). Run it before editing content.</span>
+                    <button class="rounded-lg bg-amber-500 px-3 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-amber-600">Update database</button>
+                </form>
+            @endif
             @include('admin.partials.flash')
             @yield('content')
         </main>
