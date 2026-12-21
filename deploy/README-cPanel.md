@@ -123,3 +123,17 @@ DB_PASSWORD=таны_нууц_үг
 1. `mongolei-update.zip`-ийг `public_html` руу **Upload** хийгээд **Extract** дарна. Файлуудыг дарж бичихийг (overwrite) зөвшөөрнө.
 2. Zip-ийг устгана.
 3. Admin руу нэвтэрнэ. Дээд хэсэгт шар **“Database update needed”** гарвал **Update database** товчийг дарна. Өгөгдлийн санг Terminal, phpMyAdmin-гүйгээр шинэчилнэ. Энэ мөр гарахгүй бол өгөгдлийн санд өөрчлөлт ороогүй гэсэн үг.
+
+## Захиалга, мессежийн имэйл мэдэгдэл
+
+Шинэ захиалга (booking) болон холбоо барих мессеж ирэх бүрт **host@mongoleitour.com**-оос
+**info@mongoleitour.com** руу имэйл очно. Имэйлийн "Reply" дарахад шууд харилцагч руу хариулна.
+
+- cPanel-ийн `sendmail`-ээр илгээдэг тул нууц үг шаардлагагүй, `.env` засах шаардлагагүй.
+- cPanel → Email Accounts дээр `info@mongoleitour.com` хайрцаг (эсвэл forwarder) байх ёстой.
+- Хаягийг солих бол `public_html/.env`-д нэмнэ:
+  `NOTIFY_TO=other@mongoleitour.com`, `NOTIFY_FROM=host@mongoleitour.com`
+- Имэйл ирэхгүй бол `public_html/storage/logs/laravel.log` дотор `notification mail failed` гэж хайна.
+  Хостинг sendmail-ийг хаасан бол SMTP ашиглана: `.env`-д
+  `NOTIFY_MAILER=smtp`, `MAIL_HOST=mail.mongoleitour.com`, `MAIL_PORT=465`, `MAIL_SCHEME=smtps`,
+  `MAIL_USERNAME=host@mongoleitour.com`, `MAIL_PASSWORD=…` (host@ хайрцагны нууц үг).

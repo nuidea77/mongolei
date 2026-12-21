@@ -8,6 +8,16 @@ $ico = fn ($d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 
 return [
     // Google Search Console ownership check (meta tag); GOOGLE_SITE_VERIFICATION in .env overrides it
+    // new booking requests and contact messages are mailed to the team.
+    // "sendmail" works on cPanel without a password; set NOTIFY_MAILER=smtp
+    // (plus the MAIL_* settings) to send through a mailbox instead, or "log" to switch it off.
+    'notify' => [
+        'to' => env('NOTIFY_TO', 'info@mongoleitour.com'),
+        'from' => env('NOTIFY_FROM', 'host@mongoleitour.com'),
+        'from_name' => env('NOTIFY_FROM_NAME', 'Mongolei Tour'),
+        'mailer' => env('NOTIFY_MAILER', 'sendmail'),
+    ],
+
     'google_verification' => env('GOOGLE_SITE_VERIFICATION', 'RNuvRq5pViMxxZsmxvX3PZ7bZQYzWdSfsKFrFjnRD6M'),
 
     // short line under each signature tour on the home page (English key; other tours use their summary)

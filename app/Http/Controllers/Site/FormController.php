@@ -8,7 +8,10 @@ use App\Models\Message;
 use App\Models\Tour;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use App\Mail\InboxNotice;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 /** booking requests, contact messages and newsletter sign-ups: saved for the admin inbox */
 class FormController extends Controller
@@ -35,7 +38,7 @@ class FormController extends Controller
             $option = $m[1];
         }
 
-        Booking::create([
+        $booking = Booking::create([
             'tour_id' => $tour?->id,
             'tour_name' => $tour ? $tour->tr('title', 'en') : ($data['tour'] ?? null),
             'name' => $data['name'],
@@ -49,6 +52,7 @@ class FormController extends Controller
             'locale' => App::getLocale(),
             'status' => 'new',
         ]);
+        $this->notify($booking);
 
         return back()->with('sent', __('Thank you! We will get back to you within one working day.'));
     }
@@ -64,10 +68,11 @@ class FormController extends Controller
             'subject' => ['nullable', 'string', 'max:190'],
             'message' => ['required', 'string', 'max:5000'],
         ]);
-        Message::create([
+        $message = Message::create([
             'name' => $data['name'], 'email' => $data['email'], 'subject' => $data['subject'] ?? null,
             'body' => $data['message'], 'locale' => App::getLocale(),
         ]);
+        $this->notify($message);
 
         return back()->with('sent', __('Thank you for your message. We will reply soon.'));
     }
@@ -88,6 +93,20 @@ class FormController extends Controller
         ]);
 
         return back()->with('sent', __('Thank you for subscribing!'));
+    }
+
+    /** mail the team; the request is already saved, so a mail problem never fails the form */
+    protected function notify(Booking|Message $item): void
+    {
+        $to = config('site.notify.to');
+        if (! $to) {
+            return;
+        }
+        try {
+            Mail::mailer(config('site.notify.mailer'))->to($to)->send(new InboxNotice($item));
+        } catch (\Throwable $e) {
+            Log::error('notification mail failed', ['item' => $item::class.'#'.$item->id, 'error' => $e->getMessage()]);
+        }
     }
 
     /** a hidden field people never see; bots fill it */

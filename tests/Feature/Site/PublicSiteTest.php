@@ -2,12 +2,14 @@
 
 namespace Tests\Feature\Site;
 
+use App\Mail\InboxNotice;
 use App\Models\Booking;
 use App\Models\Message;
 use App\Models\Page;
 use App\Models\Tour;
 use App\Models\UiString;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class PublicSiteTest extends TestCase
@@ -128,5 +130,37 @@ class PublicSiteTest extends TestCase
     {
         Tour::where('slug', 'naadam-tour')->first()->update(['places' => [['en' => '<script>x</script>', 'de' => 'a', 'ko' => 'b']]]);
         $this->get('/tours/naadam-tour')->assertDontSee('<script>x</script>', false);
+    }
+
+    public function test_new_booking_and_message_are_mailed_to_the_team(): void
+    {
+        Mail::fake();
+        $this->post('/booking', [
+            'name' => 'Kim', 'email' => 'kim@example.com', 'tour' => 'naadam-tour',
+            'start' => now()->addMonth()->toDateString(), 'pax' => 3, 'msg' => 'We are <b>three</b>',
+        ])->assertSessionHas('sent');
+        $this->post('/contact', ['name' => 'Anna', 'email' => 'anna@example.com', 'subject' => 'Frage', 'message' => 'Hallo'])->assertSessionHas('sent');
+        $this->post('/newsletter', ['email' => 'n@example.com'])->assertSessionHas('sent');
+
+        Mail::assertSent(InboxNotice::class, 2);
+        Mail::assertSent(InboxNotice::class, function (InboxNotice $mail) {
+            return $mail->item instanceof Booking
+                && $mail->hasTo('info@mongoleitour.com') && $mail->hasFrom('host@mongoleitour.com') && $mail->hasReplyTo('kim@example.com')
+                && str_contains($mail->envelope()->subject, 'Naadam Tour');
+        });
+        Mail::assertSent(InboxNotice::class, fn (InboxNotice $mail) => $mail->item instanceof Message && $mail->hasReplyTo('anna@example.com'));
+
+        // the mail body renders, with the customer's text escaped
+        $html = (new InboxNotice(Booking::first()))->render();
+        $this->assertStringContainsString('We are &lt;b&gt;three&lt;/b&gt;', $html);
+        $this->assertStringContainsString('/admin/bookings/', $html);
+    }
+
+    public function test_a_mail_failure_does_not_fail_the_form(): void
+    {
+        config(['site.notify.mailer' => 'broken']);
+        config(['mail.mailers.broken' => ['transport' => 'smtp', 'host' => '127.0.0.1', 'port' => 1, 'timeout' => 1]]);
+        $this->post('/contact', ['name' => 'Anna', 'email' => 'anna@example.com', 'message' => 'Hallo'])->assertSessionHas('sent');
+        $this->assertSame(1, Message::count());
     }
 }
