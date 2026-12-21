@@ -2173,10 +2173,6 @@ html:not(:lang(ko)) .home2 main h2 em{font-family:inherit;font-style:normal;font
 /* ===== Tour page: price per person picker ===== */
 /* price per person on the booking card: one row per group size */
 .tpx{display:flex;flex-direction:column;gap:16px;grid-column:1 / -1;min-width:0}
-.tpx-lv{display:flex;flex-wrap:wrap;gap:6px}
-.tpx-lv .tpo{flex:1 1 0;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.tpx-lv .tpo:hover{border-color:var(--blue)}
-.tpx-lv .tpo[aria-pressed="true"]{background:var(--h2-ink,var(--blue));border-color:var(--h2-ink,var(--blue));color:#fff}
 .tpx-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .tpx-list li + li{border-top:1px solid var(--line)}
 .tpx-list button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 14px;border:0;background:#fff;color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer;transition:background .2s}
@@ -2353,8 +2349,6 @@ button.wa{border:0;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .t2 .tpx .tf > span{display:block;margin-bottom:7px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
 .t2 .tcard-body > #tb-total{padding:4px 0 14px}
 .t2 .tcard-body > #tb-total b{font-size:1.25rem;font-weight:700}
-@media (max-width:1180px) and (min-width:1001px){.tpx-lv{flex-direction:column}}
-
 /* small screens: the booking card follows the tour text, the bottom bar jumps to it */
 @media (max-width:1000px){
   .tpage .tside{display:grid;position:static;margin-top:8px}

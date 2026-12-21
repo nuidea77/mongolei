@@ -101,11 +101,6 @@
           </div>
 @if ($prices)
           <div class="tpx" id="tprice" data-prices="{{ json_encode($prices, JSON_UNESCAPED_UNICODE) }}">
-@if (count($prices['opts']) > 1)
-            <div class="tf"><span>{{ __('Comfort level') }}</span>
-              <div class="tpx-lv" role="group" aria-label="{{ __('Comfort level') }}">@foreach ($prices['opts'] as $o)<button type="button" class="tpo" data-o="{{ $loop->index }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">{{ $o[['en', 'de', 'ko'][$li]] }}</button>@endforeach</div>
-            </div>
-@endif
             <div class="tf"><span>{{ $prices['title'][$li] }}</span>
               <ul class="tpx-list">@foreach ($prices['sizes'] as $sz)<li><button type="button" data-n="{{ $sz[0] }}" aria-pressed="false"><span>{{ $sz[$li + 1] }}</span><b>{{ $prices['opts'][0]['p'][$sz[0]][$li] ?? __('on request') }}</b></button></li>@endforeach</ul>
             </div>

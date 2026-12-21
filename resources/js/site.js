@@ -163,7 +163,7 @@
     // price per person: the group size and comfort level pick the price on the booking card
     var tp = document.getElementById('tprice');
     if(tp){
-      var TP = JSON.parse(tp.dataset.prices), tpO = 0;
+      var TP = JSON.parse(tp.dataset.prices), tpO = 0; // the first level's prices are the tour's prices
       var tpPrice = document.querySelector('.tcard-price'), tpOpt = document.getElementById('tb-opt'), tpBar = document.querySelector('.bookbar b');
       var tpTot = document.getElementById('tb-total');
       var tpOrig = tpPrice.innerHTML, tpBarOrig = tpBar ? tpBar.innerHTML : '';
@@ -177,7 +177,6 @@
       };
       var tpRender = function(){
         var n = +tbPax.value, sz = TP.sizes.filter(function(s){ return s[0] === n; })[0], lv = TP.opts[tpO];
-        tp.querySelectorAll('.tpo').forEach(function(b, i){ b.setAttribute('aria-pressed', i === tpO); });
         tp.querySelectorAll('.tpx-list button').forEach(function(b){
           var k = +b.dataset.n, p = lv.p[k];
           b.setAttribute('aria-pressed', k === n);
@@ -186,20 +185,17 @@
         var p = sz && lv.p[n];
         if(p){
           tpPrice.innerHTML = bi2(p[0] + ' <small>/ person</small>', p[1] + ' <small>/ Person</small>', p[2] + ' <small>/ 1인</small>');
-          tpOpt.innerHTML = TP.opts.length > 1 ? bi2(lv.en + ' · ' + sz[1], lv.de + ' · ' + sz[2], lv.ko + ' · ' + sz[3]) : bi2(sz[1], sz[2], sz[3]);
+          tpOpt.innerHTML = bi2(sz[1], sz[2], sz[3]);
           tpOpt.hidden = false;
           var t = [times(p[0], n, 'en-US'), times(p[1], n, 'de-DE'), times(p[2], n, 'en-US')];
           if(tpTot){ tpTot.hidden = !t[0]; if(t[0]) tpTot.querySelector('b').innerHTML = bi2(t[0], t[1] || t[0], t[2] || t[0]); }
           if(tpBar) tpBar.innerHTML = tpPrice.innerHTML;
-          tbGo.dataset.opt = TP.opts.length > 1 ? lv.en : '';
-          if(!tbGo.dataset.opt) delete tbGo.dataset.opt;
         } else {
-          delete tbGo.dataset.opt; tpPrice.innerHTML = tpOrig; tpOpt.hidden = true; if(tpTot) tpTot.hidden = true;
+          tpPrice.innerHTML = tpOrig; tpOpt.hidden = true; if(tpTot) tpTot.hidden = true;
           if(tpBar) tpBar.innerHTML = tpBarOrig;
         }
       };
       tp.querySelectorAll('.tpx-list button').forEach(function(b){ b.addEventListener('click', function(){ tbPax.value = b.dataset.n; tpRender(); tbSync(); }); });
-      tp.querySelectorAll('.tpo').forEach(function(b, i){ b.addEventListener('click', function(){ tpO = i; tpRender(); tbSync(); }); });
       document.querySelectorAll('.tstep button').forEach(function(b){ b.addEventListener('click', function(){ tpRender(); tbSync(); }); });
       tpRender(); tbSync();
     }

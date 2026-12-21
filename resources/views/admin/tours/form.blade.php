@@ -86,7 +86,7 @@
                 <div class="mb-3 flex flex-wrap items-center gap-3">
                     <h3 class="font-semibold">Price per person</h3>
                     <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="price_enabled" value="1" x-model="price.enabled" class="rounded border-slate-300"> Show the table</label>
-                    <span class="text-xs text-slate-500">Shown on the booking card. One price per person for each group size (1–6) and comfort level, e.g. €1,870. You edit the values of the selected language.</span>
+                    <span class="text-xs text-slate-500">Shown on the booking card. One price per person for each group size (1–6), e.g. €1,870. Only the first row is shown on the site. You edit the values of the selected language.</span>
                 </div>
                 <div x-show="price.enabled" x-cloak class="space-y-3" :data-tr-ignore="!price.enabled">
                     <div class="max-w-md">
