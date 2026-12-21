@@ -35,8 +35,6 @@ php artisan test            # phpunit.xml: mongolei_test мэдээллийн с
 
 Vercel нь PHP + MySQL ажиллуулдаггүй тул PHP 8.3+, MySQL/MariaDB-тэй хостинг (VPS, shared hosting, Laravel Forge г.м.) хэрэгтэй. Web серверийн root-ыг `public/` хавтас руу заана.
 
-Статик сайтыг (`/` repo-ийн үндэс) Vercel дээр хэвээр үлдээж болно: `.vercelignore` нь `laravel/` хавтсыг тэнд оруулахгүй.
-
 ## cPanel (shared hosting) дээр байршуулах
 
 SSH-гүй cPanel-д зориулсан бэлэн багц:
