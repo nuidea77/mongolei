@@ -26,7 +26,7 @@ mkdir -p "$STAGE/$APP_DIR" "$STAGE/public_html"
 
 echo "==> 2/6 copy tracked source files"
 ( cd "$ROOT" && git ls-files -z . | tar --null -T - -cf - ) | tar -xf - -C "$STAGE/$APP_DIR"
-rm -rf "$STAGE/$APP_DIR"/{tests,deploy,node_modules,.github} "$STAGE/$APP_DIR"/{phpunit.xml,AGENTS.md,CLAUDE.md,CHANGELOG.md,vite.config.js,package.json,package-lock.json,.editorconfig,.gitattributes}
+rm -rf "$STAGE/$APP_DIR"/{tests,deploy,node_modules,.github,.htaccess} "$STAGE/$APP_DIR"/{phpunit.xml,AGENTS.md,CLAUDE.md,CHANGELOG.md,vite.config.js,package.json,package-lock.json,.editorconfig,.gitattributes}
 
 echo "==> 3/6 production dependencies and assets"
 ( cd "$STAGE/$APP_DIR" && composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress --quiet )
@@ -34,7 +34,7 @@ echo "==> 3/6 production dependencies and assets"
 find "$STAGE/$APP_DIR/vendor" -name .git -type d -prune -exec rm -rf {} +
 rm -f "$STAGE/$APP_DIR/vendor/laravel/framework/bin/splitsh-lite"
 ( cd "$ROOT" && npm run build --silent )
-cp -r "$ROOT/public/build" "$STAGE/$APP_DIR/public/build"
+rm -rf "$STAGE/$APP_DIR/public/build" && cp -r "$ROOT/public/build" "$STAGE/$APP_DIR/public/build"
 
 echo "==> 4/6 database dump (schema + content + admin)"
 ADMIN_PASSWORD="$(php -r 'echo bin2hex(random_bytes(9));')"
