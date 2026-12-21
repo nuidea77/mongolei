@@ -133,6 +133,10 @@ export function imageList(initial = [], hero = null) {
     };
 }
 
+const sizeRow = (n) => ({ key: key(), n: String(n), label: n === 1
+    ? { en: '1 person', de: '1 Person', ko: '1명' }
+    : { en: `${n} persons`, de: `${n} Personen`, ko: `${n}명` } });
+
 /** the tour form: itinerary days, places and the price table */
 export function tourForm(state) {
     const price = state.price || {};
@@ -147,6 +151,32 @@ export function tourForm(state) {
         },
         titleEn: '',
         slugTouched: false,
+
+        /** turning the table on for a tour without one starts it at 1–6 travellers, one level */
+        initPrice() {
+            this.$watch('price.enabled', (on) => { if (on) this.ensurePriceTable(); });
+            if (this.price.enabled) this.ensurePriceTable();
+        },
+        ensurePriceTable() {
+            const p = this.price;
+            if (!p.title.en) p.title = { en: 'Price per person', de: 'Preis pro Person', ko: '1인당 요금' };
+            if (!p.sizes.length) {
+                for (let n = 1; n <= 6; n++) p.sizes.push(sizeRow(n));
+                p.levels.forEach((l) => { while (l.prices.length < p.sizes.length) l.prices.push(tri()); });
+            }
+            if (!p.levels.length) p.levels.push({ key: key(), name: { en: 'Standard', de: 'Standard', ko: '스탠다드' }, prices: p.sizes.map(() => tri()) });
+        },
+        /** adds the 1–6 traveller columns this table is missing */
+        fillSizes() {
+            const have = this.price.sizes.map((s) => parseInt(s.n, 10));
+            for (let n = 1; n <= 6; n++) {
+                if (have.includes(n)) continue;
+                const at = this.price.sizes.findIndex((s) => parseInt(s.n, 10) > n);
+                const i = at < 0 ? this.price.sizes.length : at;
+                this.price.sizes.splice(i, 0, sizeRow(n));
+                this.price.levels.forEach((l) => l.prices.splice(i, 0, tri()));
+            }
+        },
 
         addDay() {
             const last = this.days[this.days.length - 1];
@@ -177,7 +207,7 @@ export function tourForm(state) {
         addSize() {
             const last = this.price.sizes[this.price.sizes.length - 1];
             const n = last ? (parseInt(last.n, 10) || 0) + 1 : 2;
-            this.price.sizes.push({ key: key(), n: String(n), label: { en: `${n} persons`, de: `${n} Personen`, ko: `${n}명` } });
+            this.price.sizes.push(sizeRow(n));
             this.price.levels.forEach((l) => l.prices.push(tri()));
         },
         removeSize(i) {

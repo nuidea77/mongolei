@@ -78,6 +78,7 @@ class TourController extends Controller
         }
         $l3 = fn ($v) => [tr_arr($v, 'en'), tr_arr($v, 'de'), tr_arr($v, 'ko')];
         $sizes = array_map(fn ($s) => [(int) $s['n'], ...$l3($s['label'] ?? (string) $s['n'])], $po['sizes']);
+        usort($sizes, fn ($a, $b) => $a[0] <=> $b[0]);
         $opts = array_map(function ($lv) use ($l3, $sizes) {
             $p = [];
             foreach ($sizes as $s) {

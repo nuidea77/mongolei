@@ -155,31 +155,50 @@
     };
     document.querySelectorAll('.tstep button').forEach(function(b){ b.addEventListener('click', function(){ tbPax.value = Math.min(40, Math.max(1, (+tbPax.value || 2) + (+b.dataset.d))); tbSync(); }); });
     tbDate.addEventListener('change', tbSync);
-    // price per person: group size and comfort level pick the price shown on the booking card
+    // small screens: the price in the bottom bar opens the booking card
+    var bbInfo = document.querySelector('.bookbar div'), tBook = document.getElementById('tbook');
+    if(bbInfo && tBook){ bbInfo.setAttribute('role', 'button'); bbInfo.tabIndex = 0; bbInfo.style.cursor = 'pointer';
+      var toBook = function(){ tBook.scrollIntoView({behavior: 'smooth', block: 'start'}); };
+      bbInfo.addEventListener('click', toBook); bbInfo.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toBook(); } }); }
+    // price per person: the group size and comfort level pick the price on the booking card
     var tp = document.getElementById('tprice');
     if(tp){
       var TP = JSON.parse(tp.dataset.prices), tpO = 0;
       var tpPrice = document.querySelector('.tcard-price'), tpOpt = document.getElementById('tb-opt'), tpBar = document.querySelector('.bookbar b');
+      var tpTot = document.getElementById('tb-total');
       var tpOrig = tpPrice.innerHTML, tpBarOrig = tpBar ? tpBar.innerHTML : '';
       var bi2 = function(en, de, ko){ return '<span data-l="en">' + en + '</span><span data-l="de" lang="de">' + de + '</span><span data-l="ko" lang="ko">' + (ko == null ? en : ko) + '</span>'; };
-      var tpRender = function(){
-        var n = +tbPax.value, sz = TP.sizes.filter(function(s){ return s[0] === n; })[0];
-        tp.querySelectorAll('.tprice-size button').forEach(function(b){ b.setAttribute('aria-pressed', +b.dataset.n === n); });
-        tp.querySelectorAll('.tpo').forEach(function(b, i){
-          b.setAttribute('aria-pressed', i === tpO);
-          var p = TP.opts[i].p[n];
-          b.querySelector('b').innerHTML = p ? bi2(p[0], p[1], p[2]) : bi2('on request', 'auf Anfrage', '별도 문의');
-        });
-        if(sz){
-          var p = TP.opts[tpO].p[n];
-          tpPrice.innerHTML = bi2(p[0] + ' <small>/ person</small>', p[1] + ' <small>/ Person</small>', p[2] + ' <small>/ 1인</small>');
-          tpOpt.innerHTML = bi2(TP.opts[tpO].en + ' · ' + sz[1], TP.opts[tpO].de + ' · ' + sz[2], TP.opts[tpO].ko + ' · ' + sz[3]);
-          tpOpt.hidden = false;
-          if(tpBar) tpBar.innerHTML = tpPrice.innerHTML;
-          tbGo.dataset.opt = TP.opts[tpO].en;
-        } else { delete tbGo.dataset.opt; tpPrice.innerHTML = tpOrig; tpOpt.hidden = true; if(tpBar) tpBar.innerHTML = tpBarOrig; }
+      var onReq = bi2('on request', 'auf Anfrage', '별도 문의');
+      // "€2,820" × 3 → "€8,460" in the format of each language
+      var times = function(s, n, loc){
+        var v = parseInt(String(s).replace(/[^\d]/g, ''), 10);
+        if(!v || !/\d/.test(s)) return null;
+        return String(s).replace(/\d[\d.,\s]*\d|\d/, (v * n).toLocaleString(loc));
       };
-      tp.querySelectorAll('.tprice-size button').forEach(function(b){ b.addEventListener('click', function(){ tbPax.value = b.dataset.n; tpRender(); tbSync();}); });
+      var tpRender = function(){
+        var n = +tbPax.value, sz = TP.sizes.filter(function(s){ return s[0] === n; })[0], lv = TP.opts[tpO];
+        tp.querySelectorAll('.tpo').forEach(function(b, i){ b.setAttribute('aria-pressed', i === tpO); });
+        tp.querySelectorAll('.tpx-list button').forEach(function(b){
+          var k = +b.dataset.n, p = lv.p[k];
+          b.setAttribute('aria-pressed', k === n);
+          b.querySelector('b').innerHTML = p ? bi2(p[0], p[1], p[2]) : onReq;
+        });
+        var p = sz && lv.p[n];
+        if(p){
+          tpPrice.innerHTML = bi2(p[0] + ' <small>/ person</small>', p[1] + ' <small>/ Person</small>', p[2] + ' <small>/ 1인</small>');
+          tpOpt.innerHTML = TP.opts.length > 1 ? bi2(lv.en + ' · ' + sz[1], lv.de + ' · ' + sz[2], lv.ko + ' · ' + sz[3]) : bi2(sz[1], sz[2], sz[3]);
+          tpOpt.hidden = false;
+          var t = [times(p[0], n, 'en-US'), times(p[1], n, 'de-DE'), times(p[2], n, 'en-US')];
+          if(tpTot){ tpTot.hidden = !t[0]; if(t[0]) tpTot.querySelector('b').innerHTML = bi2(t[0], t[1] || t[0], t[2] || t[0]); }
+          if(tpBar) tpBar.innerHTML = tpPrice.innerHTML;
+          tbGo.dataset.opt = TP.opts.length > 1 ? lv.en : '';
+          if(!tbGo.dataset.opt) delete tbGo.dataset.opt;
+        } else {
+          delete tbGo.dataset.opt; tpPrice.innerHTML = tpOrig; tpOpt.hidden = true; if(tpTot) tpTot.hidden = true;
+          if(tpBar) tpBar.innerHTML = tpBarOrig;
+        }
+      };
+      tp.querySelectorAll('.tpx-list button').forEach(function(b){ b.addEventListener('click', function(){ tbPax.value = b.dataset.n; tpRender(); tbSync(); }); });
       tp.querySelectorAll('.tpo').forEach(function(b, i){ b.addEventListener('click', function(){ tpO = i; tpRender(); tbSync(); }); });
       document.querySelectorAll('.tstep button').forEach(function(b){ b.addEventListener('click', function(){ tpRender(); tbSync(); }); });
       tpRender(); tbSync();

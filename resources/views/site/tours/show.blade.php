@@ -44,20 +44,6 @@
           <li>{!! $I['pin'] !!}<span>{{ __('Region') }}</span><b class="sep">@foreach ($tour->regionLabels() as $r)<i>{{ $r }}</i>@endforeach</b></li>
           <li>{!! $I['flag'] !!}<span>{{ __('Destinations') }}</span><b>{{ count($tour->places ?? []) }}</b></li>
         </ul>
-@if ($prices)
-@php($s0 = $prices['sizes'][0][0])
-        <div class="tprice" id="tprice" data-prices="{{ json_encode($prices, JSON_UNESCAPED_UNICODE) }}">
-          <div class="tprice-head">
-            <h3>{{ $prices['title'][$li] }}</h3>
-            <div class="tprice-size" role="group" aria-label="{{ __('Group size') }}">@foreach ($prices['sizes'] as $sz)<button type="button" data-n="{{ $sz[0] }}" aria-pressed="{{ $sz[0] === $s0 ? 'true' : 'false' }}">{{ $sz[$li + 1] }}</button>@endforeach</div>
-          </div>
-          <div class="tprice-opts" role="group" aria-label="{{ __('Comfort level') }}">
-@foreach ($prices['opts'] as $o)
-            <button type="button" class="tpo" data-o="{{ $loop->index }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}"><span class="tpo-n">{{ $o[['en', 'de', 'ko'][$li]] }}</span><b>{{ $o['p'][$s0][$li] ?? '' }}</b><small>{{ __('per person') }}</small></button>
-@endforeach
-          </div>
-        </div>
-@endif
 @if (count($tour->activities ?? []))
         <div class="tbox">
           <h3>{{ __('Activities') }}</h3>
@@ -99,11 +85,11 @@
 @endif
     </div>
 
-    <aside class="tside">
+    <aside class="tside" id="tbook">
       <div class="tcard">
         <div class="tcard-top">
           <span>{{ __('Booking details') }}</span>
-          <p class="tcard-price">{{ $tour->priceLabel() }}</p>@if ($prices)
+          <p class="tcard-price">{{ $tour->priceLabel() }}@if ($tour->price_from) <small>/ {{ __('person') }}</small>@endif</p>@if ($prices)
 
           <p class="tcard-opt" id="tb-opt" hidden></p>@endif
 
@@ -113,6 +99,19 @@
           <div class="tf"><span>{{ __('Travellers') }}</span>
             <div class="tstep"><button type="button" data-d="-1" aria-label="{{ __('Fewer travellers') }}">−</button><output id="tb-pax">2</output><button type="button" data-d="1" aria-label="{{ __('More travellers') }}">+</button></div>
           </div>
+@if ($prices)
+          <div class="tpx" id="tprice" data-prices="{{ json_encode($prices, JSON_UNESCAPED_UNICODE) }}">
+@if (count($prices['opts']) > 1)
+            <div class="tf"><span>{{ __('Comfort level') }}</span>
+              <div class="tpx-lv" role="group" aria-label="{{ __('Comfort level') }}">@foreach ($prices['opts'] as $o)<button type="button" class="tpo" data-o="{{ $loop->index }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">{{ $o[['en', 'de', 'ko'][$li]] }}</button>@endforeach</div>
+            </div>
+@endif
+            <div class="tf"><span>{{ $prices['title'][$li] }}</span>
+              <ul class="tpx-list">@foreach ($prices['sizes'] as $sz)<li><button type="button" data-n="{{ $sz[0] }}" aria-pressed="false"><span>{{ $sz[$li + 1] }}</span><b>{{ $prices['opts'][0]['p'][$sz[0]][$li] ?? __('on request') }}</b></button></li>@endforeach</ul>
+            </div>
+          </div>
+          <div class="trow" id="tb-total" hidden><span>{{ __('Total') }}</span><b></b></div>
+@endif
           <div class="trow"><span>{{ __('Duration') }}</span><b>{{ $tour->durationLabel() }}</b></div>
           <a class="btn btn-blue" id="tb-go" href="{{ $bookUrl }}">{{ __('Book this tour') }} <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7 6h7v7"/></svg></a>
         </div>
