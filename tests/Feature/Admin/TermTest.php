@@ -26,7 +26,7 @@ class TermTest extends AdminTestCase
         $term = Term::where('type', 'activity')->where('key', 'archery')->firstOrFail();
         $this->assertSame('궁술', $term->name['ko']);
 
-        $this->get(route('admin.tours.edit', $tour))->assertOk()->assertSee('value="archery"', false);
+        $this->get(route('admin.tours.edit', $tour))->assertOk()->assertSee('Archery');
 
         app()->setLocale('de');
         $this->assertSame('Bogenschießen', Term::label('activity', 'archery'));
