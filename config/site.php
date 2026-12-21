@@ -1,6 +1,7 @@
 <?php
 
-/* Fixed lists the public site uses: categories, activities, kinds of stay, icons.
+/* Fixed settings the public site uses: icons, home page picks, place spellings.
+   Categories, activities and kinds of stay are edited in the admin (terms table).
    The labels are English keys, translated through lang/*.json (and the admin "UI texts"). */
 
 $ico = fn ($d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'.$d.'</svg>';
@@ -9,48 +10,6 @@ return [
     // Google Search Console ownership check (meta tag); GOOGLE_SITE_VERIFICATION in .env overrides it
     'google_verification' => env('GOOGLE_SITE_VERIFICATION', 'RNuvRq5pViMxxZsmxvX3PZ7bZQYzWdSfsKFrFjnRD6M'),
 
-    // tag on a tour card (first category of the tour)
-    'categories' => [
-        'top' => 'Top Tour',
-        'signature' => 'Signature Tours',
-        'central' => 'Central Mongolia',
-        'north' => 'Northern Mongolia',
-        'south' => 'Southern Mongolia & Gobi',
-        'east' => 'Eastern Mongolia',
-        'west' => 'Western Mongolia',
-        'city' => 'City VIP Tour',
-    ],
-    // filter chips on /tours
-    'chips' => [
-        'all' => 'All tours', 'top' => 'Top Tours', 'signature' => 'Signature Tours', 'central' => 'Central Mongolia',
-        'north' => 'Northern Mongolia', 'south' => 'Southern Mongolia & Gobi', 'east' => 'Eastern Mongolia',
-        'west' => 'Western Mongolia', 'city' => 'City VIP Tour',
-    ],
-    'regions' => ['central', 'north', 'south', 'east', 'west'],
-    // photo of each region in the "Destinations" menu
-    'region_images' => [
-        'central' => '/assets/img/travels/5uobQEGPK9Xn3vcVe9GA1F10AJs9dyIQvvYdQ0tz.jpg',
-        'north' => '/assets/img/travels/IbJlr2RIz4NWvMsS4UBSrdBY65lW1e5HyNdjR5w8.jpg',
-        'south' => '/assets/img/travels/1ctCk2CBTp0wHMslI1IZ3K47N4VZwTjTcnImWqtS.jpg',
-        'east' => '/assets/img/travels/xwXXsh6VMfAlMy2GTO9ow2KfXrEV5z2OQ6KCz25u.jpg',
-        'west' => '/assets/img/travels/utoXQ7heRpgS6dxdV5fPUmaZznBAOofKJkV3vbhF.jpg',
-    ],
-    // activity key => [label, icon]
-    'activities' => [
-        'naadam' => ['Naadam festival', 'flag'], 'eagle' => ['Eagle Festival', 'bird'], 'ice' => ['Ice Festival', 'snow'],
-        'city' => ['City tour', 'city'], 'monastery' => ['Monastery visits', 'temple'], 'museum' => ['Museum visits', 'museum'],
-        'folklore' => ['Folklore performance', 'music'], 'hiking' => ['Hiking', 'mountain'], 'horse' => ['Horse riding', 'paw'],
-        'camel' => ['Camel riding', 'paw'], 'nomads' => ['Visiting nomadic families', 'ger'],
-        'reindeer' => ['Visiting reindeer herders', 'ger'], 'wildlife' => ['Wildlife watching', 'paw'],
-        'birds' => ['Birdwatching', 'bird'], 'hotsprings' => ['Hot springs', 'waves'], 'swim' => ['Swimming', 'waves'],
-        'boat' => ['Boat trips', 'boat'], 'photo' => ['Photography', 'camera'], 'skate' => ['Ice skating', 'snow'],
-        'sled' => ['Dog sledding', 'snow'],
-    ],
-    // kind of stay on a tour => the "Where to stay" page that describes it
-    'stays' => [
-        'ger' => 'ger-camp', 'nomadic' => 'nomadic-family-stay', 'tent' => 'tent-camping',
-        'guest' => 'guest-house', 'hotel' => 'hotels',
-    ],
     // short line under each signature tour on the home page (English key; other tours use their summary)
     'signature_blurbs' => [
         'eagle-festival-trip' => 'Meet the eagle hunters of western Mongolia and watch them compete.',

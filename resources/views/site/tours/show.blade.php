@@ -47,7 +47,7 @@
 @if (count($tour->activities ?? []))
         <div class="tbox">
           <h3>{{ __('Activities') }}</h3>
-          <ul class="acts">@foreach ($tour->activities as $a)<li>{!! $I[config('site.activities.'.$a.'.1', 'flag')] !!}<span>{{ __(config('site.activities.'.$a.'.0', $a)) }}</span></li>@endforeach</ul>
+          <ul class="acts">@foreach ($tour->activities as $a)<li>{!! $I[\App\Models\Term::list('activity')->get($a)?->icon ?: 'flag'] ?? $I['flag'] !!}<span>{{ \App\Models\Term::label('activity', $a) }}</span></li>@endforeach</ul>
         </div>
 @endif
       </section>

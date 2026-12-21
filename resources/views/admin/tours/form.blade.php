@@ -133,9 +133,9 @@
 
             <section class="{{ $card }} space-y-3">
                 <h3 class="font-semibold">Categories</h3>
-                @include('admin.partials.tags', ['name' => 'categories', 'label' => 'Region / category', 'values' => $state['categories'], 'suggestions' => $suggestions['categories'], 'help' => 'top = featured list, signature = signature tour; the others are regions (gobi, central …)'])
-                @include('admin.partials.tags', ['name' => 'activities', 'label' => 'Activities', 'values' => $state['activities'], 'suggestions' => $suggestions['activities']])
-                @include('admin.partials.tags', ['name' => 'stays', 'label' => 'Where to stay', 'values' => $state['stays'], 'suggestions' => $suggestions['stays']])
+                @include('admin.partials.term-picker', ['type' => 'category', 'name' => 'categories', 'label' => 'Region / category', 'values' => $state['categories'], 'help' => 'The first one in the list order is the tag on the tour card.'])
+                @include('admin.partials.term-picker', ['type' => 'activity', 'name' => 'activities', 'label' => 'Activities', 'values' => $state['activities']])
+                @include('admin.partials.term-picker', ['type' => 'stay', 'name' => 'stays', 'label' => 'Where to stay', 'values' => $state['stays']])
             </section>
 
             <section class="{{ $card }}">

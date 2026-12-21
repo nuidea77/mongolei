@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\TermController;
 use App\Http\Controllers\Admin\TourController;
 use App\Http\Controllers\Admin\UiStringController;
 use App\Http\Controllers\Admin\UploadController;
@@ -45,6 +46,7 @@ Route::middleware('admin')->group(function () {
     Route::post('upload', UploadController::class)->name('upload');
     Route::post('database/update', DatabaseUpdateController::class)->name('database.update');
     Route::resource('users', AdminUserController::class)->except('show');
+    Route::resource('terms', TermController::class)->except('show');
     Route::get('account', [AccountController::class, 'edit'])->name('account.edit');
     Route::put('account', [AccountController::class, 'update'])->name('account.update');
 });

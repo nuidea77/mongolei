@@ -4,6 +4,7 @@ namespace App\View\Composers;
 
 use App\Models\Page;
 use App\Models\Setting;
+use App\Models\Term;
 use App\Models\Tour;
 use Illuminate\Support\Facades\App;
 use Illuminate\View\View;
@@ -39,7 +40,7 @@ class SiteComposer
         }
 
         $regions = [];
-        foreach (config('site.regions') as $k) {
+        foreach (Term::regionKeys() as $k) {
             $n = $tours->filter(fn ($t) => in_array($k, $t->categories ?? [], true))->count();
             if ($n) {
                 $regions[$k] = $n;
@@ -49,7 +50,7 @@ class SiteComposer
         // booking form: tours grouped by their first category
         $booking = [];
         foreach ($tours as $t) {
-            $booking[config('site.categories.'.($t->categories[0] ?? 'top'), 'Tours')][] = $t;
+            $booking[Term::label('category', $t->categories[0] ?? '') ?: __('Tours')][] = $t;
         }
 
         $loc = App::getLocale();
@@ -59,7 +60,7 @@ class SiteComposer
             'img' => img_url($t->hero_image), 'pop' => (bool) $t->is_popular,
             'dur' => $t->durationLabel(), 'price' => ['en' => $t->priceLabel(), $loc => $t->priceLabel()],
             'places' => implode(' ', array_unique(array_merge($t->placeNames('en'), $t->placeNames('de'), $t->placeNames('ko')))),
-            'acts' => implode(' ', array_map(fn ($a) => __(config('site.activities.'.$a.'.0', $a)).' '.config('site.activities.'.$a.'.0', $a), $t->activities ?? [])),
+            'acts' => implode(' ', array_map(fn ($a) => Term::label('activity', $a).' '.Term::label('activity', $a, 'en'), $t->activities ?? [])),
         ])->values();
 
         return [

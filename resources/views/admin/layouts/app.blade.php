@@ -7,6 +7,7 @@
         'Content',
         ['route' => 'admin.tours.index', 'match' => 'admin.tours.*', 'label' => 'Tours', 'icon' => 'M3 20l6-14 4 8 3-5 5 11z'],
         ['route' => 'admin.pages.index', 'match' => 'admin.pages.*', 'label' => 'Pages', 'icon' => 'M6 3h9l4 4v14H6zM14 3v5h5'],
+        ['route' => 'admin.terms.index', 'match' => 'admin.terms.*', 'label' => 'Regions & activities', 'icon' => 'M4 6h16M4 12h16M4 18h10'],
         ['route' => 'admin.faqs.index', 'match' => 'admin.faqs.*', 'label' => 'FAQ', 'icon' => 'M9 9a3 3 0 116 0c0 2-3 2-3 5M12 18h.01M12 22a10 10 0 110-20 10 10 0 010 20z'],
         'Inbox',
         ['route' => 'admin.bookings.index', 'match' => 'admin.bookings.*', 'label' => 'Bookings', 'icon' => 'M4 5h16v16H4zM4 10h16M9 3v4M15 3v4', 'badge' => $newBookings],

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Faq;
 use App\Models\Page;
 use App\Models\Setting;
+use App\Models\Term;
 use App\Models\Tour;
 use Illuminate\View\View;
 
@@ -20,7 +21,7 @@ class PageController extends Controller
         // the five regions, each with its tour count, its most-visited places and a photo of one of its tours
         $used = [];
         $destinations = [];
-        foreach (config('site.regions') as $k) {
+        foreach (Term::regionKeys() as $k) {
             $ts = $tours->filter(fn ($t) => in_array($k, $t->categories ?? [], true));
             if (! $ts->count()) {
                 continue;
@@ -74,7 +75,7 @@ class PageController extends Controller
     public function stay(string $slug): View
     {
         $page = $this->find('stay', $slug);
-        $kind = array_search($slug, config('site.stays'), true);
+        $kind = Term::list('stay')->firstWhere('page', $slug)?->key;
         $tours = $kind ? Tour::published()->get()->filter(fn ($t) => in_array($kind, $t->stays ?? [], true))->values() : collect();
 
         return view('site.pages.stay', ['page' => $page, 'stays' => Page::ofType('stay')->get(), 'tours' => $tours]);

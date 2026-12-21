@@ -55,7 +55,8 @@ class Tour extends Model
     /** the first category that is a region (not "top" or "signature") */
     public function regions(): array
     {
-        $r = array_values(array_diff($this->categories ?? [], ['top', 'signature']));
+        $regions = Term::regionKeys();
+        $r = array_values(array_filter($this->categories ?? [], fn ($c) => in_array($c, $regions, true)));
 
         return $r ?: array_slice($this->categories ?? [], 0, 1);
     }
@@ -93,12 +94,12 @@ class Tour extends Model
     /** the tag on a tour card: its first category */
     public function tagLabel(): string
     {
-        return __(config('site.categories.'.($this->categories[0] ?? ''), ''));
+        return Term::label('category', $this->categories[0] ?? '');
     }
 
     public function regionLabels(): array
     {
-        return array_map(fn ($c) => __(config('site.categories.'.$c, $c)), $this->regions());
+        return array_map(fn ($c) => Term::label('category', $c), $this->regions());
     }
 
     /** [key => place] for the destination filter, one name per place */

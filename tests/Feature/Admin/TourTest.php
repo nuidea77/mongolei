@@ -14,7 +14,7 @@ class TourTest extends AdminTestCase
             'summary' => ['en' => 'Sand', 'de' => 'Sand DE', 'ko' => '모래'],
             'overview' => ['en' => '<p>Hello <strong>Gobi</strong></p><script>alert(1)</script>', 'de' => '<p onclick="x()">Hallo</p>', 'ko' => '<p>안녕</p>'],
             'details' => ['en' => '<p><a href="javascript:alert(1)">bad</a> <a href="https://ok.example">ok</a></p>', 'de' => '', 'ko' => ''],
-            'categories' => ['gobi', 'top', ''],
+            'categories' => ['south', 'top', 'unknown', ''],
             'activities' => 'camel, hiking',
             'stays' => ['ger'],
             'places' => [['en' => 'Dalanzadgad', 'de' => 'Dalandsadgad', 'ko' => '달란자드가드'], ['en' => '', 'de' => '', 'ko' => '']],
@@ -39,8 +39,8 @@ class TourTest extends AdminTestCase
         $res->assertRedirect(route('admin.tours.edit', $tour));
 
         $this->assertSame(['en' => 'Gobi Adventure', 'de' => 'Gobi Abenteuer', 'ko' => '고비 모험'], $tour->title);
-        $this->assertSame(['gobi', 'top'], $tour->categories);
-        $this->assertSame(['camel', 'hiking'], $tour->activities);
+        $this->assertSame(['top', 'south'], $tour->categories, 'only listed keys, in the list order');
+        $this->assertSame(['hiking', 'camel'], $tour->activities);
         $this->assertCount(1, $tour->places);
         $this->assertSame('/storage/uploads/a.jpg', $tour->hero_image, 'first gallery image becomes the hero');
         $this->assertSame(['/storage/uploads/a.jpg', '/assets/img/b.jpg'], $tour->gallery);

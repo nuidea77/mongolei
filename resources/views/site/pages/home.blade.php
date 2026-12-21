@@ -59,7 +59,7 @@
       <a class="dcard" href="{{ lroute('tours.index') }}?cat={{ $d['k'] }}">
         <img loading="lazy" src="{{ img_url($d['img']) }}" alt="">
         <span class="dcard-n">{{ $d['n'] === 1 ? __('1 tour') : __(':n tours', ['n' => $d['n']]) }}</span>
-        <span class="dcard-txt"><b>{{ __(config('site.categories.'.$d['k'])) }}</b><small>{{ implode(' · ', $d['places']) }}</small></span>
+        <span class="dcard-txt"><b>{{ \App\Models\Term::label('category', $d['k']) }}</b><small>{{ implode(' · ', $d['places']) }}</small></span>
         <i class="dcard-go">{!! $A !!}</i>
       </a>
 @endforeach

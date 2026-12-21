@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Admin\Concerns\AdminHelpers;
 use App\Http\Controllers\Controller;
+use App\Models\Term;
 use App\Models\Tour;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -103,17 +104,9 @@ class TourController extends Controller
 
     protected function form(Tour $tour)
     {
-        $all = Tour::query()->get(['categories', 'activities', 'stays']);
-        $suggest = fn (string $f) => $all->pluck($f)->flatten()->filter()->unique()->sort()->values()->all();
-
         return view('admin.tours.form', [
             'tour' => $tour,
             'state' => $this->formState($tour),
-            'suggestions' => [
-                'categories' => array_values(array_unique(array_merge(['top', 'signature', 'gobi', 'central', 'north', 'west', 'east', 'south'], $suggest('categories')))),
-                'activities' => $suggest('activities'),
-                'stays' => $suggest('stays'),
-            ],
         ]);
     }
 
@@ -205,9 +198,9 @@ class TourController extends Controller
                 'summary' => $this->tri($request->input('summary')),
                 'overview' => $this->triHtml($request->input('overview')),
                 'details' => $this->triHtml($request->input('details')),
-                'categories' => $this->list($request->input('categories')),
-                'activities' => $this->list($request->input('activities')),
-                'stays' => $this->list($request->input('stays')),
+                'categories' => $this->terms('category', $request->input('categories')),
+                'activities' => $this->terms('activity', $request->input('activities')),
+                'stays' => $this->terms('stay', $request->input('stays')),
                 'places' => $places,
                 'prices' => $prices ?: null,
                 // the lowest price per person; a tour without prices keeps the figure it had
@@ -231,6 +224,14 @@ class TourController extends Controller
                 ]);
             }
         });
+    }
+
+    /** the chosen keys that are in the list, in the list's order */
+    protected function terms(string $type, mixed $value): array
+    {
+        $chosen = $this->list($value);
+
+        return Term::list($type)->keys()->filter(fn ($k) => in_array($k, $chosen, true))->values()->all();
     }
 
     protected function uniqueSlug(string $base, ?int $ignoreId = null): string

@@ -27,8 +27,8 @@
           <details class="tdd" open>
             <summary><span>{{ __('Category') }}</span></summary>
             <div class="chips" role="group" aria-label="{{ __('Filter tours by region') }}">
-@foreach (config('site.chips') as $k => $label)
-              <button class="chip" aria-pressed="{{ $loop->first ? 'true' : 'false' }}" data-filter="{{ $k }}">{{ __($label) }} <i>{{ $k === 'all' ? $tours->count() : $tours->filter(fn ($t) => in_array($k, $t->categories ?? [], true))->count() }}</i></button>
+@foreach (['all' => __('All tours')] + \App\Models\Term::list('category')->map(fn ($c) => $c->tr('name'))->all() as $k => $label)
+              <button class="chip" aria-pressed="{{ $loop->first ? 'true' : 'false' }}" data-filter="{{ $k }}">{{ $label }} <i>{{ $k === 'all' ? $tours->count() : $tours->filter(fn ($t) => in_array($k, $t->categories ?? [], true))->count() }}</i></button>
 @endforeach
             </div>
           </details>
@@ -38,7 +38,7 @@
           </details>
           <details class="tdd">
             <summary><span>{{ __('Activity') }}</span><i data-n="act" hidden></i></summary>
-            <ul>@foreach ($activities as $a => $n)<li><button type="button" class="tf" data-f="act" data-v="{{ $a }}" aria-pressed="false"><span>{{ __(config('site.activities.'.$a.'.0', $a)) }}</span><i>{{ $n }}</i></button></li>@endforeach</ul>
+            <ul>@foreach ($activities as $a => $n)<li><button type="button" class="tf" data-f="act" data-v="{{ $a }}" aria-pressed="false"><span>{{ \App\Models\Term::label('activity', $a) }}</span><i>{{ $n }}</i></button></li>@endforeach</ul>
           </details>
           <details class="tdd">
             <summary><span>{{ __('Destination') }}</span><i data-n="dest" hidden></i></summary>

@@ -46,27 +46,6 @@ export function i18nForm(extra = {}) {
     };
 }
 
-/** tag input: hidden inputs name[] for each tag */
-export function tagInput(initial = [], suggestions = []) {
-    return {
-        tags: [...initial],
-        text: '',
-        suggestions,
-        add(value = this.text) {
-            value.split(',').map((v) => v.trim()).filter(Boolean).forEach((v) => {
-                if (!this.tags.includes(v)) this.tags.push(v);
-            });
-            this.text = '';
-        },
-        remove(i) { this.tags.splice(i, 1); },
-        key(e) {
-            if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); this.add(); }
-            else if (e.key === 'Backspace' && !this.text && this.tags.length) this.tags.pop();
-        },
-        get options() { return this.suggestions.filter((s) => !this.tags.includes(s)); },
-    };
-}
-
 /** one image path: preview, upload, type a path, clear */
 export function imageField(initial = '') {
     return {

@@ -90,7 +90,7 @@
           </div>
           <div class="mega-grid c5">
 @foreach ($nav['regions'] as $k => $n)
-            <a class="mega-card" href="{{ lroute('tours.index') }}?cat={{ $k }}"><img src="{{ img_url(config('site.region_images.'.$k)) }}" alt="" loading="lazy"><span><small>{{ $n === 1 ? __('1 tour') : __(':n tours', ['n' => $n]) }}</small><b>{{ __(config('site.categories.'.$k)) }}</b></span></a>
+            <a class="mega-card" href="{{ lroute('tours.index') }}?cat={{ $k }}"><img src="{{ img_url(\App\Models\Term::list('category')->get($k)?->image) }}" alt="" loading="lazy"><span><small>{{ $n === 1 ? __('1 tour') : __(':n tours', ['n' => $n]) }}</small><b>{{ \App\Models\Term::label('category', $k) }}</b></span></a>
 @endforeach
           </div>
         </div>

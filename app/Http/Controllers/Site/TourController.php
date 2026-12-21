@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\Page;
+use App\Models\Term;
 use App\Models\Tour;
 use Illuminate\Support\Facades\App;
 use Illuminate\View\View;
@@ -15,13 +16,13 @@ class TourController extends Controller
         $tours = Tour::published()->get();
 
         $activities = [];
-        foreach (array_keys(config('site.activities')) as $a) {
+        foreach (Term::list('activity')->keys() as $a) {
             $n = $tours->filter(fn ($t) => in_array($a, $t->activities ?? [], true))->count();
             if ($n) {
                 $activities[$a] = $n;
             }
         }
-        uksort($activities, fn ($x, $y) => strcmp(__(config("site.activities.$x.0")), __(config("site.activities.$y.0"))));
+        uksort($activities, fn ($x, $y) => strcmp(Term::label('activity', $x), Term::label('activity', $y)));
 
         // places on more than one tour, in the current language
         $dest = [];
@@ -56,7 +57,7 @@ class TourController extends Controller
             ->concat($all->reject(fn ($o) => array_intersect($o->categories ?? [], $cats)))
             ->take(3)->values();
 
-        $staySlugs = array_values(array_filter(array_map(fn ($k) => config('site.stays.'.$k), $tour->stays ?? [])));
+        $staySlugs = array_values(array_filter(array_map(fn ($k) => Term::list('stay')->get($k)?->page, $tour->stays ?? [])));
         $stays = Page::ofType('stay')->whereIn('slug', $staySlugs)->get()
             ->sortBy(fn ($p) => array_search($p->slug, $staySlugs))->values();
 

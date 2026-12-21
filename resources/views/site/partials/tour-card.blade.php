@@ -8,8 +8,8 @@
         <div class="tour-body">
           <h3><a href="{{ lroute('tours.show', $t->slug) }}">{{ $t->tr('title') }}</a></h3>
           <p class="tour-route">{!! $I['pin'] !!}<span>{{ implode(' · ', array_slice($t->placeNames(), 0, 4)) }}</span></p>
-          <ul class="tour-acts">@foreach (array_slice($t->activities ?? [], 0, 3) as $a)<li>{{ __(config('site.activities.'.$a.'.0', $a)) }}</li>@endforeach @if (count($t->activities ?? []) > 3)<li class="n">+{{ count($t->activities) - 3 }}</li>@endif</ul>
-          <span hidden>{{ implode(' ', array_merge($t->placeNames('en'), $t->placeNames('de'), $t->placeNames('ko'), [$t->tr('title', 'en'), $t->tr('title', 'de'), $t->tr('title', 'ko')], array_map(fn ($a) => config('site.activities.'.$a.'.0', $a).' '.__(config('site.activities.'.$a.'.0', $a)), $t->activities ?? []))) }}</span>
+          <ul class="tour-acts">@foreach (array_slice($t->activities ?? [], 0, 3) as $a)<li>{{ \App\Models\Term::label('activity', $a) }}</li>@endforeach @if (count($t->activities ?? []) > 3)<li class="n">+{{ count($t->activities) - 3 }}</li>@endif</ul>
+          <span hidden>{{ implode(' ', array_merge($t->placeNames('en'), $t->placeNames('de'), $t->placeNames('ko'), [$t->tr('title', 'en'), $t->tr('title', 'de'), $t->tr('title', 'ko')], array_map(fn ($a) => \App\Models\Term::label('activity', $a, 'en').' '.\App\Models\Term::label('activity', $a), $t->activities ?? []))) }}</span>
           <div class="tour-foot">
             <span class="price">{{ __('from') }}<b>{{ $t->price_from }} €</b></span>
             <span class="link">{{ __('View tour') }} {!! $I['arrow'] !!}</span>
