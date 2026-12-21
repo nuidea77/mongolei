@@ -45,22 +45,17 @@ cd ~/public_html && composer install --no-dev --optimize-autoloader && php artis
 
 `.env`, `vendor/`, `public/storage/` нь git-д ордоггүй тул шинэчлэлт тэдгээрийг дарж бичихгүй.
 
-## Хувилбар Б — zip багцаар (Terminal байхгүй бол)
+## Хувилбар Б — zip багцаар (Terminal байхгүй бол, ЗӨВЛӨМЖ)
 
-`deploy/build-cpanel.sh` скриптээр үүсгэсэн `mongolei-cpanel.zip`-ийг доорх алхмаар байршуулна.
+`deploy/build-cpanel.sh` скрипт 3 файл үүсгэнэ:
 
-## Багцад юу байгаа вэ
-
-| Файл / хавтас | Хаана тавих |
+| Файл | Юу хийх |
 |---|---|
-| `mongolei/` | Нүүр хавтас: `/home/ТАНЫ_НЭР/mongolei` (`public_html`-ийн **хажууд**) |
-| `public_html/` | Агуулгыг нь `/home/ТАНЫ_НЭР/public_html/` дотор |
-| `database.sql` | phpMyAdmin-аар импортлоно |
-| `ADMIN-LOGIN.txt` | Admin-д нэвтрэх имэйл, нууц үг |
+| `mongolei-cpanel.zip` | `public_html` дотор шууд **Extract** хийнэ (хавтас үүсгэх шаардлагагүй) |
+| `database.sql` | phpMyAdmin → **Import**. Серверт upload хийх **шаардлагагүй** |
+| `ADMIN-LOGIN.txt` | Admin-ы имэйл, нууц үг. Серверт **бүү** upload хий |
 
-Програмын код (`mongolei/`) нь вэбээс шууд харагддаггүй хавтаст байрлах тул `.env` болон бусад нууц файл гадагш ил гарахгүй.
-
-> **File Manager `public_html`-ээс гадна хавтас үүсгэж чадахгүй бол:** `mongolei/` хавтсыг `public_html/mongolei/` болгон дотор нь тавьж болно. `index.php` үүнийг өөрөө олдог. `mongolei/.htaccess` (`Require all denied`) нь тэр хавтсыг вэбээс бүрэн хаадаг тул энэ файлыг заавал үлдээнэ. `public_html` дотор зөвхөн `index.php`, `.htaccess`, `build/`, `assets/`, `storage/`, `favicon.ico`, `mongolei/` байна. `database.sql`, `ADMIN-LOGIN.txt`, `README-cPanel.md` болон zip-ийг **хэзээ ч `public_html`-д бүү үлдээ**.
+Zip-ийг задлахад `public_html` дотор `.env`, `.htaccess`, `index.php`, `app/`, `vendor/`, `storage/`, `build/`, `assets/` гэх мэт шууд гарч ирнэ. Энэ нь зөв. `.htaccess` нь `app/`, `vendor/`, `config/`, `storage/` (зөвхөн `storage/uploads/` нээлттэй), `.env`, `artisan`, `composer.*`-ийг вэбээс бүрэн хаадаг (403). Хавтас бүрд мөн тусдаа `.htaccess` (`Require all denied`) байгаа.
 
 ## Шаардлага
 
@@ -78,18 +73,16 @@ cd ~/public_html && composer install --no-dev --optimize-autoloader && php artis
 
 ## Алхам 2 — Файлуудыг байршуулах
 
-1. cPanel → **File Manager** → нүүр хавтас (`/home/ТАНЫ_НЭР`) руу орно.
-2. `mongolei-cpanel.zip`-ийг **Upload** хийгээд → баруун товч → **Extract** дарна.
-3. `mongolei/` хавтас нүүр хавтсанд үлдэнэ.
-4. `public_html/` хавтасны **агуулгыг** одоогийн `public_html` руу зөөнө. Хуучин сайтын файлууд байгаа бол эхлээд нөөцлөөд устгана.
-   - **Show Hidden Files** асаалттай байх ёстой, `.htaccess` файл зайлшгүй хэрэгтэй.
-5. `database.sql`, `ADMIN-LOGIN.txt`, `README-cPanel.md` файлуудыг серверээс устгана.
+1. cPanel → **File Manager** → **Settings** → **Show Hidden Files** асаана.
+2. `public_html` руу орж, доторх **бүх** хуучин файлыг устгана (хуучин сайт, git clone-ийн үлдэгдэл, хуучин zip, `ADMIN-LOGIN.txt` гэх мэт). `cgi-bin`, `.well-known` байвал үлдээж болно.
+3. `mongolei-cpanel.zip`-ийг `public_html` руу **Upload** хийнэ → баруун товч → **Extract** → зам нь `/public_html` байх ёстой.
+4. Задалсны дараа **zip файлыг устгана**.
 
-> **Addon domain / subdomain бол:** түүний Document Root нь `public_html/...` биш өөр хавтас байж болно. Тэр тохиолдолд `public_html/` агуулгыг тэр хавтас руу хуулаад, `index.php` доторх `__DIR__.'/../mongolei'` замыг тохируулна. Эсвэл Document Root-ийг шууд зөв хавтас руу заана.
+> **Addon domain / subdomain бол:** тухайн домэйны Document Root хавтас дотор задална.
 
 ## Алхам 3 — `.env` тохируулах
 
-File Manager → `mongolei/.env` → **Edit** → дараах мөрүүдийг бөглөнө:
+File Manager → `public_html/.env` → **Edit** → дараах мөрүүдийг бөглөнө:
 
 ```
 DB_DATABASE=cpuser_mongolei
@@ -101,7 +94,7 @@ DB_PASSWORD=таны_нууц_үг
 
 ## Алхам 4 — Эрх (permissions)
 
-`mongolei/storage`, `mongolei/bootstrap/cache` болон `public_html/storage` хавтсууд бичигдэх боломжтой байх ёстой. Ихэнх cPanel дээр анхнаасаа зөв байдаг (хавтас **755**, файл **644**). Алдаа гарвал эдгээр хавтсанд 775 өгөөд үзнэ.
+`public_html/storage` болон `public_html/bootstrap/cache` хавтсууд бичигдэх боломжтой байх ёстой. Ихэнх cPanel дээр анхнаасаа зөв байдаг (хавтас **755**, файл **644**). Алдаа гарвал эдгээр хавтсанд 775 өгөөд үзнэ.
 
 ## Алхам 5 — Шалгах
 
@@ -115,7 +108,7 @@ DB_PASSWORD=таны_нууц_үг
 
 | Шинж | Шалтгаан / шийдэл |
 |---|---|
-| **500 Server Error** | `.env` дотор түр `APP_DEBUG=true` болгоод алдааг уншина. Засаад **буцааж `false` болгоно**. Лог: `mongolei/storage/logs/laravel.log` |
+| **500 Server Error** | `.env` дотор түр `APP_DEBUG=true` болгоод алдааг уншина. Засаад **буцааж `false` болгоно**. Лог: `public_html/storage/logs/laravel.log` |
 | `SQLSTATE[HY000] [1045]` | `.env`-ийн DB нэр, хэрэглэгч, нууц үг буруу, эсвэл хэрэглэгчийг санд нэмээгүй |
 | `Your Composer dependencies require a PHP version >= 8.3` | MultiPHP Manager-аас PHP 8.3+ сонгоно |
 | Нүүр хуудас ажиллаж, бусад нь 404 | `public_html/.htaccess` файл байхгүй (Show Hidden Files) эсвэл `mod_rewrite` унтраастай |
@@ -125,10 +118,10 @@ DB_PASSWORD=таны_нууц_үг
 
 ## Дараа нь шинэчлэх
 
-Кодыг шинэчлэхдээ шинэ багцаас `mongolei/` болон `public_html/` хавтсыг дахин хуулна. Гэхдээ дараах зүйлсийг **битгий дарж бичээрэй**:
+Шинэ zip-ийг `public_html` дотор задлахдаа (overwrite) дараах зүйлсийг **хадгална**:
 
-- `mongolei/.env`
-- `public_html/storage/` (admin-аар оруулсан зургууд)
+- `public_html/.env`: задлахаас өмнө хуулбарлаж аваад, дараа нь буцааж тавина (zip доторх `.env` шинэ түлхүүртэй ирдэг)
+- `public_html/storage/uploads/` (admin-аар оруулсан зургууд). Zip дотор хоосон ирдэг тул дарж бичихгүй
 - өгөгдлийн сан (`database.sql`-ийг дахин импортлох шаардлагагүй)
 
 Хэрэв шинэ хувилбарт өгөгдлийн сангийн бүтэц өөрчлөгдсөн бол тухайн шинэчлэлтэй хамт тусдаа SQL файл өгнө.
