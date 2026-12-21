@@ -423,12 +423,11 @@
     "Winter":["Winter", "겨울"],
     "Spring":["Frühling", "봄"],
     "Autumn":["Herbst", "가을"],
-    "Mongolei Tour — Mongolian Tour Agency":["Mongolei Tour — Mongolei-Reiseagentur", "Mongolei Tour — 몽골 전문 여행사"],
     "Language":["Sprache", "언어"],
     "Currency":["Währung", "통화"],
     "Close":["Schließen", "닫기"],
     "Search tours":["Touren suchen", "투어 검색"],
-    "Mongolei Tour — Mongolian Tour Agency, home":["Mongolei Tour — Startseite", "Mongolei Tour — 홈"],
+    "Mongolei Tour, home":["Mongolei Tour — Startseite", "Mongolei Tour — 홈"],
     "Main":["Hauptmenü", "메인 메뉴"],
     "Open menu":["Menü öffnen", "메뉴 열기"],
     "Close menu":["Menü schließen", "메뉴 닫기"],
@@ -493,7 +492,6 @@
     "No tours match your search":["Keine Tour passt zu Ihrer Suche", "검색 조건에 맞는 투어가 없습니다"],
     "Try a different word — or tell us what you have in mind and we will plan it for you.":["Versuchen Sie ein anderes Wort — oder sagen Sie uns, was Sie sich vorstellen, und wir planen es für Sie.", "다른 검색어로 시도해 보세요. 원하시는 여행을 알려 주시면 저희가 직접 계획해 드립니다."],
     "Clear search":["Suche zurücksetzen", "검색 초기화"],
-    "Mongolian Tour Agency":["Mongolei-Reiseagentur","몽골 전문 여행사"],
     "About Mongolia":["Die Mongolei","몽골 소개"],
     "Signature Tours":["Signature-Touren","시그니처 투어"],
     "Signature tours":["Signature-Touren","시그니처 투어"],
@@ -766,9 +764,9 @@
     foot:{en:"Your journey starts <em>with one message.</em>", de:"Ihre Reise beginnt <em>mit einer Nachricht.</em>", ko:"여행은 <em>메시지 한 통으로</em> 시작됩니다."}
   };
   var TITLE = {
-    en:"Mongolei Tour — Mongolian Tour Agency | Tours across Mongolia",
-    de:"Mongolei Tour — Mongolei-Reiseagentur | Reisen durch die Mongolei",
-    ko:"Mongolei Tour — 몽골 전문 여행사 | 몽골 투어"
+    en:"Mongolei Tour | Tours across Mongolia",
+    de:"Mongolei Tour | Reisen durch die Mongolei",
+    ko:"Mongolei Tour | 몽골 투어"
   };
   var IDX = {de:0, ko:1};
   function norm(s){ return s.replace(/\s+/g, ' ').trim(); }

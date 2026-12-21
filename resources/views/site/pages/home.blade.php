@@ -1,4 +1,4 @@
-@extends('site.layout', ['title' => __('Mongolei Tour — Mongolian Tour Agency').' | '.__('Tours across Mongolia'), 'description' => __('Small-group and private tours across Mongolia: Naadam Festival, the Gobi, the Tsaatan reindeer herders, eagle hunters of the west. Planned by a local team in Ulaanbaatar.'), 'hero' => $heroImages[0] ?? null, 'bodyClass' => 'home2 hdr-w'])
+@extends('site.layout', ['title' => 'Mongolei Tour | '.__('Tours across Mongolia'), 'description' => __('Small-group and private tours across Mongolia: Naadam Festival, the Gobi, the Tsaatan reindeer herders, eagle hunters of the west. Planned by a local team in Ulaanbaatar.'), 'hero' => $heroImages[0] ?? null, 'bodyClass' => 'home2 hdr-w'])
 @php($A = config('site.icons.arrow'))
 @php($CH = fn ($d) => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'.$d.'"/></svg>')
 @section('main')
@@ -9,7 +9,7 @@
 @endforeach
   </div>
   <div class="wrap h2-hero-in">
-    <h1 class="sr-only" data-l>{{ __('Mongolei Tour — Mongolian Tour Agency') }}</h1>
+    <h1 class="sr-only" data-l>Mongolei Tour</h1>
     <div class="h2-hero-foot">
       <div class="h2-hero-l">
         <div class="dots" id="heroDots" hidden></div>

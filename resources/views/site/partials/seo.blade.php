@@ -2,7 +2,7 @@
     use Illuminate\Support\Str;
     $loc = app()->getLocale();
     $brand = 'Mongolei Tour';
-    $seoTitle = $title ?? __('Mongolei Tour — Mongolian Tour Agency');
+    $seoTitle = $title ?? 'Mongolei Tour';
     // keep titles short enough for search results: drop the brand suffix from long ones
     if (mb_strlen(html_entity_decode($seoTitle)) > 62 && Str::endsWith($seoTitle, ' — '.$brand)) {
         $seoTitle = Str::beforeLast($seoTitle, ' — '.$brand);
