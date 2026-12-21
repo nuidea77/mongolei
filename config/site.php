@@ -6,6 +6,9 @@
 $ico = fn ($d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'.$d.'</svg>';
 
 return [
+    // Google Search Console ownership check (meta tag); GOOGLE_SITE_VERIFICATION in .env overrides it
+    'google_verification' => env('GOOGLE_SITE_VERIFICATION', 'RNuvRq5pViMxxZsmxvX3PZ7bZQYzWdSfsKFrFjnRD6M'),
+
     // tag on a tour card (first category of the tour)
     'categories' => [
         'top' => 'Top Tour',

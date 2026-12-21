@@ -25,6 +25,7 @@
 <link rel="alternate" hreflang="x-default" href="{{ switch_url('en') }}">
 @endunless
 <meta name="theme-color" content="#0f2a44">
+@if (config('site.google_verification'))<meta name="google-site-verification" content="{{ config('site.google_verification') }}">@endif
 <meta property="og:site_name" content="{{ $brand }}">
 <meta property="og:type" content="{{ $ogType ?? 'website' }}">
 <meta property="og:title" content="{{ $seoTitle }}">
