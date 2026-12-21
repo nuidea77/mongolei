@@ -2,6 +2,53 @@
 
 Энэ багцыг SSH, Composer, Node-гүйгээр cPanel-ийн **File Manager** болон **phpMyAdmin**-аар бүрэн байршуулж болно.
 
+## Хувилбар А — cPanel Git Version Control (repo-г шууд `public_html` руу clone хийсэн бол)
+
+Repo-ийн үндсэн хавтаст `.htaccess` байгаа. Тэр нь бүх хүсэлтийг `public/` рүү чиглүүлж, эх код, `storage/`, `.env` зэргийг вэбээс харагдахгүй болгодог. CSS/JS аль хэдийн build хийгдсэн (`public/build`) тул серверт Node хэрэггүй.
+
+1. **Repo-г шинэчлэх:** cPanel → **Git™ Version Control** → repo → **Manage** → **Pull or Deploy** → **Update from Remote**.
+2. **Өгөгдлийн сан үүсгэх:** cPanel → **MySQL® Databases** → сан + хэрэглэгч үүсгээд **ALL PRIVILEGES** өгнө.
+3. **Terminal-аар суулгах:** cPanel → **Terminal** нээгээд:
+
+```bash
+cd ~/public_html
+composer install --no-dev --optimize-autoloader
+cp .env.example .env
+nano .env     # доорх мөрүүдийг бөглөөд Ctrl+O, Enter, Ctrl+X
+php artisan key:generate --force
+php artisan migrate --seed --force
+mkdir -p public/storage/uploads
+```
+
+`.env` дотор бөглөх зүйлс:
+
+```
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://mongoleitour.com
+DB_DATABASE=cpuser_mongolei
+DB_USERNAME=cpuser_mongoleiuser
+DB_PASSWORD=...
+ADMIN_EMAIL=admin@mongoleitour.com
+ADMIN_PASSWORD=хүчтэй-нууц-үг     # migrate --seed-ээс ӨМНӨ заавал бөглөнө
+SESSION_SECURE_COOKIE=true
+QUEUE_CONNECTION=sync
+```
+
+> `composer` олдохгүй бол: `php /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader` гэж ажиллуулна. MultiPHP Manager-аас PHP 8.3+ сонгосон байх ёстой. Terminal дээр `php -v` 8.3-аас доош гарвал `ea-php83` эсвэл `/opt/cpanel/ea-php83/root/usr/bin/php` ашиглана.
+
+4. **Дараагийн шинэчлэлтүүд:** **Update from Remote** дарсны дараа Terminal-д:
+
+```bash
+cd ~/public_html && composer install --no-dev --optimize-autoloader && php artisan migrate --force && php artisan optimize:clear
+```
+
+`.env`, `vendor/`, `public/storage/` нь git-д ордоггүй тул шинэчлэлт тэдгээрийг дарж бичихгүй.
+
+## Хувилбар Б — zip багцаар (Terminal байхгүй бол)
+
+`deploy/build-cpanel.sh` скриптээр үүсгэсэн `mongolei-cpanel.zip`-ийг доорх алхмаар байршуулна.
+
 ## Багцад юу байгаа вэ
 
 | Файл / хавтас | Хаана тавих |

@@ -1,0 +1,18 @@
+# When the whole repository is the web root (e.g. cloned by cPanel → Git Version Control
+# straight into public_html), send every request into public/ so that the source code,
+# storage/ and .env can never be reached from the web.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # never serve dotfiles (.env, .git, …) or files outside public/
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
