@@ -36,29 +36,29 @@
     {{-- mobile overlay --}}
     <div x-show="menu" x-cloak x-transition.opacity class="fixed inset-0 z-30 bg-slate-900/50 lg:hidden" @click="menu = false"></div>
 
-    <aside class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-slate-950 text-slate-300 transition-transform duration-200 lg:translate-x-0"
+    <aside class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-slate-200 bg-white text-slate-600 transition-transform duration-200 lg:translate-x-0"
            :class="menu && 'translate-x-0'">
         <div class="flex h-16 items-center gap-3 px-5">
-            <img src="{{ asset('assets/img/site/logo.png') }}" alt="Mongolei Tour" width="407" height="239" class="h-11 w-auto shrink-0 rounded-lg bg-white p-1">
+            <img src="{{ asset('assets/img/site/logo.png') }}" alt="Mongolei Tour" width="407" height="239" class="h-11 w-auto shrink-0">
             <div class="leading-tight">
-                <div class="font-semibold tracking-tight text-white">Mongolei Tour</div>
-                <div class="text-[11px] uppercase tracking-wider text-slate-500">Admin panel</div>
+                <div class="font-semibold tracking-tight text-slate-900">Mongolei Tour</div>
+                <div class="text-[11px] uppercase tracking-wider text-slate-400">Admin panel</div>
             </div>
-            <button type="button" class="ml-auto rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white lg:hidden" @click="menu = false" aria-label="Close">
+            <button type="button" class="ml-auto rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 lg:hidden" @click="menu = false" aria-label="Close">
                 <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
         </div>
         <nav class="admin-scroll flex-1 overflow-y-auto px-3 pb-4">
             @foreach ($nav as $item)
                 @if (is_string($item))
-                    <div class="px-3 pb-1.5 pt-5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">{{ $item }}</div>
+                    <div class="px-3 pb-1.5 pt-5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">{{ $item }}</div>
                     @continue
                 @endif
                 @php $on = request()->routeIs($item['match']); @endphp
                 <a href="{{ route($item['route']) }}" @if ($on) aria-current="page" @endif
-                   class="group relative mb-0.5 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition {{ $on ? 'bg-white/[.08] text-white' : 'text-slate-400 hover:bg-white/[.04] hover:text-white' }}">
-                    @if ($on)<span class="absolute inset-y-1.5 left-0 w-1 rounded-r-full bg-amber-400"></span>@endif
-                    <svg class="size-5 shrink-0 transition {{ $on ? 'text-amber-400' : 'text-slate-500 group-hover:text-slate-300' }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="{{ $item['icon'] }}"/></svg>
+                   class="group relative mb-0.5 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition {{ $on ? 'bg-amber-50 text-slate-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                    @if ($on)<span class="absolute inset-y-1.5 left-0 w-1 rounded-r-full bg-amber-500"></span>@endif
+                    <svg class="size-5 shrink-0 transition {{ $on ? 'text-amber-600' : 'text-slate-400 group-hover:text-slate-600' }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="{{ $item['icon'] }}"/></svg>
                     <span class="flex-1">{{ $item['label'] }}</span>
                     @if (! empty($item['badge']))
                         <span class="min-w-5 rounded-full bg-amber-400 px-1.5 py-0.5 text-center text-[11px] font-bold leading-none text-slate-950">{{ $item['badge'] }}</span>
@@ -66,16 +66,16 @@
                 </a>
             @endforeach
         </nav>
-        <div class="border-t border-white/10 p-3">
+        <div class="border-t border-slate-200 p-3">
             <div class="flex items-center gap-3 rounded-lg px-2 py-2">
-                <span class="grid size-9 shrink-0 place-items-center rounded-full bg-slate-800 text-sm font-semibold text-amber-300 ring-1 ring-white/10">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                <span class="grid size-9 shrink-0 place-items-center rounded-full bg-amber-100 text-sm font-semibold text-amber-700">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
                 <div class="min-w-0 flex-1 leading-tight">
-                    <div class="truncate text-sm font-medium text-white">{{ auth()->user()->name }}</div>
-                    <div class="truncate text-xs text-slate-500">{{ auth()->user()->email }}</div>
+                    <div class="truncate text-sm font-medium text-slate-900">{{ auth()->user()->name }}</div>
+                    <div class="truncate text-xs text-slate-400">{{ auth()->user()->email }}</div>
                 </div>
                 <form method="POST" action="{{ route('admin.logout') }}">
                     @csrf
-                    <button class="rounded-lg p-1.5 text-slate-500 hover:bg-white/10 hover:text-white" title="Log out" aria-label="Log out">
+                    <button class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" title="Log out" aria-label="Log out">
                         <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>
                     </button>
                 </form>
