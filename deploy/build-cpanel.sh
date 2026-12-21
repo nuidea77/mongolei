@@ -59,8 +59,9 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
-// the application lives one folder up, outside the web root
-\$appPath = __DIR__.'/../$APP_DIR';
+// the application lives one folder up, outside the web root (best), or — on hosts where
+// File Manager only reaches public_html — inside it, locked by its own .htaccess
+\$appPath = is_dir(__DIR__.'/../$APP_DIR') ? __DIR__.'/../$APP_DIR' : __DIR__.'/$APP_DIR';
 
 if (file_exists(\$maintenance = \$appPath.'/storage/framework/maintenance.php')) {
     require \$maintenance;
@@ -104,6 +105,8 @@ QUEUE_CONNECTION=sync
 FILESYSTEM_DISK=local
 MAIL_MAILER=log
 ENV
+# if the app folder ever ends up inside the web root, nothing in it may be served
+printf 'Require all denied\n' > "$STAGE/$APP_DIR/.htaccess"
 # Laravel's runtime folders must exist and be writable
 for d in storage/app/private storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache; do
   mkdir -p "$STAGE/$APP_DIR/$d"

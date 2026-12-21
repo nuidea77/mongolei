@@ -60,6 +60,8 @@ cd ~/public_html && composer install --no-dev --optimize-autoloader && php artis
 
 Програмын код (`mongolei/`) нь вэбээс шууд харагддаггүй хавтаст байрлах тул `.env` болон бусад нууц файл гадагш ил гарахгүй.
 
+> **File Manager `public_html`-ээс гадна хавтас үүсгэж чадахгүй бол:** `mongolei/` хавтсыг `public_html/mongolei/` болгон дотор нь тавьж болно. `index.php` үүнийг өөрөө олдог. `mongolei/.htaccess` (`Require all denied`) нь тэр хавтсыг вэбээс бүрэн хаадаг тул энэ файлыг заавал үлдээнэ. `public_html` дотор зөвхөн `index.php`, `.htaccess`, `build/`, `assets/`, `storage/`, `favicon.ico`, `mongolei/` байна. `database.sql`, `ADMIN-LOGIN.txt`, `README-cPanel.md` болон zip-ийг **хэзээ ч `public_html`-д бүү үлдээ**.
+
 ## Шаардлага
 
 - PHP **8.3 эсвэл түүнээс дээш**: cPanel → **MultiPHP Manager** хэсгээс домэйндоо 8.3 (эсвэл 8.4) сонгоно.
