@@ -163,4 +163,14 @@ class PublicSiteTest extends TestCase
         $this->post('/contact', ['name' => 'Anna', 'email' => 'anna@example.com', 'message' => 'Hallo'])->assertSessionHas('sent');
         $this->assertSame(1, Message::count());
     }
+
+    public function test_terms_are_those_of_steppenwind_tour_since_2012(): void
+    {
+        foreach (['/terms' => 'since 2012', '/de/terms' => 'seit 2012', '/ko/terms' => '2012년부터'] as $url => $since) {
+            $this->get($url)->assertOk()->assertSee('Steppenwind Tour')->assertSee($since)->assertDontSee('Arvaintsatsal');
+        }
+
+        $html = \App\Support\TermsBrand::apply('<p>Arvaintsatsal LLC and Arvaintsatsal travel LLC</p>', 'en');
+        $this->assertSame($html, \App\Support\TermsBrand::apply($html, 'en'), 'running it twice changes nothing');
+    }
 }

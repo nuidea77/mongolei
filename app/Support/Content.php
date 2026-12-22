@@ -36,7 +36,7 @@ class Content
         $pick = function (string $re) use ($html, $prefix) {
             $list = [];
             $out = preg_replace_callback($re, function ($m) use (&$list, $prefix) {
-                $text = trim(preg_replace('/\s+/', ' ', strip_tags($m[2])));
+                $text = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($m[2]), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
                 if ($text === '') {
                     return $m[0];
                 }
